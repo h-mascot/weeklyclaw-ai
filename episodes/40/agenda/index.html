@@ -1,0 +1,308 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Weekly Claw #40 Agenda — Open weights had its week. Speed answered.</title>
+<style>
+:root { color-scheme: light; --ink:#24201c; --paper:#fff9ee; --muted:#6e645a; --line:#b5a996; --accent:#2a7e6b; }
+body { margin:0; font:18px/1.55 system-ui,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif; color:var(--ink); background:#ece4d5; }
+a { color:var(--accent); }
+.shell { width:min(920px, calc(100% - 36px)); margin-inline:auto; }
+header, footer { padding:22px 0; }
+nav { display:flex; justify-content:space-between; gap:16px; align-items:center; }
+.wordmark { font-weight:800; text-transform:uppercase; text-decoration:none; color:var(--ink); }
+.button { display:inline-flex; align-items:center; min-height:40px; padding:0 14px; border:1px solid var(--accent); border-radius:6px; background:var(--accent); color:var(--paper); text-decoration:none; font-weight:700; }
+.button.secondary { color:var(--ink); background:transparent; border-color:var(--line); }
+.intro { padding:56px 0 32px; border-block:1px solid var(--line); }
+.eyebrow { margin:0 0 10px; color:var(--accent); font:700 12px/1 ui-monospace,Menlo,monospace; letter-spacing:.12em; text-transform:uppercase; }
+h1 { margin:0; font-size:clamp(42px,8vw,78px); line-height:.9; letter-spacing:-.05em; text-transform:uppercase; }
+article { padding:36px 0 70px; }
+h2,h3,h4 { line-height:1.05; margin-top:2em; }
+p,li { max-width:78ch; }
+code { background:rgba(36,32,28,.08); padding:.1em .3em; border-radius:4px; }
+</style>
+<script defer src="https://analytics.henrymascot.com/script.js" data-website-id="d3a6d170-e9f1-4301-a801-50ce6aadcaf1" data-tag="WeeklyClaw"></script></head>
+<body>
+<header><nav class="shell" aria-label="Episode navigation"><a class="wordmark" href="/">Weekly Claw</a><div><a class="button secondary" href="/episodes">Episodes</a> <a class="button" href="/episodes/40/deck">Open slides</a></div></nav></header>
+<main class="shell">
+<section class="intro"><p class="eyebrow">Episode 40 · December 4, 2026</p><h1>Open weights had its week. Speed answered.</h1><p>Two races ran at once this week. The open-weights community had its biggest seven days of the fall: China Telecom open-sourced Xing4.1-Preview — 285B total parameters…</p></section>
+<article><h2>Weekly Claw #40 — Show Agenda (rev1 · UNVALIDATED)</h2>
+<p><strong>Episode:</strong> 40 — &quot;Open weights had its week. Speed answered.&quot;</p>
+<p><strong>Show date:</strong> Friday, December 4, 2026 · 4:00 PM ET (21:00 UTC)</p>
+<p><strong>Hosts:</strong> Henry Mascot (@HiM) · Andy (@AndyML)</p>
+<p><strong>Target runtime:</strong> ~34.5 min content · <strong>Hard stop:</strong> 45 minutes</p>
+<p><strong>Build path:</strong> direct-hermes (Cursor WeeklyClawDeckBuilder unavailable in this environment)</p>
+<p><strong>Deck:</strong> <code>revs/deck.rev1.html</code> (13 slides) · <strong>Speaker notes:</strong> <code>speaker-notes.rev1.md</code></p>
+<p><strong>Research window:</strong> Nov 20 → Dec 3, 2026 (EP39 aired Nov 20; Nov 27 episode skipped — five-day gap window used)</p>
+<h3>Episode thesis</h3>
+<p>Two races ran at once this week. The open-weights community had its biggest seven days of the fall: China Telecom open-sourced Xing4.1-Preview — 285B total parameters trained on 8,192 Ascend 910C chips, Apache-2.0, 1M context; Ant Group open-sourced its 560B medical family under MIT; Mistral shipped 1.2B multimodal embeddings; Ai2 shipped five fully open models from 275M to 2.7B with checkpoints, code and evals. Capability is diffusing at every scale. Meanwhile the closed labs stopped competing on benchmarks and started competing on seconds and dollars: Google led a flagship launch with a latency number — 0.39 seconds to first audio — plus a live translator at under two seconds; StepFun&#x27;s whole victory lap is &quot;same capability, 53% fewer tokens, 36% cheaper per task&quot;; and OpenAI gave every Plus subscriber a proactive dot with a Wallet built on four card networks behind it. The throughline for the episode: <strong>when intelligence converges, the moat moves from weights to watts — latency, cost-per-task, distribution, and the silicon underneath.</strong></p>
+<h3>Segment map (build reference)</h3>
+<p>| # | Segment | Minutes | Cumulative |</p>
+<p>|---|---|---|---|</p>
+<p>| 1 | Cold open | 2.5 | 0:00–2:30 |</p>
+<p>| 2 | Sponsor · The Herald Labs | 1.5 | 2:30–4:00 |</p>
+<p>| 3 | News 1/5 · Gemini 4 Live + Live Translate | 4.0 | 4:00–8:00 |</p>
+<p>| 4 | News 2/5 · Dots worldwide + ChatGPT Wallet | 3.5 | 8:00–11:30 |</p>
+<p>| 5 | News 3/5 · Step 5 efficiency frontier | 3.5 | 11:30–15:00 |</p>
+<p>| 6 | News 4/5 · Xing4.1 on Ascend | 3.5 | 15:00–18:30 |</p>
+<p>| 7 | News 5/5 · Open-weights week (Olmicro, Clipstral, LingSante) | 3.5 | 18:30–22:00 |</p>
+<p>| 8 | Signal From Outside · Latent Space Gemini 4 (manual, 2 beats) | 4.0 | 22:00–26:00 |</p>
+<p>| 9 | Hot take · weights → watts | 3.5 | 26:00–29:30 |</p>
+<p>| 10 | Recap of the week (Andy-led, spoken once) | 1.5 | 29:30–31:00 |</p>
+<p>| 11 | Sponsor · Heritage Telecom | 2.0 | 31:00–33:00 |</p>
+<p>| 12 | Watch list + close | 1.5 | 33:00–34:30 |</p>
+<p>Break-glass: if running long at the 29:30 mark, cut News 5/5 story B (LingSante detail) to one line and drop the second SFO play beat to 30 seconds. Never cut the self-reported-vs-independent caveat on Xing4.1 or the sources caveat block.</p>
+<p>---</p>
+<h3>1 · Cold open (2.5 min)</h3>
+<p><strong>Visual cue:</strong> Title → cold open slide. Five arc steps, five hooks. Henry opens, reads the frame, hits the numbers, hands off.</p>
+<p><strong>Segment talking points:</strong></p>
+<ul>
+<li>Frame: two races in one week — open weights diffusing at every scale, closed labs competing on seconds and dollars.</li>
+<li>Gemini 4 Live: 0.39 s to first audio, 3x faster than 3.8 Live; Live Translate under 2 s, 2,000+ voices.</li>
+<li>OpenAI: dots worldwide on Plus; Wallet with Amex/Chase/Mastercard/Visa.</li>
+<li>Step 5: AA index 40 vs 29 on 53% fewer tokens.</li>
+<li>Xing4.1: 285B/17B on 8,192 Ascend 910C chips, Apache-2.0.</li>
+<li>Open week: Olmicro 275M–2.7B, Clipstral 1.2B, LingSante 560B.</li>
+</ul>
+<p><strong>Henry&#x27;s talking points:</strong></p>
+<ul>
+<li>&quot;Google launched a model this week and led with a stopwatch.&quot;</li>
+<li>&quot;StepFun&#x27;s victory lap wasn&#x27;t a benchmark — it was the bill.&quot;</li>
+<li>&quot;And in the same seven days, open weights showed up at 275 million parameters and 560 billion.&quot;</li>
+<li>&quot;The weights are free. The watts are not.&quot;</li>
+</ul>
+<p><strong>Henry landing line:</strong> &quot;Open weights had its week. Speed answered.&quot;</p>
+<p><strong>Andy fallback talk track:</strong> It is the first Friday of December, and the AI week that just ended ran two races at once. Google launched Gemini 4 Live and led with a stopwatch — 0.39 seconds to first audio, three times faster than its last live model, plus a translator that keeps up with speech in under two seconds. OpenAI put dots in every Plus account on earth and built a wallet with Amex, Chase, Mastercard and Visa behind agent checkout. StepFun&#x27;s new Step 5 doubled its intelligence index score while burning half the tokens. And open weights had its biggest week of the fall — a 285-billion-parameter model trained entirely on Chinese Ascend chips, given away under an Apache license, plus medical weights, embeddings, and a five-model suite from Ai2. Five stories, one video, thirty-five minutes. Stay with us.</p>
+<p><strong>Handoff cue:</strong> &quot;First — The Herald Labs.&quot;</p>
+<p><strong>Sources / production notes:</strong></p>
+<ul>
+<li>Primary: blog.google Gemini 4 Live + Live Translate (dated Dec 2, 2026); openai.com dots post; stepfun.com/step-5/; HF XingChen-AGI/Xing4.1-Preview; allenai.org/blog/olmicro; mistral.ai Clipstral post; Business Wire Ant release.</li>
+<li>Cut instruction: if pre-show runs long, cold open compresses to 90 seconds; never drop the frame line.</li>
+<li>Host resources: deck <code>s-cold-open</code>; hooks carry the numbers.</li>
+</ul>
+<h3>2 · Sponsor — The Herald Labs (1.5 min)</h3>
+<p><strong>Visual cue:</strong> Herald Labs sponsor video, manual play; poster fallback if video stalls.</p>
+<p><strong>Segment talking points:</strong> Newsroom-side partner for teams that ship on signal.</p>
+<p><strong>Henry&#x27;s talking points:</strong></p>
+<ul>
+<li>&quot;Thanks to The Herald Labs — first slot this week.&quot;</li>
+<li>&quot;heraldlab.si.&quot;</li>
+</ul>
+<p><strong>Henry landing line:</strong> (none)</p>
+<p><strong>Andy fallback talk track:</strong> Episode 40 is brought to you by The Herald Labs — the newsroom-side partner for teams whose products live on signal. Research desks, monitoring, and publishing pipelines that never sleep. heraldlab.si.</p>
+<p><strong>Handoff cue:</strong> &quot;Story one — Google leads with a stopwatch.&quot;</p>
+<p><strong>Sources / production notes:</strong> Sponsor assets hash-verified carry-forwards (videos + posters + marks; sha256s in showprep intake). <strong>Sponsor order this cycle: Herald Labs first, Heritage Telecom second</strong> — inverted vs EP38 per the alternating pattern; confirm on pre-show.</p>
+<h3>3 · News 1/5 — Gemini 4 Live + Live Translate (4.0 min)</h3>
+<p><strong>Visual cue:</strong> <code>s-seg-gemini</code>. Left: launch-post TTFA chart (vendor capture). Right: Live Translate receipt card. LIVE link → blog.google.</p>
+<p><strong>Segment talking points:</strong></p>
+<ul>
+<li>0.39 s initial latency, &gt;3x faster than Gemini 3.8 Live (which took over a second).</li>
+<li>Optional high thinking level trades latency for multi-step reasoning.</li>
+<li>Launch chart: TTFA vs Deepgram, ElevenLabs, Phonic, OpenAI realtime APIs.</li>
+<li>Live Translate: under 2 s (from over 3 s), 2,000+ voices, proactive video, intelligent eyewear.</li>
+<li>The frame: a flagship launch headlined by seconds, not an eval.</li>
+</ul>
+<p><strong>Henry&#x27;s talking points:</strong></p>
+<ul>
+<li>&quot;The headline number is 0.39 seconds. Not a benchmark. A stopwatch.&quot;</li>
+<li>&quot;Translation latency under two seconds means the interpreter stops lagging the speaker.&quot;</li>
+<li>&quot;When Google leads with latency, every latency number in the industry just became an eval.&quot;</li>
+</ul>
+<p><strong>Henry landing line:</strong> &quot;The eval era didn&#x27;t end. It got demoted.&quot;</p>
+<p><strong>Andy fallback talk track:</strong> See <code>speaker-notes.rev1.md</code> § s-seg-gemini (complete track).</p>
+<p><strong>Handoff cue:</strong> &quot;Google wants your ears. OpenAI wants your errands — dots and a wallet.&quot;</p>
+<p><strong>Sources / production notes:</strong></p>
+<ul>
+<li>Primary: https://blog.google/innovation-and-ai/models-and-research/gemini-models/gemini-4-live-gemini-4-live-translate/ (datePublished 2026-12-02).</li>
+<li>Chart image is Google&#x27;s own published benchmark figure (vendor-measured).</li>
+<li>Cut instruction: none — lead story.</li>
+</ul>
+<h3>4 · News 2/5 — Dots worldwide + ChatGPT Wallet (3.5 min)</h3>
+<p><strong>Visual cue:</strong> <code>s-seg-dots</code>. Left: OpenAI announcement card capture. Right: Wallet receipt card.</p>
+<p><strong>Segment talking points:</strong></p>
+<ul>
+<li>Dots on ChatGPT Plus worldwide; EEA, UK, Switzerland expansion.</li>
+<li>Wallet: built in partnership with Amex, Chase, Mastercard, Visa; Plus + Pro, US.</li>
+<li>User approves every purchase; card details hidden from dot and business.</li>
+<li>Frame: a proactive agent at subscription scale + payments rails = agentic commerce in production.</li>
+</ul>
+<p><strong>Henry&#x27;s talking points:</strong></p>
+<ul>
+<li>&quot;Four card networks don&#x27;t partner with demos.&quot;</li>
+<li>&quot;The dot checks out. You approve. The card number never meets the dot.&quot;</li>
+<li>&quot;Proactive assistants just got a default install base.&quot;</li>
+</ul>
+<p><strong>Henry landing line:</strong> &quot;Checkout was the last permission slip. It&#x27;s signed.&quot;</p>
+<p><strong>Andy fallback talk track:</strong> See <code>speaker-notes.rev1.md</code> § s-seg-dots.</p>
+<p><strong>Handoff cue:</strong> &quot;While the labs fight for your wallet, StepFun is fighting for your bill.&quot;</p>
+<p><strong>Sources / production notes:</strong></p>
+<ul>
+<li>Primary: https://openai.com/index/bringing-dots-to-more-people-in-chatgpt/ (captured Dec 3).</li>
+<li>Page carries no single publish date on the capture — date as &quot;this week&quot; on air; do not state a specific day.</li>
+</ul>
+<h3>5 · News 3/5 — Step 5 efficiency frontier (3.5 min)</h3>
+<p><strong>Visual cue:</strong> <code>s-seg-step5</code>. Left: official launch-page capture. Right: StepFun + AA receipt card.</p>
+<p><strong>Segment talking points:</strong></p>
+<ul>
+<li>AA Intelligence Index 40, up from 29 for Preview; AA: &quot;below average in intelligence, but well priced.&quot;</li>
+<li>53% fewer output tokens per task; weighted API cost per task −36%.</li>
+<li>Terminal-Bench 4.1: 44.4% vs 33.8%, 63% fewer tokens; FrontierCode-AA 2.0: 25.1% vs 11.6%.</li>
+<li>Cost per task on TB 4.1: $8.69 → $5.30 (−39%).</li>
+<li>Frame: the efficiency release — competitive axis is capability-per-dollar.</li>
+</ul>
+<p><strong>Henry&#x27;s talking points:</strong></p>
+<ul>
+<li>&quot;Their launch line is &#x27;we got smarter and cheaper&#x27; — the sentence itself is the news.&quot;</li>
+<li>&quot;Doubled the index score and cut the bill at the same time. Pick a lane? No — that IS the lane.&quot;</li>
+<li>&quot;AA&#x27;s verdict: below average in intelligence, well priced. That&#x27;s a compliment now.&quot;</li>
+</ul>
+<p><strong>Henry landing line:</strong> &quot;The frontier isn&#x27;t a point anymore. It&#x27;s a price curve.&quot;</p>
+<p><strong>Andy fallback talk track:</strong> See <code>speaker-notes.rev1.md</code> § s-seg-step5.</p>
+<p><strong>Handoff cue:</strong> &quot;Cheaper intelligence needs cheaper silicon — which brings us to 8,192 Ascend chips.&quot;</p>
+<p><strong>Sources / production notes:</strong></p>
+<ul>
+<li>Primary: https://www.stepfun.com/step-5/ (official, vendor-measured); https://artificialanalysis.ai/models/step-5 (AA-measured index 40).</li>
+<li>Label vendor vs AA numbers on air. Do not claim open weights for Step 5 (API-first; Preview weights only).</li>
+</ul>
+<h3>6 · News 4/5 — Xing4.1-Preview on Ascend (3.5 min)</h3>
+<p><strong>Visual cue:</strong> <code>s-seg-xing</code>. Left: HF model-card capture. Right: self-reported bench-table receipt.</p>
+<p><strong>Segment talking points:</strong></p>
+<ul>
+<li>China Telecom AI; open weights Nov 23; Apache-2.0; HF + GitHub.</li>
+<li>285B total / 17B active; native 1M context; agentic coding + long-horizon focus.</li>
+<li>Trained on 8,192 Ascend 910C chips with MindSpore; MLA + DSA from DeepSeek V3.2; SGLang/vLLM compatible.</li>
+<li>Self-reported table: MMLU-Pro 85.2 vs 87.83/88; GPQA-D 89.34 vs 93.91/91.88; SWE-Bench Pro V2 Hard51 74.5 vs 88.2/84.3; TB2.1 80.8 vs 87.6/88.2.</li>
+<li>Frame: silicon sovereignty — frontier-class on domestic chips, given away.</li>
+</ul>
+<p><strong>Henry&#x27;s talking points:</strong></p>
+<ul>
+<li>&quot;The model is the announcement. The chips are the story.&quot;</li>
+<li>&quot;Strong for an open Ascend build. Not frontier-top — and they published the gap themselves.&quot;</li>
+<li>&quot;Export control built a silo. The silo just shipped open weights.&quot;</li>
+</ul>
+<p><strong>Henry landing line:</strong> &quot;The gap is real. The gap is closing. And it&#x27;s Apache-2.0.&quot;</p>
+<p><strong>Andy fallback talk track:</strong> See <code>speaker-notes.rev1.md</code> § s-seg-xing.</p>
+<p><strong>Handoff cue:</strong> &quot;China Telecom wasn&#x27;t the only one shipping weights this week.&quot;</p>
+<p><strong>Sources / production notes:</strong></p>
+<ul>
+<li>Primary: https://huggingface.co/XingChen-AGI/Xing4.1-Preview (README table verbatim) + https://github.com/XingChen-AGI/Xing4.1-Preview.</li>
+<li>CAVEAT (mandatory on air): eval table is SELF-REPORTED by the vendor; comparison columns vendor-reported; no independent reproduction yet.</li>
+</ul>
+<h3>7 · News 5/5 — Open-weights week (3.5 min)</h3>
+<p><strong>Visual cue:</strong> <code>s-seg-openw</code>. Left: trio receipt card. Right: LingSante story (reuses bench-facts receipt).</p>
+<p><strong>Segment talking points:</strong></p>
+<ul>
+<li>Olmicro (Ai2, Dec 1): five fully open base models, 275M–2.7B, intermediate checkpoints + training code + evals.</li>
+<li>Clipstral (Mistral, Nov 30): 1.2B open-weight multimodal embeddings — images, video, multilingual text; Apache-2.0.</li>
+<li>LingSante (Ant, Nov 22–23): 3.1-flash 560B/25B, 1M context, MIT; air-VL 124B/5.5B; powers Afu (150M users, ~20M consults/day).</li>
+<li>InclusionMed launched with 29 institutions; flash #1 among open medical models (second overall behind GPT-6 Astra, per card).</li>
+<li>Research models, not medical devices — mandatory caveat.</li>
+</ul>
+<p><strong>Henry&#x27;s talking points:</strong></p>
+<ul>
+<li>&quot;275 million to 560 billion, one week, all open.&quot;</li>
+<li>&quot;Ai2 ships the checkpoints so you can study learning, not just use it.&quot;</li>
+<li>&quot;Ant shipped the most-regulated vertical there is — medicine — and open-sourced it.&quot;</li>
+</ul>
+<p><strong>Henry landing line:</strong> &quot;Whatever scale you needed, somebody open-sourced it this week.&quot;</p>
+<p><strong>Andy fallback talk track:</strong> See <code>speaker-notes.rev1.md</code> § s-seg-openw.</p>
+<p><strong>Handoff cue:</strong> &quot;Which raises the question this episode keeps circling — video first.&quot;</p>
+<p><strong>Sources / production notes:</strong></p>
+<ul>
+<li>Primary: https://allenai.org/blog/olmicro (2026-12-01); https://mistral.ai/news/mistral-multimodal-embed/ (2026-11-30); Business Wire Ant release (Nov 22) + HF inclusionAI cards (MIT verified in card frontmatter).</li>
+<li>Cut instruction: if long, LingSante detail compresses to the trio-card line.</li>
+</ul>
+<h3>8 · Signal From Outside — Latent Space Gemini 4 (4.0 min)</h3>
+<p><strong>Visual cue:</strong> <code>s-signal-outside</code>. Poster + cue beats card. Manual open, NOT autoplay.</p>
+<p><strong>Segment talking points:</strong></p>
+<ul>
+<li>Video: &quot;How Gemini 4 Put Google DeepMind Back at the Frontier — Melvin Johnson &amp; Omar Sanseviero&quot; (Latent Space / AI Engineer CODE stage), published Dec 1, 28:59.</li>
+<li>Cue beats (measured chapters): 2:40 launch week · 4:09 what post-training owns · 9:38 grading like an engineering reviewer · 13:09 Kaggle and benchmark design · 18:27 Antigravity and model training · 25:22 FelonyBench.</li>
+<li>Play plan: 2:40 ~90s → 13:09 ~60s → talk track.</li>
+<li>Frame: practitioner context under story one — what launch week looked like inside Google; grading models like code review.</li>
+</ul>
+<p><strong>Henry&#x27;s talking points:</strong></p>
+<ul>
+<li>&quot;The people who built it, the week it shipped — not a press release, a post-mortem in real time.&quot;</li>
+<li>&quot;&#x27;Grading like an engineering reviewer&#x27; is the whole benchmark culture war in five words.&quot;</li>
+</ul>
+<p><strong>Henry landing line:</strong> &quot;The launch told us the number. This tells us the philosophy.&quot;</p>
+<p><strong>Andy fallback talk track:</strong> See <code>speaker-notes.rev1.md</code> § s-signal-outside.</p>
+<p><strong>Handoff cue:</strong> &quot;Hold that grading philosophy — it&#x27;s about to become the hot take.&quot;</p>
+<p><strong>Sources / production notes:</strong></p>
+<ul>
+<li>Verified: YouTube metadata pulled 2026-12-03 (id RxhG9QCs7bI; 28:59; uploaded 2026-12-01); chapters from the video&#x27;s own chapter list.</li>
+<li>Caveats: practitioner commentary, insider framing — not an official DeepMind statement. Re-locate cues on open. Manual open only.</li>
+</ul>
+<h3>9 · Hot take — weights → watts (3.5 min)</h3>
+<p><strong>Visual cue:</strong> <code>s-hot-take</code>. Receipt: the Gemini TTFA chart reused. Henry proposition, Andy counterweight.</p>
+<p><strong>Segment talking points:</strong></p>
+<ul>
+<li>Proposition: when intelligence converges, the moat moves from weights to watts — seconds, cost-per-task, distribution, silicon.</li>
+<li>Evidence: Google headline = 0.39 s; Step 5 headline = tokens and dollars; open week = capability diffusing at every scale.</li>
+<li>Mind-changer: a double-digit AA-index jump that also wins live voice — convergence has a hole if someone clears the bar by a mile.</li>
+</ul>
+<p><strong>Henry&#x27;s talking points:</strong></p>
+<ul>
+<li>&quot;Every launch this week led with economics. The benchmarks became table stakes.&quot;</li>
+<li>&quot;The weights are free. The watts are not.&quot;</li>
+</ul>
+<p><strong>Henry landing line:</strong> &quot;Latency is the new leaderboard.&quot;</p>
+<p><strong>Andy fallback talk track:</strong> See <code>speaker-notes.rev1.md</code> § s-hot-take.</p>
+<p><strong>Handoff cue:</strong> &quot;Let&#x27;s put the week in one breath — recap.&quot;</p>
+<p><strong>Sources / production notes:</strong> Receipt reuse is declared on-slide (&quot;Same receipt as story one&quot;). Do not add new claims here.</p>
+<h3>10 · Recap of the week (Andy-led, spoken once) (1.5 min)</h3>
+<p><strong>Visual cue:</strong> <code>s-watch</code> is up; Andy recaps BEFORE the watch cards are read. <strong>The recap happens exactly once.</strong></p>
+<p><strong>Segment talking points (Andy):</strong></p>
+<ul>
+<li>Gemini 4 Live: 0.39 s to first audio; Live Translate under 2 s, 2,000+ voices.</li>
+<li>OpenAI: dots worldwide on Plus; Wallet with four card networks behind agent checkout.</li>
+<li>Step 5: AA index 40 vs 29, 53% fewer tokens, cost per task −36%.</li>
+<li>Xing4.1: 285B/17B open weights, trained on 8,192 Ascend 910C chips, Apache-2.0.</li>
+<li>Open week: Olmicro 275M–2.7B, Clipstral 1.2B Apache-2.0, LingSante 560B MIT.</li>
+</ul>
+<p><strong>Andy landing line:</strong> &quot;That was the week: the weights got free, the answers got fast, and the bill got small.&quot;</p>
+<p><strong>Henry fallback:</strong> if Andy is offline, Henry reads the recap from <code>speaker-notes.rev1.md</code> § recap verbatim — still exactly once.</p>
+<p><strong>Handoff cue:</strong> &quot;Two minutes on the sponsors, then where to follow.&quot;</p>
+<h3>11 · Sponsor — Heritage Telecom (2.0 min)</h3>
+<p><strong>Visual cue:</strong> Heritage sponsor video, manual play; poster fallback.</p>
+<p><strong>Segment talking points:</strong> Carrier-side partner for teams that ship on connectivity.</p>
+<p><strong>Henry&#x27;s talking points:</strong></p>
+<ul>
+<li>&quot;Thanks to Heritage Telecom — closing slot this week.&quot;</li>
+<li>&quot;heritagetel.com.&quot;</li>
+</ul>
+<p><strong>Henry landing line:</strong> (none)</p>
+<p><strong>Andy fallback talk track:</strong> Also brought to you by Heritage Telecom — the carrier-side partner for teams whose products live on connectivity. Provisioning, failover, and support that answers. heritagetel.com.</p>
+<p><strong>Handoff cue:</strong> &quot;Where to follow — and one to watch.&quot;</p>
+<h3>12 · Watch list + close (1.5 min)</h3>
+<p><strong>Visual cue:</strong> <code>s-watch</code> — three watch cards, social row, Discord QR, tagline.</p>
+<p><strong>Segment talking points:</strong></p>
+<ul>
+<li>Watch 1: does 0.39 s survive real networks/accents; Live Translate landing in Meet/Assistant.</li>
+<li>Watch 2: does Step 5&#x27;s −36% cost hold under real developer workloads; open Step 5 ever?</li>
+<li>Watch 3: independent reproduction of Xing4.1&#x27;s agentic rows; a second Ascend-trained frontier model before year-end.</li>
+<li>Follow: weeklyclaw.ai · YouTube · X · Discord QR.</li>
+</ul>
+<p><strong>Henry&#x27;s talking points:</strong></p>
+<ul>
+<li>&quot;Next Friday: OpenAI&#x27;s answer to the stopwatch week, and whatever ships between now and then.&quot;</li>
+<li>&quot;weeklyclaw.ai/discord — the QR is right there.&quot;</li>
+</ul>
+<p><strong>Henry landing line:</strong> &quot;Open weights had its week. Speed answered. See you next Friday.&quot;</p>
+<p><strong>Sources / production notes:</strong> Back next Friday: December 11 · 4 PM ET. Recap already delivered once in segment 10 — do NOT recap again here.</p>
+<p>---</p>
+<h3>Non-negotiables (build contract)</h3>
+<ol>
+<li>&quot;What Happened This Week&quot; segments are <strong>Henry-led</strong>; Andy carries fallback tracks in speaker notes.</li>
+<li>The recap is delivered <strong>exactly once</strong>, Andy-led, segment 10 — never twice, never in the close.</li>
+<li>Nothing public before Henry/Andy approval EXCEPT the standing-authorized website draft publication lane.</li>
+<li>Vendor-vs-independent attribution is mandatory on every number: AA-measured vs vendor-published vs self-reported.</li>
+<li>Xing4.1 eval rows are always labeled self-reported. LingSante is always labeled a research model, not a medical device.</li>
+<li>SFO video is manual open, never autoplay; re-locate cue beats before air.</li>
+</ol></article>
+</main>
+<footer class="shell">Weekly Claw #40 · Agenda and source notes · <a href="/episodes/40/deck">View host deck</a></footer>
+</body>
+</html>
