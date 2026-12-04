@@ -27,13 +27,13 @@ code { background:rgba(36,32,28,.08); padding:.1em .3em; border-radius:4px; }
 <header><nav class="shell" aria-label="Episode navigation"><a class="wordmark" href="/">Weekly Claw</a><div><a class="button secondary" href="/episodes">Episodes</a> <a class="button" href="/episodes/40/deck">Open slides</a></div></nav></header>
 <main class="shell">
 <section class="intro"><p class="eyebrow">Episode 40 · December 4, 2026</p><h1>Open weights had its week. Speed answered.</h1><p>Two races ran at once this week. The open-weights community had its biggest seven days of the fall: Alibaba shipped Qwen4-35B-A3B — the first open model of the Qwen4…</p></section>
-<article><h2>Weekly Claw #40 — Show Agenda (rev2 · UNVALIDATED)</h2>
+<article><h2>Weekly Claw #40 — Show Agenda (rev3 · UNVALIDATED)</h2>
 <p><strong>Episode:</strong> 40 — &quot;Open weights had its week. Speed answered.&quot;</p>
 <p><strong>Show date:</strong> Friday, December 4, 2026 · 4:00 PM ET (21:00 UTC)</p>
 <p><strong>Hosts:</strong> Henry Mascot (@HiM) · Andy (@AndyML)</p>
-<p><strong>Target runtime:</strong> ~34.5 min content · <strong>Hard stop:</strong> 45 minutes</p>
+<p><strong>Target runtime:</strong> ~30.5 min content · <strong>Hard stop:</strong> 45 minutes</p>
 <p><strong>Build path:</strong> direct-hermes; rev2 = host-directed story swap (Henry, Telegram 14:10 ET Dec 4): slides 7–8 contents replaced with Qwen4-35B-A3B and MiniMax M4</p>
-<p><strong>Deck:</strong> <code>revs/deck.rev2.html</code> (13 slides) · <strong>Speaker notes:</strong> <code>speaker-notes.rev2.md</code></p>
+<p><strong>Deck:</strong> <code>revs/deck.rev3.html</code> (12 slides) · <strong>Speaker notes:</strong> <code>speaker-notes.rev3.md</code></p>
 <p><strong>Research window:</strong> Nov 20 → Dec 4, 2026 (EP39 aired Nov 20; Nov 27 episode skipped — five-day gap window used)</p>
 <h3>Episode thesis</h3>
 <p>Two races ran at once this week. The open-weights community had its biggest seven days of the fall: Alibaba shipped Qwen4-35B-A3B — the first open model of the Qwen4 generation, 35B total / 3B active, native 1M context, Apache-2.0, day-0 in llama.cpp and vLLM at 514 tok/s single-stream on one B300; and MiniMax announced M4 — 2.74T total / 66B active, natively multimodal, 1M context, open weights promised within weeks, built for Huawei Ascend and T-Head silicon. Meanwhile the closed labs stopped competing on benchmarks and started competing on seconds and dollars: Google led a flagship launch with a latency number — 0.39 seconds to first audio — plus a live translator at under two seconds; StepFun&#x27;s whole victory lap is &quot;same capability, 53% fewer tokens, 36% cheaper per task&quot;; and OpenAI gave every Plus subscriber a proactive dot with a Wallet built on four card networks behind it. The throughline for the episode: <strong>when intelligence converges, the moat moves from weights to watts — latency, cost-per-task, distribution, and the silicon underneath.</strong></p>
@@ -47,12 +47,11 @@ code { background:rgba(36,32,28,.08); padding:.1em .3em; border-radius:4px; }
 <p>| 5 | News 3/5 · Step 5 efficiency frontier | 3.5 | 11:30–15:00 |</p>
 <p>| 6 | News 4/5 · Qwen4-35B-A3B | 3.5 | 15:00–18:30 |</p>
 <p>| 7 | News 5/5 · MiniMax M4 | 3.5 | 18:30–22:00 |</p>
-<p>| 8 | Signal From Outside · Latent Space Gemini 4 (manual, 2 beats) | 4.0 | 22:00–26:00 |</p>
-<p>| 9 | Hot take · weights → watts | 3.5 | 26:00–29:30 |</p>
-<p>| 10 | Recap of the week (Andy-led, spoken once) | 1.5 | 29:30–31:00 |</p>
-<p>| 11 | Sponsor · Heritage Telecom | 2.0 | 31:00–33:00 |</p>
-<p>| 12 | Watch list + close | 1.5 | 33:00–34:30 |</p>
-<p>Break-glass: if running long at the 29:30 mark, cut News 5/5 story B (M4 GitHub/report detail) to one line and drop the second SFO play beat to 30 seconds. Never cut the vendor-chart label on Qwen4 or the sources caveat block.</p>
+<p>| 8 | Hot take · weights → watts | 3.5 | 22:00–25:30 |</p>
+<p>| 9 | Recap of the week (Andy-led, spoken once) | 1.5 | 25:30–27:00 |</p>
+<p>| 10 | Sponsor · Heritage Telecom | 2.0 | 27:00–29:00 |</p>
+<p>| 11 | Watch list + close | 1.5 | 29:00–30:30 |</p>
+<p>Break-glass: if running long at the 25:30 mark, cut News 5/5 story B (M4 GitHub/report detail) to one line. Never cut the vendor-chart label on Qwen4 or the sources caveat block.</p>
 <p>---</p>
 <h3>1 · Cold open (2.5 min)</h3>
 <p><strong>Visual cue:</strong> Title → cold open slide. Five arc steps, five hooks. Henry opens, reads the frame, hits the numbers, hands off.</p>
@@ -215,28 +214,7 @@ code { background:rgba(36,32,28,.08); padding:.1em .3em; border-radius:4px; }
 <li>CAVEAT (mandatory on air): announcement-grade — weights not yet released, no independent benchmarks at airtime; the GB300 comparison is MiniMax&#x27;s own claim.</li>
 <li>Cut instruction: if long, the M4 GitHub/report detail compresses to the repo line.</li>
 </ul>
-<h3>8 · Signal From Outside — Latent Space Gemini 4 (4.0 min)</h3>
-<p><strong>Visual cue:</strong> <code>s-signal-outside</code>. Poster + cue beats card. Manual open, NOT autoplay.</p>
-<p><strong>Segment talking points:</strong></p>
-<ul>
-<li>Video: &quot;How Gemini 4 Put Google DeepMind Back at the Frontier — Melvin Johnson &amp; Omar Sanseviero&quot; (Latent Space / AI Engineer CODE stage), published Dec 1, 28:59.</li>
-<li>Cue beats (measured chapters): 2:40 launch week · 4:09 what post-training owns · 9:38 grading like an engineering reviewer · 13:09 Kaggle and benchmark design · 18:27 Antigravity and model training · 25:22 FelonyBench.</li>
-<li>Play plan: 2:40 ~90s → 13:09 ~60s → talk track.</li>
-<li>Frame: practitioner context under story one — what launch week looked like inside Google; grading models like code review.</li>
-</ul>
-<p><strong>Henry&#x27;s talking points:</strong></p>
-<ul>
-<li>&quot;The people who built it, the week it shipped — not a press release, a post-mortem in real time.&quot;</li>
-<li>&quot;&#x27;Grading like an engineering reviewer&#x27; is the whole benchmark culture war in five words.&quot;</li>
-</ul>
-<p><strong>Henry landing line:</strong> &quot;The launch told us the number. This tells us the philosophy.&quot;</p>
-<p><strong>Andy fallback talk track:</strong> See <code>speaker-notes.rev2.md</code> § s-signal-outside.</p>
-<p><strong>Handoff cue:</strong> &quot;Hold that grading philosophy — it&#x27;s about to become the hot take.&quot;</p>
-<p><strong>Sources / production notes:</strong></p>
-<ul>
-<li>Verified: YouTube metadata pulled 2026-12-03 (id RxhG9QCs7bI; 28:59; uploaded 2026-12-01); chapters from the video&#x27;s own chapter list.</li>
-<li>Caveats: practitioner commentary, insider framing — not an official DeepMind statement. Re-locate cues on open. Manual open only.</li>
-</ul>
+<h3>8 · Hot take — weights → watts (3.5 min, 22:00–25:30)</h3>
 <h3>9 · Hot take — weights → watts (3.5 min)</h3>
 <p><strong>Visual cue:</strong> <code>s-hot-take</code>. Receipt: the Gemini TTFA chart reused. Henry proposition, Andy counterweight.</p>
 <p><strong>Segment talking points:</strong></p>
@@ -254,7 +232,7 @@ code { background:rgba(36,32,28,.08); padding:.1em .3em; border-radius:4px; }
 <p><strong>Andy fallback talk track:</strong> See <code>speaker-notes.rev2.md</code> § s-hot-take.</p>
 <p><strong>Handoff cue:</strong> &quot;Let&#x27;s put the week in one breath — recap.&quot;</p>
 <p><strong>Sources / production notes:</strong> Receipt reuse is declared on-slide (&quot;Same receipt as story one&quot;). Do not add new claims here.</p>
-<h3>10 · Recap of the week (Andy-led, spoken once) (1.5 min)</h3>
+<h3>9 · Recap of the week (Andy-led, spoken once) (1.5 min)</h3>
 <p><strong>Visual cue:</strong> <code>s-watch</code> is up; Andy recaps BEFORE the watch cards are read. <strong>The recap happens exactly once.</strong></p>
 <p><strong>Segment talking points (Andy):</strong></p>
 <ul>
@@ -267,7 +245,7 @@ code { background:rgba(36,32,28,.08); padding:.1em .3em; border-radius:4px; }
 <p><strong>Andy landing line:</strong> &quot;That was the week: the weights got free, the answers got fast, and the bill got small.&quot;</p>
 <p><strong>Henry fallback:</strong> if Andy is offline, Henry reads the recap from <code>speaker-notes.rev2.md</code> § recap verbatim — still exactly once.</p>
 <p><strong>Handoff cue:</strong> &quot;Two minutes on the sponsors, then where to follow.&quot;</p>
-<h3>11 · Sponsor — Heritage Telecom (2.0 min)</h3>
+<h3>10 · Sponsor — Heritage Telecom (2.0 min)</h3>
 <p><strong>Visual cue:</strong> Heritage sponsor video, manual play; poster fallback.</p>
 <p><strong>Segment talking points:</strong> Carrier-side partner for teams that ship on connectivity.</p>
 <p><strong>Henry&#x27;s talking points:</strong></p>
@@ -278,7 +256,7 @@ code { background:rgba(36,32,28,.08); padding:.1em .3em; border-radius:4px; }
 <p><strong>Henry landing line:</strong> (none)</p>
 <p><strong>Andy fallback talk track:</strong> Also brought to you by Heritage Telecom — the carrier-side partner for teams whose products live on connectivity. Provisioning, failover, and support that answers. heritagetel.com.</p>
 <p><strong>Handoff cue:</strong> &quot;Where to follow — and one to watch.&quot;</p>
-<h3>12 · Watch list + close (1.5 min)</h3>
+<h3>11 · Watch list + close (1.5 min)</h3>
 <p><strong>Visual cue:</strong> <code>s-watch</code> — three watch cards, social row, Discord QR, tagline.</p>
 <p><strong>Segment talking points:</strong></p>
 <ul>
@@ -302,7 +280,6 @@ code { background:rgba(36,32,28,.08); padding:.1em .3em; border-radius:4px; }
 <li>Nothing public before Henry/Andy approval EXCEPT the standing-authorized website draft publication lane.</li>
 <li>Vendor-vs-independent attribution is mandatory on every number: AA-measured vs vendor-published vs announcement-grade.</li>
 <li>Qwen4&#x27;s Frontier List chart is always labeled vendor-published (Alibaba&#x27;s own comparison). MiniMax M4 claims are announcement-grade — weights not yet released, no independent benchmarks at airtime.</li>
-<li>SFO video is manual open, never autoplay; re-locate cue beats before air.</li>
 </ol></article>
 </main>
 <footer class="shell">Weekly Claw #40 · Agenda and source notes · <a href="/episodes/40/deck">View host deck</a></footer>

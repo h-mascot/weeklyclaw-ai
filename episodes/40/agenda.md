@@ -1,11 +1,11 @@
-# Weekly Claw #40 — Show Agenda (rev2 · UNVALIDATED)
+# Weekly Claw #40 — Show Agenda (rev3 · UNVALIDATED)
 
 **Episode:** 40 — "Open weights had its week. Speed answered."
 **Show date:** Friday, December 4, 2026 · 4:00 PM ET (21:00 UTC)
 **Hosts:** Henry Mascot (@HiM) · Andy (@AndyML)
-**Target runtime:** ~34.5 min content · **Hard stop:** 45 minutes
+**Target runtime:** ~30.5 min content · **Hard stop:** 45 minutes
 **Build path:** direct-hermes; rev2 = host-directed story swap (Henry, Telegram 14:10 ET Dec 4): slides 7–8 contents replaced with Qwen4-35B-A3B and MiniMax M4
-**Deck:** `revs/deck.rev2.html` (13 slides) · **Speaker notes:** `speaker-notes.rev2.md`
+**Deck:** `revs/deck.rev3.html` (12 slides) · **Speaker notes:** `speaker-notes.rev3.md`
 **Research window:** Nov 20 → Dec 4, 2026 (EP39 aired Nov 20; Nov 27 episode skipped — five-day gap window used)
 
 ## Episode thesis
@@ -23,13 +23,12 @@ Two races ran at once this week. The open-weights community had its biggest seve
 | 5 | News 3/5 · Step 5 efficiency frontier | 3.5 | 11:30–15:00 |
 | 6 | News 4/5 · Qwen4-35B-A3B | 3.5 | 15:00–18:30 |
 | 7 | News 5/5 · MiniMax M4 | 3.5 | 18:30–22:00 |
-| 8 | Signal From Outside · Latent Space Gemini 4 (manual, 2 beats) | 4.0 | 22:00–26:00 |
-| 9 | Hot take · weights → watts | 3.5 | 26:00–29:30 |
-| 10 | Recap of the week (Andy-led, spoken once) | 1.5 | 29:30–31:00 |
-| 11 | Sponsor · Heritage Telecom | 2.0 | 31:00–33:00 |
-| 12 | Watch list + close | 1.5 | 33:00–34:30 |
+| 8 | Hot take · weights → watts | 3.5 | 22:00–25:30 |
+| 9 | Recap of the week (Andy-led, spoken once) | 1.5 | 25:30–27:00 |
+| 10 | Sponsor · Heritage Telecom | 2.0 | 27:00–29:00 |
+| 11 | Watch list + close | 1.5 | 29:00–30:30 |
 
-Break-glass: if running long at the 29:30 mark, cut News 5/5 story B (M4 GitHub/report detail) to one line and drop the second SFO play beat to 30 seconds. Never cut the vendor-chart label on Qwen4 or the sources caveat block.
+Break-glass: if running long at the 25:30 mark, cut News 5/5 story B (M4 GitHub/report detail) to one line. Never cut the vendor-chart label on Qwen4 or the sources caveat block.
 
 ---
 
@@ -212,30 +211,7 @@ Break-glass: if running long at the 29:30 mark, cut News 5/5 story B (M4 GitHub/
 - CAVEAT (mandatory on air): announcement-grade — weights not yet released, no independent benchmarks at airtime; the GB300 comparison is MiniMax's own claim.
 - Cut instruction: if long, the M4 GitHub/report detail compresses to the repo line.
 
-## 8 · Signal From Outside — Latent Space Gemini 4 (4.0 min)
-
-**Visual cue:** `s-signal-outside`. Poster + cue beats card. Manual open, NOT autoplay.
-
-**Segment talking points:**
-- Video: "How Gemini 4 Put Google DeepMind Back at the Frontier — Melvin Johnson & Omar Sanseviero" (Latent Space / AI Engineer CODE stage), published Dec 1, 28:59.
-- Cue beats (measured chapters): 2:40 launch week · 4:09 what post-training owns · 9:38 grading like an engineering reviewer · 13:09 Kaggle and benchmark design · 18:27 Antigravity and model training · 25:22 FelonyBench.
-- Play plan: 2:40 ~90s → 13:09 ~60s → talk track.
-- Frame: practitioner context under story one — what launch week looked like inside Google; grading models like code review.
-
-**Henry's talking points:**
-- "The people who built it, the week it shipped — not a press release, a post-mortem in real time."
-- "'Grading like an engineering reviewer' is the whole benchmark culture war in five words."
-
-**Henry landing line:** "The launch told us the number. This tells us the philosophy."
-
-**Andy fallback talk track:** See `speaker-notes.rev2.md` § s-signal-outside.
-
-**Handoff cue:** "Hold that grading philosophy — it's about to become the hot take."
-
-**Sources / production notes:**
-- Verified: YouTube metadata pulled 2026-12-03 (id RxhG9QCs7bI; 28:59; uploaded 2026-12-01); chapters from the video's own chapter list.
-- Caveats: practitioner commentary, insider framing — not an official DeepMind statement. Re-locate cues on open. Manual open only.
-
+## 8 · Hot take — weights → watts (3.5 min, 22:00–25:30)
 ## 9 · Hot take — weights → watts (3.5 min)
 
 **Visual cue:** `s-hot-take`. Receipt: the Gemini TTFA chart reused. Henry proposition, Andy counterweight.
@@ -257,7 +233,7 @@ Break-glass: if running long at the 29:30 mark, cut News 5/5 story B (M4 GitHub/
 
 **Sources / production notes:** Receipt reuse is declared on-slide ("Same receipt as story one"). Do not add new claims here.
 
-## 10 · Recap of the week (Andy-led, spoken once) (1.5 min)
+## 9 · Recap of the week (Andy-led, spoken once) (1.5 min)
 
 **Visual cue:** `s-watch` is up; Andy recaps BEFORE the watch cards are read. **The recap happens exactly once.**
 
@@ -274,7 +250,7 @@ Break-glass: if running long at the 29:30 mark, cut News 5/5 story B (M4 GitHub/
 
 **Handoff cue:** "Two minutes on the sponsors, then where to follow."
 
-## 11 · Sponsor — Heritage Telecom (2.0 min)
+## 10 · Sponsor — Heritage Telecom (2.0 min)
 
 **Visual cue:** Heritage sponsor video, manual play; poster fallback.
 
@@ -290,7 +266,7 @@ Break-glass: if running long at the 29:30 mark, cut News 5/5 story B (M4 GitHub/
 
 **Handoff cue:** "Where to follow — and one to watch."
 
-## 12 · Watch list + close (1.5 min)
+## 11 · Watch list + close (1.5 min)
 
 **Visual cue:** `s-watch` — three watch cards, social row, Discord QR, tagline.
 
@@ -317,4 +293,3 @@ Break-glass: if running long at the 29:30 mark, cut News 5/5 story B (M4 GitHub/
 3. Nothing public before Henry/Andy approval EXCEPT the standing-authorized website draft publication lane.
 4. Vendor-vs-independent attribution is mandatory on every number: AA-measured vs vendor-published vs announcement-grade.
 5. Qwen4's Frontier List chart is always labeled vendor-published (Alibaba's own comparison). MiniMax M4 claims are announcement-grade — weights not yet released, no independent benchmarks at airtime.
-6. SFO video is manual open, never autoplay; re-locate cue beats before air.

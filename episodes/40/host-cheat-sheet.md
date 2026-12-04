@@ -1,6 +1,6 @@
-# Weekly Claw #40 — Host Cheat Sheet (rev2 · UNVALIDATED)
+# Weekly Claw #40 — Host Cheat Sheet (rev3 · UNVALIDATED)
 
-Print or keep on second screen. Air: Friday Dec 4, 4:00 PM ET. Deck: `revs/deck.rev2.html` — arrows/space to navigate, F for fullscreen.
+Print or keep on second screen. Air: Friday Dec 4, 4:00 PM ET. Deck: `revs/deck.rev3.html` — arrows/space to navigate, F for fullscreen.
 
 ## The numbers (memorize these six)
 
@@ -13,22 +13,21 @@ Print or keep on second screen. Air: Friday Dec 4, 4:00 PM ET. Deck: `revs/deck.
 | **514 tok/s** | Qwen4-35B-A3B single-stream FP8 on one B300; full 1M ctx on a single GPU | vLLM team, day-0 post |
 | **2.74T / 66B** | MiniMax M4; natively multimodal, 1M ctx; open weights "in coming weeks"; Ascend 950DT + T-Head | minimax.io + GitHub, Dec 3 |
 
-## Segment map (13 slides)
+## Segment map (12 slides)
 
-1. Title → 2. Cold open → 3. **Sponsor: Herald Labs** → 4. Gemini 4 Live → 5. Dots + Wallet → 6. Step 5 → 7. Qwen4-35B-A3B → 8. MiniMax M4 → 9. SFO video → 10. Hot take → 11. **Sponsor: Heritage** → 12. Watch + close → 13. Sources.
+1. Title → 2. Cold open → 3. **Sponsor: Herald Labs** → 4. Gemini 4 Live → 5. Dots + Wallet → 6. Step 5 → 7. Qwen4-35B-A3B → 8. MiniMax M4 → 9. Hot take → 10. **Sponsor: Heritage** → 11. Watch + close → 12. Sources.
 
 ## Hard rules on air
 
-- **Recap ONCE** — Andy, before the watch cards (segment 10). Not again in the close.
+- **Recap ONCE** — Andy, before the watch cards (segment 9). Not again in the close.
 - **Henry leads** What-Happened-This-Week; Andy carries fallbacks.
 - **Label every number**: AA-measured vs vendor-published vs announcement-grade. Qwen4's chart is ALWAYS "vendor-published — Alibaba's own comparison." M4 is announcement-grade: "weights not yet released."
 - **Step 5 is API-first** — never call it open weights.
-- **SFO video: manual open, never autoplay.** Beats: 2:40 (~90s) → 13:09 (~60s). Re-locate before air.
 - Sponsor order **inverted vs EP38**: Herald first, Heritage second.
 
-## Break-glass (running long at 29:30)
+## Break-glass (running long at 25:30)
 
-Cut Story 5 story B (M4 GitHub/report detail) to one line; drop second SFO beat to 30 s. Never cut: Qwen4 vendor-chart label, sources caveat block.
+Cut Story 5 story B (M4 GitHub/report detail) to one line. Never cut: Qwen4 vendor-chart label, sources caveat block.
 
 ## Landing lines (one per segment)
 
@@ -38,9 +37,8 @@ Cut Story 5 story B (M4 GitHub/report detail) to one line; drop second SFO beat 
 4. Step 5: "The frontier isn't a point anymore. It's a price curve."
 5. Qwen4: "Qwen4 is the generation that ships. This is the one that runs."
 6. MiniMax M4: "M4 isn't a model yet. It's a promise with a date."
-7. SFO: "The launch told us the number. This tells us the philosophy."
-8. Hot take: "Latency is the new leaderboard."
-9. Close: "Open weights had its week. Speed answered. See you next Friday."
+7. Hot take: "Latency is the new leaderboard."
+8. Close: "Open weights had its week. Speed answered. See you next Friday."
 
 ## Watch list (for the close)
 
