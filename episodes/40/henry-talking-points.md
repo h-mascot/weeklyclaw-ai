@@ -1,4 +1,4 @@
-# Weekly Claw #40 — Henry Section (rev4 · UNVALIDATED)
+# Weekly Claw #40 — Henry Section (rev5 · UNVALIDATED)
 
 Henry-led segments: cold open, all five "What Happened This Week" stories, hot take, close. Sources inline; every number carries its attribution class (AA-measured / vendor-published / announcement-grade).
 

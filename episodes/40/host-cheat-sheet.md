@@ -1,6 +1,6 @@
-# Weekly Claw #40 — Host Cheat Sheet (rev4 · UNVALIDATED)
+# Weekly Claw #40 — Host Cheat Sheet (rev5 · UNVALIDATED)
 
-Print or keep on second screen. Air: Friday Dec 4, 4:00 PM ET. Deck: `revs/deck.rev4.html` — arrows/space to navigate, F for fullscreen.
+Print or keep on second screen. Air: Friday Dec 4, 4:00 PM ET. Deck: `revs/deck.rev5.html` — arrows/space to navigate, F for fullscreen.
 
 ## The numbers (memorize these six)
 

@@ -1,11 +1,11 @@
-# Weekly Claw #40 — Show Agenda (rev4 · UNVALIDATED)
+# Weekly Claw #40 — Show Agenda (rev5 · UNVALIDATED)
 
 **Episode:** 40 — "Open weights had its week. Speed answered."
 **Show date:** Friday, December 4, 2026 · 4:00 PM ET (21:00 UTC)
 **Hosts:** Henry Mascot (@HiM) · Andy (@AndyML)
 **Target runtime:** ~30.5 min content · **Hard stop:** 45 minutes
 **Build path:** direct-hermes; rev2 = host-directed story swap (Henry, Telegram 14:10 ET Dec 4): slides 7–8 contents replaced with Qwen4-35B-A3B and MiniMax M4; rev3 = SFO dropped (Andy); rev4 = welcome intro added (Andy, 15:48 ET)
-**Deck:** `revs/deck.rev4.html` (12 slides) · **Speaker notes:** `speaker-notes.rev4.md`
+**Deck:** `revs/deck.rev5.html` (12 slides) · **Speaker notes:** `speaker-notes.rev5.md`
 **Research window:** Nov 20 → Dec 4, 2026 (EP39 aired Nov 20; Nov 27 episode skipped — five-day gap window used)
 
 ## Episode thesis
@@ -101,7 +101,7 @@ Five arc steps, five hooks. Henry reads the frame, hits the numbers, hands off.
 
 **Henry landing line:** "The eval era didn't end. It got demoted."
 
-**Andy fallback talk track:** See `speaker-notes.rev4.md` § s-seg-gemini (complete track).
+**Andy fallback talk track:** See `speaker-notes.rev5.md` § s-seg-gemini (complete track).
 
 **Handoff cue:** "Google wants your ears. OpenAI wants your errands — dots and a wallet."
 
@@ -127,7 +127,7 @@ Five arc steps, five hooks. Henry reads the frame, hits the numbers, hands off.
 
 **Henry landing line:** "Checkout was the last permission slip. It's signed."
 
-**Andy fallback talk track:** See `speaker-notes.rev4.md` § s-seg-dots.
+**Andy fallback talk track:** See `speaker-notes.rev5.md` § s-seg-dots.
 
 **Handoff cue:** "While the labs fight for your wallet, StepFun is fighting for your bill."
 
@@ -153,7 +153,7 @@ Five arc steps, five hooks. Henry reads the frame, hits the numbers, hands off.
 
 **Henry landing line:** "The frontier isn't a point anymore. It's a price curve."
 
-**Andy fallback talk track:** See `speaker-notes.rev4.md` § s-seg-step5.
+**Andy fallback talk track:** See `speaker-notes.rev5.md` § s-seg-step5.
 
 **Handoff cue:** "Cheaper intelligence needs efficient weights — which brings us to Alibaba's Qwen4."
 
@@ -179,7 +179,7 @@ Five arc steps, five hooks. Henry reads the frame, hits the numbers, hands off.
 
 **Henry landing line:** "Qwen4 is the generation that ships. This is the one that runs."
 
-**Andy fallback talk track:** See `speaker-notes.rev4.md` § s-seg-qwen.
+**Andy fallback talk track:** See `speaker-notes.rev5.md` § s-seg-qwen.
 
 **Handoff cue:** "And the biggest number of the week isn't a release — it's a promise."
 
@@ -206,7 +206,7 @@ Five arc steps, five hooks. Henry reads the frame, hits the numbers, hands off.
 
 **Henry landing line:** "M4 isn't a model yet. It's a promise with a date."
 
-**Andy fallback talk track:** See `speaker-notes.rev4.md` § s-seg-minimax.
+**Andy fallback talk track:** See `speaker-notes.rev5.md` § s-seg-minimax.
 
 **Handoff cue:** "Which raises the question this episode keeps circling — video first."
 
@@ -231,7 +231,7 @@ Five arc steps, five hooks. Henry reads the frame, hits the numbers, hands off.
 
 **Henry landing line:** "Latency is the new leaderboard."
 
-**Andy fallback talk track:** See `speaker-notes.rev4.md` § s-hot-take.
+**Andy fallback talk track:** See `speaker-notes.rev5.md` § s-hot-take.
 
 **Handoff cue:** "Let's put the week in one breath — recap."
 
@@ -250,7 +250,7 @@ Five arc steps, five hooks. Henry reads the frame, hits the numbers, hands off.
 
 **Andy landing line:** "That was the week: the weights got free, the answers got fast, and the bill got small."
 
-**Henry fallback:** if Andy is offline, Henry reads the recap from `speaker-notes.rev4.md` § recap verbatim — still exactly once.
+**Henry fallback:** if Andy is offline, Henry reads the recap from `speaker-notes.rev5.md` § recap verbatim — still exactly once.
 
 **Handoff cue:** "Two minutes on the sponsors, then where to follow."
 
