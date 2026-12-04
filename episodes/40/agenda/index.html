@@ -22,21 +22,21 @@ h2,h3,h4 { line-height:1.05; margin-top:2em; }
 p,li { max-width:78ch; }
 code { background:rgba(36,32,28,.08); padding:.1em .3em; border-radius:4px; }
 </style>
-<script defer src="https://analytics.henrymascot.com/script.js" data-website-id="d3a6d170-e9f1-4301-a801-50ce6aadcaf1" data-tag="WeeklyClaw"></script></head>
+</head>
 <body>
 <header><nav class="shell" aria-label="Episode navigation"><a class="wordmark" href="/">Weekly Claw</a><div><a class="button secondary" href="/episodes">Episodes</a> <a class="button" href="/episodes/40/deck">Open slides</a></div></nav></header>
 <main class="shell">
-<section class="intro"><p class="eyebrow">Episode 40 · December 4, 2026</p><h1>Open weights had its week. Speed answered.</h1><p>Two races ran at once this week. The open-weights community had its biggest seven days of the fall: China Telecom open-sourced Xing4.1-Preview — 285B total parameters…</p></section>
-<article><h2>Weekly Claw #40 — Show Agenda (rev1 · UNVALIDATED)</h2>
+<section class="intro"><p class="eyebrow">Episode 40 · December 4, 2026</p><h1>Open weights had its week. Speed answered.</h1><p>Two races ran at once this week. The open-weights community had its biggest seven days of the fall: Alibaba shipped Qwen4-35B-A3B — the first open model of the Qwen4…</p></section>
+<article><h2>Weekly Claw #40 — Show Agenda (rev2 · UNVALIDATED)</h2>
 <p><strong>Episode:</strong> 40 — &quot;Open weights had its week. Speed answered.&quot;</p>
 <p><strong>Show date:</strong> Friday, December 4, 2026 · 4:00 PM ET (21:00 UTC)</p>
 <p><strong>Hosts:</strong> Henry Mascot (@HiM) · Andy (@AndyML)</p>
 <p><strong>Target runtime:</strong> ~34.5 min content · <strong>Hard stop:</strong> 45 minutes</p>
-<p><strong>Build path:</strong> direct-hermes (Cursor WeeklyClawDeckBuilder unavailable in this environment)</p>
-<p><strong>Deck:</strong> <code>revs/deck.rev1.html</code> (13 slides) · <strong>Speaker notes:</strong> <code>speaker-notes.rev1.md</code></p>
-<p><strong>Research window:</strong> Nov 20 → Dec 3, 2026 (EP39 aired Nov 20; Nov 27 episode skipped — five-day gap window used)</p>
+<p><strong>Build path:</strong> direct-hermes; rev2 = host-directed story swap (Henry, Telegram 14:10 ET Dec 4): slides 7–8 contents replaced with Qwen4-35B-A3B and MiniMax M4</p>
+<p><strong>Deck:</strong> <code>revs/deck.rev2.html</code> (13 slides) · <strong>Speaker notes:</strong> <code>speaker-notes.rev2.md</code></p>
+<p><strong>Research window:</strong> Nov 20 → Dec 4, 2026 (EP39 aired Nov 20; Nov 27 episode skipped — five-day gap window used)</p>
 <h3>Episode thesis</h3>
-<p>Two races ran at once this week. The open-weights community had its biggest seven days of the fall: China Telecom open-sourced Xing4.1-Preview — 285B total parameters trained on 8,192 Ascend 910C chips, Apache-2.0, 1M context; Ant Group open-sourced its 560B medical family under MIT; Mistral shipped 1.2B multimodal embeddings; Ai2 shipped five fully open models from 275M to 2.7B with checkpoints, code and evals. Capability is diffusing at every scale. Meanwhile the closed labs stopped competing on benchmarks and started competing on seconds and dollars: Google led a flagship launch with a latency number — 0.39 seconds to first audio — plus a live translator at under two seconds; StepFun&#x27;s whole victory lap is &quot;same capability, 53% fewer tokens, 36% cheaper per task&quot;; and OpenAI gave every Plus subscriber a proactive dot with a Wallet built on four card networks behind it. The throughline for the episode: <strong>when intelligence converges, the moat moves from weights to watts — latency, cost-per-task, distribution, and the silicon underneath.</strong></p>
+<p>Two races ran at once this week. The open-weights community had its biggest seven days of the fall: Alibaba shipped Qwen4-35B-A3B — the first open model of the Qwen4 generation, 35B total / 3B active, native 1M context, Apache-2.0, day-0 in llama.cpp and vLLM at 514 tok/s single-stream on one B300; and MiniMax announced M4 — 2.74T total / 66B active, natively multimodal, 1M context, open weights promised within weeks, built for Huawei Ascend and T-Head silicon. Meanwhile the closed labs stopped competing on benchmarks and started competing on seconds and dollars: Google led a flagship launch with a latency number — 0.39 seconds to first audio — plus a live translator at under two seconds; StepFun&#x27;s whole victory lap is &quot;same capability, 53% fewer tokens, 36% cheaper per task&quot;; and OpenAI gave every Plus subscriber a proactive dot with a Wallet built on four card networks behind it. The throughline for the episode: <strong>when intelligence converges, the moat moves from weights to watts — latency, cost-per-task, distribution, and the silicon underneath.</strong></p>
 <h3>Segment map (build reference)</h3>
 <p>| # | Segment | Minutes | Cumulative |</p>
 <p>|---|---|---|---|</p>
@@ -45,39 +45,39 @@ code { background:rgba(36,32,28,.08); padding:.1em .3em; border-radius:4px; }
 <p>| 3 | News 1/5 · Gemini 4 Live + Live Translate | 4.0 | 4:00–8:00 |</p>
 <p>| 4 | News 2/5 · Dots worldwide + ChatGPT Wallet | 3.5 | 8:00–11:30 |</p>
 <p>| 5 | News 3/5 · Step 5 efficiency frontier | 3.5 | 11:30–15:00 |</p>
-<p>| 6 | News 4/5 · Xing4.1 on Ascend | 3.5 | 15:00–18:30 |</p>
-<p>| 7 | News 5/5 · Open-weights week (Olmicro, Clipstral, LingSante) | 3.5 | 18:30–22:00 |</p>
+<p>| 6 | News 4/5 · Qwen4-35B-A3B | 3.5 | 15:00–18:30 |</p>
+<p>| 7 | News 5/5 · MiniMax M4 | 3.5 | 18:30–22:00 |</p>
 <p>| 8 | Signal From Outside · Latent Space Gemini 4 (manual, 2 beats) | 4.0 | 22:00–26:00 |</p>
 <p>| 9 | Hot take · weights → watts | 3.5 | 26:00–29:30 |</p>
 <p>| 10 | Recap of the week (Andy-led, spoken once) | 1.5 | 29:30–31:00 |</p>
 <p>| 11 | Sponsor · Heritage Telecom | 2.0 | 31:00–33:00 |</p>
 <p>| 12 | Watch list + close | 1.5 | 33:00–34:30 |</p>
-<p>Break-glass: if running long at the 29:30 mark, cut News 5/5 story B (LingSante detail) to one line and drop the second SFO play beat to 30 seconds. Never cut the self-reported-vs-independent caveat on Xing4.1 or the sources caveat block.</p>
+<p>Break-glass: if running long at the 29:30 mark, cut News 5/5 story B (M4 GitHub/report detail) to one line and drop the second SFO play beat to 30 seconds. Never cut the vendor-chart label on Qwen4 or the sources caveat block.</p>
 <p>---</p>
 <h3>1 · Cold open (2.5 min)</h3>
 <p><strong>Visual cue:</strong> Title → cold open slide. Five arc steps, five hooks. Henry opens, reads the frame, hits the numbers, hands off.</p>
 <p><strong>Segment talking points:</strong></p>
 <ul>
-<li>Frame: two races in one week — open weights diffusing at every scale, closed labs competing on seconds and dollars.</li>
+<li>Frame: two races in one week — open weights shipping a new generation, closed labs competing on seconds and dollars.</li>
 <li>Gemini 4 Live: 0.39 s to first audio, 3x faster than 3.8 Live; Live Translate under 2 s, 2,000+ voices.</li>
 <li>OpenAI: dots worldwide on Plus; Wallet with Amex/Chase/Mastercard/Visa.</li>
 <li>Step 5: AA index 40 vs 29 on 53% fewer tokens.</li>
-<li>Xing4.1: 285B/17B on 8,192 Ascend 910C chips, Apache-2.0.</li>
-<li>Open week: Olmicro 275M–2.7B, Clipstral 1.2B, LingSante 560B.</li>
+<li>Qwen4-35B-A3B: 35B/3B active, 1M context, Apache-2.0, 514 tok/s on one B300.</li>
+<li>MiniMax M4: 2.74T/66B active, 1M context, open weights within weeks.</li>
 </ul>
 <p><strong>Henry&#x27;s talking points:</strong></p>
 <ul>
 <li>&quot;Google launched a model this week and led with a stopwatch.&quot;</li>
 <li>&quot;StepFun&#x27;s victory lap wasn&#x27;t a benchmark — it was the bill.&quot;</li>
-<li>&quot;And in the same seven days, open weights showed up at 275 million parameters and 560 billion.&quot;</li>
+<li>&quot;And in the same seven days, Alibaba shipped a production Qwen4 and MiniMax promised 2.74 trillion.&quot;</li>
 <li>&quot;The weights are free. The watts are not.&quot;</li>
 </ul>
 <p><strong>Henry landing line:</strong> &quot;Open weights had its week. Speed answered.&quot;</p>
-<p><strong>Andy fallback talk track:</strong> It is the first Friday of December, and the AI week that just ended ran two races at once. Google launched Gemini 4 Live and led with a stopwatch — 0.39 seconds to first audio, three times faster than its last live model, plus a translator that keeps up with speech in under two seconds. OpenAI put dots in every Plus account on earth and built a wallet with Amex, Chase, Mastercard and Visa behind agent checkout. StepFun&#x27;s new Step 5 doubled its intelligence index score while burning half the tokens. And open weights had its biggest week of the fall — a 285-billion-parameter model trained entirely on Chinese Ascend chips, given away under an Apache license, plus medical weights, embeddings, and a five-model suite from Ai2. Five stories, one video, thirty-five minutes. Stay with us.</p>
+<p><strong>Andy fallback talk track:</strong> It is the first Friday of December, and the AI week that just ended ran two races at once. Google launched Gemini 4 Live and led with a stopwatch — 0.39 seconds to first audio, three times faster than its last live model, plus a translator that keeps up with speech in under two seconds. OpenAI put dots in every Plus account on earth and built a wallet with Amex, Chase, Mastercard and Visa behind agent checkout. StepFun&#x27;s new Step 5 doubled its intelligence index score while burning half the tokens. And open weights had its biggest week of the fall — Alibaba shipped the first open Qwen4, thirty-five billion parameters with a million-token context that runs on a single GPU, and MiniMax announced M4, two-point-seven-four trillion parameters with open weights promised within weeks. Five stories, one video, thirty-five minutes. Stay with us.</p>
 <p><strong>Handoff cue:</strong> &quot;First — The Herald Labs.&quot;</p>
 <p><strong>Sources / production notes:</strong></p>
 <ul>
-<li>Primary: blog.google Gemini 4 Live + Live Translate (dated Dec 2, 2026); openai.com dots post; stepfun.com/step-5/; HF XingChen-AGI/Xing4.1-Preview; allenai.org/blog/olmicro; mistral.ai Clipstral post; Business Wire Ant release.</li>
+<li>Primary: blog.google Gemini 4 Live + Live Translate (dated Dec 2, 2026); openai.com dots post; stepfun.com/step-5/; huggingface.co/Qwen/Qwen4-35B-A3B; blog.vllm.ai day-0 post; minimax.io/blog/m4; github.com/MiniMax-AI/MiniMax-M4.</li>
 <li>Cut instruction: if pre-show runs long, cold open compresses to 90 seconds; never drop the frame line.</li>
 <li>Host resources: deck <code>s-cold-open</code>; hooks carry the numbers.</li>
 </ul>
@@ -110,7 +110,7 @@ code { background:rgba(36,32,28,.08); padding:.1em .3em; border-radius:4px; }
 <li>&quot;When Google leads with latency, every latency number in the industry just became an eval.&quot;</li>
 </ul>
 <p><strong>Henry landing line:</strong> &quot;The eval era didn&#x27;t end. It got demoted.&quot;</p>
-<p><strong>Andy fallback talk track:</strong> See <code>speaker-notes.rev1.md</code> § s-seg-gemini (complete track).</p>
+<p><strong>Andy fallback talk track:</strong> See <code>speaker-notes.rev2.md</code> § s-seg-gemini (complete track).</p>
 <p><strong>Handoff cue:</strong> &quot;Google wants your ears. OpenAI wants your errands — dots and a wallet.&quot;</p>
 <p><strong>Sources / production notes:</strong></p>
 <ul>
@@ -134,7 +134,7 @@ code { background:rgba(36,32,28,.08); padding:.1em .3em; border-radius:4px; }
 <li>&quot;Proactive assistants just got a default install base.&quot;</li>
 </ul>
 <p><strong>Henry landing line:</strong> &quot;Checkout was the last permission slip. It&#x27;s signed.&quot;</p>
-<p><strong>Andy fallback talk track:</strong> See <code>speaker-notes.rev1.md</code> § s-seg-dots.</p>
+<p><strong>Andy fallback talk track:</strong> See <code>speaker-notes.rev2.md</code> § s-seg-dots.</p>
 <p><strong>Handoff cue:</strong> &quot;While the labs fight for your wallet, StepFun is fighting for your bill.&quot;</p>
 <p><strong>Sources / production notes:</strong></p>
 <ul>
@@ -158,60 +158,62 @@ code { background:rgba(36,32,28,.08); padding:.1em .3em; border-radius:4px; }
 <li>&quot;AA&#x27;s verdict: below average in intelligence, well priced. That&#x27;s a compliment now.&quot;</li>
 </ul>
 <p><strong>Henry landing line:</strong> &quot;The frontier isn&#x27;t a point anymore. It&#x27;s a price curve.&quot;</p>
-<p><strong>Andy fallback talk track:</strong> See <code>speaker-notes.rev1.md</code> § s-seg-step5.</p>
-<p><strong>Handoff cue:</strong> &quot;Cheaper intelligence needs cheaper silicon — which brings us to 8,192 Ascend chips.&quot;</p>
+<p><strong>Andy fallback talk track:</strong> See <code>speaker-notes.rev2.md</code> § s-seg-step5.</p>
+<p><strong>Handoff cue:</strong> &quot;Cheaper intelligence needs efficient weights — which brings us to Alibaba&#x27;s Qwen4.&quot;</p>
 <p><strong>Sources / production notes:</strong></p>
 <ul>
 <li>Primary: https://www.stepfun.com/step-5/ (official, vendor-measured); https://artificialanalysis.ai/models/step-5 (AA-measured index 40).</li>
 <li>Label vendor vs AA numbers on air. Do not claim open weights for Step 5 (API-first; Preview weights only).</li>
 </ul>
-<h3>6 · News 4/5 — Xing4.1-Preview on Ascend (3.5 min)</h3>
-<p><strong>Visual cue:</strong> <code>s-seg-xing</code>. Left: HF model-card capture. Right: self-reported bench-table receipt.</p>
+<h3>6 · News 4/5 — Qwen4-35B-A3B (3.5 min)</h3>
+<p><strong>Visual cue:</strong> <code>s-seg-qwen</code>. Left: HF model-card capture. Right: Alibaba&#x27;s Frontier List bench chart (vendor-published).</p>
 <p><strong>Segment talking points:</strong></p>
 <ul>
-<li>China Telecom AI; open weights Nov 23; Apache-2.0; HF + GitHub.</li>
-<li>285B total / 17B active; native 1M context; agentic coding + long-horizon focus.</li>
-<li>Trained on 8,192 Ascend 910C chips with MindSpore; MLA + DSA from DeepSeek V3.2; SGLang/vLLM compatible.</li>
-<li>Self-reported table: MMLU-Pro 85.2 vs 87.83/88; GPQA-D 89.34 vs 93.91/91.88; SWE-Bench Pro V2 Hard51 74.5 vs 88.2/84.3; TB2.1 80.8 vs 87.6/88.2.</li>
-<li>Frame: silicon sovereignty — frontier-class on domestic chips, given away.</li>
+<li>Alibaba; first open model of the Qwen4 generation; released Dec 4; Apache-2.0; HF + day-0 in Transformers, vLLM, SGLang, llama.cpp, MLX.</li>
+<li>35B total / 3B active MoE (256 experts, 8 routed + 1 shared) + 20B n-gram embedding + 2B MTP; vision encoder; hybrid linear + sparse attention; native 1M context.</li>
+<li>vLLM day-0: 514 tok/s single-stream FP8 on one B300; full 1M context on a single GPU; BF16/FP8/GGUF checkpoints.</li>
+<li>Vendor chart vs Qwen3.8-Flash-Next / Qwen3.8-27B / Inkling2 Mini: wins AutomationBench-AA (57.9 vs 55.9), DeepSWE v1.1 (61.8 vs 58.7), HealthBench Professional (47.4 vs 34.8); ties Chartography; trails on Terminal Bench 4.1, FrontierCode-AA 2.0, AA-Briefcase Elo, APEX Agents v1.1.</li>
+<li>Frame: frontier-adjacent capability at a tenth of the serving footprint — the generation that ships.</li>
 </ul>
 <p><strong>Henry&#x27;s talking points:</strong></p>
 <ul>
-<li>&quot;The model is the announcement. The chips are the story.&quot;</li>
-<li>&quot;Strong for an open Ascend build. Not frontier-top — and they published the gap themselves.&quot;</li>
-<li>&quot;Export control built a silo. The silo just shipped open weights.&quot;</li>
+<li>&quot;Thirty-five billion total, three billion active — and it argues with models ten times its size.&quot;</li>
+<li>&quot;A million tokens of context on a single GPU. The spec sheet, not the press release.&quot;</li>
+<li>&quot;It wins the agentic benches and loses the coding benches — and they published the chart anyway.&quot;</li>
 </ul>
-<p><strong>Henry landing line:</strong> &quot;The gap is real. The gap is closing. And it&#x27;s Apache-2.0.&quot;</p>
-<p><strong>Andy fallback talk track:</strong> See <code>speaker-notes.rev1.md</code> § s-seg-xing.</p>
-<p><strong>Handoff cue:</strong> &quot;China Telecom wasn&#x27;t the only one shipping weights this week.&quot;</p>
+<p><strong>Henry landing line:</strong> &quot;Qwen4 is the generation that ships. This is the one that runs.&quot;</p>
+<p><strong>Andy fallback talk track:</strong> See <code>speaker-notes.rev2.md</code> § s-seg-qwen.</p>
+<p><strong>Handoff cue:</strong> &quot;And the biggest number of the week isn&#x27;t a release — it&#x27;s a promise.&quot;</p>
 <p><strong>Sources / production notes:</strong></p>
 <ul>
-<li>Primary: https://huggingface.co/XingChen-AGI/Xing4.1-Preview (README table verbatim) + https://github.com/XingChen-AGI/Xing4.1-Preview.</li>
-<li>CAVEAT (mandatory on air): eval table is SELF-REPORTED by the vendor; comparison columns vendor-reported; no independent reproduction yet.</li>
+<li>Primary: https://huggingface.co/Qwen/Qwen4-35B-A3B (model card, verified Dec 4); https://blog.vllm.ai/2026/12/04/qwen4-35b-a3b/ (day-0, verified Dec 4); https://www.qwencloud.com/models/qwen4-35b-a3b.</li>
+<li>CAVEAT (mandatory on air): the Frontier List chart is Alibaba&#x27;s own comparison — vendor-published; label it every time.</li>
 </ul>
-<h3>7 · News 5/5 — Open-weights week (3.5 min)</h3>
-<p><strong>Visual cue:</strong> <code>s-seg-openw</code>. Left: trio receipt card. Right: LingSante story (reuses bench-facts receipt).</p>
+<h3>7 · News 5/5 — MiniMax M4 (3.5 min)</h3>
+<p><strong>Visual cue:</strong> <code>s-seg-minimax</code>. Left: minimax.io announcement capture. Right: GitHub repo capture.</p>
 <p><strong>Segment talking points:</strong></p>
 <ul>
-<li>Olmicro (Ai2, Dec 1): five fully open base models, 275M–2.7B, intermediate checkpoints + training code + evals.</li>
-<li>Clipstral (Mistral, Nov 30): 1.2B open-weight multimodal embeddings — images, video, multilingual text; Apache-2.0.</li>
-<li>LingSante (Ant, Nov 22–23): 3.1-flash 560B/25B, 1M context, MIT; air-VL 124B/5.5B; powers Afu (150M users, ~20M consults/day).</li>
-<li>InclusionMed launched with 29 institutions; flash #1 among open medical models (second overall behind GPT-6 Astra, per card).</li>
-<li>Research models, not medical devices — mandatory caveat.</li>
+<li>MiniMax; announced Dec 3; &quot;the most intelligent model we have ever trained&quot;; API-first with coding subscription plans.</li>
+<li>2.74T total / 66B active; natively multimodal MoE; 1M context.</li>
+<li>Engineering: MSA2 sparse attention + MFlashKV — KV cache offloaded to SSD at runtime, easing HBM limits.</li>
+<li>Hardware: trained on Huawei Ascend 950DT and T-Head Zhenwu clusters; claim: on 950DT, higher throughput and lower latency than many smaller open-weight models on GB300.</li>
+<li>Weights: not yet released — repo says &quot;We will release the weights soon&quot;; blog promises open weights in the coming weeks after safety evals.</li>
+<li>Frame: frontier scale on domestic silicon — and a dated promise to hold them to.</li>
 </ul>
 <p><strong>Henry&#x27;s talking points:</strong></p>
 <ul>
-<li>&quot;275 million to 560 billion, one week, all open.&quot;</li>
-<li>&quot;Ai2 ships the checkpoints so you can study learning, not just use it.&quot;</li>
-<li>&quot;Ant shipped the most-regulated vertical there is — medicine — and open-sourced it.&quot;</li>
+<li>&quot;Two-point-seven-four trillion parameters — and the pitch is the hardware bill.&quot;</li>
+<li>&quot;KV cache on SSDs: the constraint moved from memory to bandwidth, and they designed around it.&quot;</li>
+<li>&quot;API today, weights &#x27;soon.&#x27; Hold them to the date.&quot;</li>
 </ul>
-<p><strong>Henry landing line:</strong> &quot;Whatever scale you needed, somebody open-sourced it this week.&quot;</p>
-<p><strong>Andy fallback talk track:</strong> See <code>speaker-notes.rev1.md</code> § s-seg-openw.</p>
+<p><strong>Henry landing line:</strong> &quot;M4 isn&#x27;t a model yet. It&#x27;s a promise with a date.&quot;</p>
+<p><strong>Andy fallback talk track:</strong> See <code>speaker-notes.rev2.md</code> § s-seg-minimax.</p>
 <p><strong>Handoff cue:</strong> &quot;Which raises the question this episode keeps circling — video first.&quot;</p>
 <p><strong>Sources / production notes:</strong></p>
 <ul>
-<li>Primary: https://allenai.org/blog/olmicro (2026-12-01); https://mistral.ai/news/mistral-multimodal-embed/ (2026-11-30); Business Wire Ant release (Nov 22) + HF inclusionAI cards (MIT verified in card frontmatter).</li>
-<li>Cut instruction: if long, LingSante detail compresses to the trio-card line.</li>
+<li>Primary: https://www.minimax.io/blog/m4 (verified Dec 4); https://github.com/MiniMax-AI/MiniMax-M4 (verified Dec 4, README + technical report PDF).</li>
+<li>CAVEAT (mandatory on air): announcement-grade — weights not yet released, no independent benchmarks at airtime; the GB300 comparison is MiniMax&#x27;s own claim.</li>
+<li>Cut instruction: if long, the M4 GitHub/report detail compresses to the repo line.</li>
 </ul>
 <h3>8 · Signal From Outside — Latent Space Gemini 4 (4.0 min)</h3>
 <p><strong>Visual cue:</strong> <code>s-signal-outside</code>. Poster + cue beats card. Manual open, NOT autoplay.</p>
@@ -228,7 +230,7 @@ code { background:rgba(36,32,28,.08); padding:.1em .3em; border-radius:4px; }
 <li>&quot;&#x27;Grading like an engineering reviewer&#x27; is the whole benchmark culture war in five words.&quot;</li>
 </ul>
 <p><strong>Henry landing line:</strong> &quot;The launch told us the number. This tells us the philosophy.&quot;</p>
-<p><strong>Andy fallback talk track:</strong> See <code>speaker-notes.rev1.md</code> § s-signal-outside.</p>
+<p><strong>Andy fallback talk track:</strong> See <code>speaker-notes.rev2.md</code> § s-signal-outside.</p>
 <p><strong>Handoff cue:</strong> &quot;Hold that grading philosophy — it&#x27;s about to become the hot take.&quot;</p>
 <p><strong>Sources / production notes:</strong></p>
 <ul>
@@ -240,7 +242,7 @@ code { background:rgba(36,32,28,.08); padding:.1em .3em; border-radius:4px; }
 <p><strong>Segment talking points:</strong></p>
 <ul>
 <li>Proposition: when intelligence converges, the moat moves from weights to watts — seconds, cost-per-task, distribution, silicon.</li>
-<li>Evidence: Google headline = 0.39 s; Step 5 headline = tokens and dollars; open week = capability diffusing at every scale.</li>
+<li>Evidence: Google headline = 0.39 s; Step 5 headline = tokens and dollars; open week = Qwen4 arriving in production.</li>
 <li>Mind-changer: a double-digit AA-index jump that also wins live voice — convergence has a hole if someone clears the bar by a mile.</li>
 </ul>
 <p><strong>Henry&#x27;s talking points:</strong></p>
@@ -249,7 +251,7 @@ code { background:rgba(36,32,28,.08); padding:.1em .3em; border-radius:4px; }
 <li>&quot;The weights are free. The watts are not.&quot;</li>
 </ul>
 <p><strong>Henry landing line:</strong> &quot;Latency is the new leaderboard.&quot;</p>
-<p><strong>Andy fallback talk track:</strong> See <code>speaker-notes.rev1.md</code> § s-hot-take.</p>
+<p><strong>Andy fallback talk track:</strong> See <code>speaker-notes.rev2.md</code> § s-hot-take.</p>
 <p><strong>Handoff cue:</strong> &quot;Let&#x27;s put the week in one breath — recap.&quot;</p>
 <p><strong>Sources / production notes:</strong> Receipt reuse is declared on-slide (&quot;Same receipt as story one&quot;). Do not add new claims here.</p>
 <h3>10 · Recap of the week (Andy-led, spoken once) (1.5 min)</h3>
@@ -259,11 +261,11 @@ code { background:rgba(36,32,28,.08); padding:.1em .3em; border-radius:4px; }
 <li>Gemini 4 Live: 0.39 s to first audio; Live Translate under 2 s, 2,000+ voices.</li>
 <li>OpenAI: dots worldwide on Plus; Wallet with four card networks behind agent checkout.</li>
 <li>Step 5: AA index 40 vs 29, 53% fewer tokens, cost per task −36%.</li>
-<li>Xing4.1: 285B/17B open weights, trained on 8,192 Ascend 910C chips, Apache-2.0.</li>
-<li>Open week: Olmicro 275M–2.7B, Clipstral 1.2B Apache-2.0, LingSante 560B MIT.</li>
+<li>Qwen4-35B-A3B: 35B/3B active, 1M context, Apache-2.0 — 514 tok/s on one B300.</li>
+<li>MiniMax M4: 2.74T/66B active, 1M context — open weights promised within weeks.</li>
 </ul>
 <p><strong>Andy landing line:</strong> &quot;That was the week: the weights got free, the answers got fast, and the bill got small.&quot;</p>
-<p><strong>Henry fallback:</strong> if Andy is offline, Henry reads the recap from <code>speaker-notes.rev1.md</code> § recap verbatim — still exactly once.</p>
+<p><strong>Henry fallback:</strong> if Andy is offline, Henry reads the recap from <code>speaker-notes.rev2.md</code> § recap verbatim — still exactly once.</p>
 <p><strong>Handoff cue:</strong> &quot;Two minutes on the sponsors, then where to follow.&quot;</p>
 <h3>11 · Sponsor — Heritage Telecom (2.0 min)</h3>
 <p><strong>Visual cue:</strong> Heritage sponsor video, manual play; poster fallback.</p>
@@ -282,7 +284,7 @@ code { background:rgba(36,32,28,.08); padding:.1em .3em; border-radius:4px; }
 <ul>
 <li>Watch 1: does 0.39 s survive real networks/accents; Live Translate landing in Meet/Assistant.</li>
 <li>Watch 2: does Step 5&#x27;s −36% cost hold under real developer workloads; open Step 5 ever?</li>
-<li>Watch 3: independent reproduction of Xing4.1&#x27;s agentic rows; a second Ascend-trained frontier model before year-end.</li>
+<li>Watch 3: M4&#x27;s weights clock — checkpoint date, license, and what hardware 2.74T actually runs on.</li>
 <li>Follow: weeklyclaw.ai · YouTube · X · Discord QR.</li>
 </ul>
 <p><strong>Henry&#x27;s talking points:</strong></p>
@@ -298,8 +300,8 @@ code { background:rgba(36,32,28,.08); padding:.1em .3em; border-radius:4px; }
 <li>&quot;What Happened This Week&quot; segments are <strong>Henry-led</strong>; Andy carries fallback tracks in speaker notes.</li>
 <li>The recap is delivered <strong>exactly once</strong>, Andy-led, segment 10 — never twice, never in the close.</li>
 <li>Nothing public before Henry/Andy approval EXCEPT the standing-authorized website draft publication lane.</li>
-<li>Vendor-vs-independent attribution is mandatory on every number: AA-measured vs vendor-published vs self-reported.</li>
-<li>Xing4.1 eval rows are always labeled self-reported. LingSante is always labeled a research model, not a medical device.</li>
+<li>Vendor-vs-independent attribution is mandatory on every number: AA-measured vs vendor-published vs announcement-grade.</li>
+<li>Qwen4&#x27;s Frontier List chart is always labeled vendor-published (Alibaba&#x27;s own comparison). MiniMax M4 claims are announcement-grade — weights not yet released, no independent benchmarks at airtime.</li>
 <li>SFO video is manual open, never autoplay; re-locate cue beats before air.</li>
 </ol></article>
 </main>

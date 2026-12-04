@@ -202,7 +202,7 @@ h3{font-size:1.35rem;line-height:1;margin-bottom:8px;}
     <h1 style="font-size:4.7rem;text-align:center;margin-bottom:6px;"><span class="gradient-text">Weekly Claw</span></h1>
     <div class="gradient-line wide"></div>
     <p class="subtitle text-center mt-2" style="max-width:980px;">
-      Open weights had its biggest week of the fall &mdash; a 285B Ascend-trained agent model from China Telecom, a 560B medical model from Ant, embeddings from Mistral, a five-model suite from Ai2. The closed labs answered with seconds: Google put a live model at 0.39 s to first audio, StepFun doubled its intelligence index on 53% fewer tokens, and OpenAI gave every Plus subscriber an assistant with a wallet.
+      Open weights had its biggest week of the fall &mdash; Alibaba shipped the first open model of the Qwen4 generation with a native million-token context, and MiniMax put a 2.74T frontier model on the open-weights clock. The closed labs answered with seconds: Google put a live model at 0.39 s to first audio, StepFun doubled its intelligence index on 53% fewer tokens, and OpenAI gave every Plus subscriber an assistant with a wallet.
     </p>
     <div class="mt-3" style="display:flex;gap:12px;flex-wrap:wrap;justify-content:center;">
       <span class="pill blue">Hosts: @AndyML &middot; @HiM</span>
@@ -223,20 +223,20 @@ h3{font-size:1.35rem;line-height:1;margin-bottom:8px;}
     <div class="part-label">Cold open &middot; the frame</div>
     <h2 class="text-center">Open weights had its week. <span class="gradient-text">Speed answered.</span></h2>
     <div class="gradient-line"></div>
-    <p class="subtitle text-center mt-1" style="max-width:980px;">Two races ran at once: the open-weights community shipped frontier-adjacent models at every scale from 275M to 560B &mdash; while the closed labs stopped competing on benchmarks and started competing on latency, cost-per-task, and who gets to hold your credit card.</p>
+    <p class="subtitle text-center mt-1" style="max-width:980px;">Two races ran at once: Alibaba shipped the first open Qwen4 and MiniMax put a 2.74T frontier model on the open-weights clock &mdash; while the closed labs stopped competing on benchmarks and started competing on latency, cost-per-task, and who gets to hold your credit card.</p>
     <div class="mt-3 arc-wrap">
       <div class="arc-step now"><div class="arc-num">1</div><div class="arc-label">Gemini 4 Live</div></div>
       <div class="arc-step"><div class="arc-num">2</div><div class="arc-label">Dots &amp; Wallet</div></div>
       <div class="arc-step"><div class="arc-num">3</div><div class="arc-label">Step 5</div></div>
-      <div class="arc-step"><div class="arc-num">4</div><div class="arc-label">Ascend goes open</div></div>
-      <div class="arc-step"><div class="arc-num">5</div><div class="arc-label">Open-weights week</div></div>
+      <div class="arc-step"><div class="arc-num">4</div><div class="arc-label">Qwen4 generation</div></div>
+      <div class="arc-step"><div class="arc-num">5</div><div class="arc-label">MiniMax M4</div></div>
     </div>
     <div class="mt-3" style="width:100%;display:flex;flex-direction:column;align-items:center;">
       <div class="hook"><span class="hook-num gradient-text">&#127911;</span><span class="hook-text">Google launched <span class="orange">Gemini 4 Live</span>: 0.39 seconds to first audio (3x faster than 3.8 Live) &mdash; plus <span class="orange">Live Translate</span>, under two seconds of translation latency, 2,000+ voices.</span></div>
       <div class="hook"><span class="hook-num gradient-text">&#128190;</span><span class="hook-text">OpenAI brought <span class="orange">dots to ChatGPT Plus worldwide</span> (EEA, UK, Switzerland added) &mdash; and <span class="orange">ChatGPT Wallet</span> with Amex, Chase, Mastercard and Visa behind checkout.</span></div>
       <div class="hook"><span class="hook-num gradient-text">&#9881;</span><span class="hook-text">StepFun&rsquo;s <span class="orange">Step 5</span> scores 40 on the AA Intelligence Index &mdash; up from 29 &mdash; while using <span class="orange">53% fewer output tokens</span> per task and cutting cost per task 36%.</span></div>
-      <div class="hook"><span class="hook-num gradient-text">&#127970;</span><span class="hook-text">China Telecom open-sourced <span class="orange">Xing4.1-Preview</span>: 285B total / 17B active, trained on <span class="orange">8,192 Ascend 910C chips</span>, Apache-2.0, 1M context.</span></div>
-      <div class="hook"><span class="hook-num gradient-text">&#128230;</span><span class="hook-text">And the rest of the open week: <span class="orange">Ai2&rsquo;s Olmicro</span> (five models, 275M&ndash;2.7B), Mistral&rsquo;s <span class="orange">Clipstral</span> embeddings (1.2B, Apache-2.0), Ant&rsquo;s <span class="orange">LingSante-3.1-flash</span> (560B, MIT, #1 open medical).</span></div>
+      <div class="hook"><span class="hook-num gradient-text">&#127970;</span><span class="hook-text">Alibaba shipped <span class="orange">Qwen4-35B-A3B</span>: 35B total / 3B active, <span class="orange">1M context</span>, Apache-2.0 &mdash; day-0 llama.cpp and vLLM, <span class="orange">514 tok/s</span> single-stream on one B300.</span></div>
+      <div class="hook"><span class="hook-num gradient-text">&#128230;</span><span class="hook-text">MiniMax <span class="orange">M4</span>: <span class="orange">2.74T</span> total / 66B active, 1M context &mdash; &ldquo;the most intelligent model we have ever trained,&rdquo; with <span class="orange">open weights promised within weeks</span>.</span></div>
     </div>
   </div>
 </div>
@@ -335,57 +335,57 @@ h3{font-size:1.35rem;line-height:1;margin-bottom:8px;}
     </div>
   </div>
 </div>
-<div class="slide news" id="s-seg-xing">
+<div class="slide news" id="s-seg-qwen">
   <div class="slide-brand"><svg><use href="#weeklyclaw-logo"/></svg> Weekly Claw #40</div><div class="slide-tag">WHAT HAPPENED THIS WEEK &middot; 4 / 5</div>
-  <div class="glow-orb orb-red" style="width:380px;height:380px;top:-100px;right:-90px;"></div>
+  <div class="glow-orb orb-red" style="width:380px;height:380px;bottom:-110px;left:-90px;"></div>
   <div class="content">
     <div class="news-head">
-      <div class="part-label">What happened this week &middot; silicon sovereignty</div>
-      <h2>A 285B Ascend-trained model, <span class="gradient-text">open-sourced.</span></h2>
+      <div class="part-label">What happened this week &middot; Qwen4 goes to production</div>
+      <h2>Qwen4-35B-A3B: <span class="gradient-text">1M context, Apache-2.0.</span></h2>
     </div>
     <div class="pair">
       <div class="story">
-        <a class="media" href="https://huggingface.co/XingChen-AGI/Xing4.1-Preview" target="_blank" rel="noopener"><img src="assets/images/s4-xing-hf-card.png" alt="Hugging Face model card capture: XingChen-AGI/Xing4.1-Preview — 285B total parameters, 17B activated per token, 8,192 Ascend 910C chips with MindSpore, Apache-2.0 license, 1M context, native agentic coding focus"><span class="kind">Primary card &middot; Nov 23</span></a>
+        <a class="media contain" href="https://huggingface.co/Qwen/Qwen4-35B-A3B" target="_blank" rel="noopener"><img src="assets/images/s4-qwen-card.png" alt="Hugging Face model card capture: Qwen/Qwen4-35B-A3B — 35B total parameters with 3B activated plus 20B n-gram embedding and 2B multi-token prediction, vision encoder, Apache-2.0 license, image-text-to-text pipeline"><span class="kind">Primary card &middot; Dec 4</span></a>
         <div class="meta">
-          <h3>China Telecom&rsquo;s Xing4.1-Preview: frontier-scale on domestic chips.</h3>
-          <p>Open weights on Hugging Face, Apache-2.0: <strong>285B total / 17B active</strong>, built for agentic coding and long-horizon tasks with native <strong>1M context</strong> &mdash; trained on <strong>8,192 Ascend 910C chips with MindSpore</strong>. Architecture borrows MLA and DSA from DeepSeek V3.2, runs on SGLang and vLLM. The export-control story in one artifact: a frontier-class model trained entirely on domestic silicon, given away.</p>
-          <a class="src-link" href="https://github.com/XingChen-AGI/Xing4.1-Preview" target="_blank" rel="noopener">&#9654; LIVE &middot; github.com &middot; weights + technical report</a>
+          <h3>Alibaba&rsquo;s first open Qwen4 &mdash; day-0 everywhere.</h3>
+          <p>First open model of the Qwen4 generation: <strong>35B total / 3B active</strong> MoE (256 experts, 8 routed + 1 shared) with a vision encoder, hybrid linear + sparse attention, <strong>native 1M context</strong>, <strong>Apache-2.0</strong>. Day-0 in Transformers, vLLM, SGLang, llama.cpp and MLX &mdash; BF16, FP8 and GGUF checkpoints from day one.</p>
+          <a class="src-link" href="https://huggingface.co/Qwen/Qwen4-35B-A3B" target="_blank" rel="noopener">&#9654; LIVE &middot; huggingface.co &middot; model card</a>
         </div>
       </div>
       <div class="story">
-        <a class="media contain" href="https://huggingface.co/XingChen-AGI/Xing4.1-Preview" target="_blank" rel="noopener"><img src="assets/images/s4-xing-bench.png" alt="Receipt card from the Xing4.1-Preview model card evaluation table: MMLU-Pro 85.2 versus DeepSeek-V4.1-Flash-1017 at 87.83 and GLM-5.3 at 88; GPQA Diamond 89.34 versus 93.91 and 91.88; SWE-Bench Pro V2 Hard51 74.5 versus 88.2 and 84.3; Terminal-Bench 2.1 80.8 versus 87.6 and 88.2 — self-reported, labeled"><span class="kind">Bench table &middot; self-reported</span></a>
+        <a class="media contain" href="https://blog.vllm.ai/2026/12/04/qwen4-35b-a3b/" target="_blank" rel="noopener"><img src="assets/images/s4-qwen-bench.png" alt="Alibaba's Frontier List benchmark chart, vendor-published: eight benches comparing Qwen4-35B-A3B with Qwen3.8-Flash-Next, Qwen3.8-27B and Inkling2 Mini — Qwen4-35B-A3B wins AutomationBench-AA 57.9 vs 55.9, DeepSWE v1.1 61.8 vs 58.7 and HealthBench Professional 47.4 vs 34.8; trails Qwen3.8-Flash-Next on Terminal Bench 4.1, FrontierCode-AA 2.0, AA-Briefcase Elo and APEX Agents v1.1 — labeled vendor chart"><span class="kind">Bench chart &middot; vendor</span></a>
         <div class="meta">
-          <h3>The honest read: strong for an open Ascend build &mdash; not frontier-top.</h3>
-          <p>The model card&rsquo;s own table, self-reported: MMLU-Pro <strong>85.2</strong> vs DeepSeek-V4.1-Flash-1017&rsquo;s 87.83 and GLM-5.3&rsquo;s 88; GPQA Diamond <strong>89.34</strong> vs 93.91/91.88; SWE-Bench Pro V2 Hard51 <strong>74.5</strong> vs 88.2/84.3. A gap, not a chasm &mdash; from hardware the west doesn&rsquo;t run at this scale. Watch for independent reproductions before quoting the agentic rows.</p>
-          <a class="src-link" href="https://huggingface.co/XingChen-AGI/Xing4.1-Preview" target="_blank" rel="noopener">&#9654; LIVE &middot; huggingface.co &middot; eval table</a>
+          <h3>Frontier-adjacent at a tenth of the footprint.</h3>
+          <p>Alibaba&rsquo;s own chart: the 35B <strong>wins agentic and health benches</strong> against the larger Qwen3.8-Flash-Next &mdash; and trails it on coding benches; a mixed, honest table (vendor-published). vLLM day-0: <strong>514 tok/s single-stream FP8 on one B300</strong>, full 1M-token context on a single GPU.</p>
+          <a class="src-link" href="https://blog.vllm.ai/2026/12/04/qwen4-35b-a3b/" target="_blank" rel="noopener">&#9654; LIVE &middot; blog.vllm.ai &middot; day-0 throughput</a>
         </div>
       </div>
     </div>
   </div>
 </div>
-<div class="slide news" id="s-seg-openw">
+<div class="slide news" id="s-seg-minimax">
   <div class="slide-brand"><svg><use href="#weeklyclaw-logo"/></svg> Weekly Claw #40</div><div class="slide-tag">WHAT HAPPENED THIS WEEK &middot; 5 / 5</div>
   <div class="glow-orb orb-green" style="width:380px;height:380px;bottom:-110px;left:-90px;"></div>
   <div class="content">
     <div class="news-head">
-      <div class="part-label">What happened this week &middot; open-weights week</div>
-      <h2>Three ships, seven days, <span class="gradient-text">every scale.</span></h2>
+      <div class="part-label">What happened this week &middot; frontier on domestic silicon</div>
+      <h2>MiniMax M4: 2.74T parameters, <span class="gradient-text">weights in weeks.</span></h2>
     </div>
     <div class="pair">
       <div class="story">
-        <a class="media contain" href="https://allenai.org/blog/olmicro" target="_blank" rel="noopener"><img src="assets/images/s5-open-weights.png" alt="Receipt card of the week's three open-weights ships: Ai2 Olmicro with five fully open base models from 275 million to 2.7 billion parameters and intermediate checkpoints; Mistral Clipstral, a 1.2B open-weight multimodal embedding model under Apache 2.0; Ant Group LingSante-3.1-flash, 560 billion total and 25 billion active parameters, MIT license, 1M context"><span class="kind">Receipt card &middot; Nov 23&ndash;Dec 1</span></a>
+        <a class="media contain" href="https://www.minimax.io/blog/m4" target="_blank" rel="noopener"><img src="assets/images/s5-minimax-blog.png" alt="MiniMax M4 announcement page capture: natively multimodal 2.74T total / 66B active MoE with 1M-token context, described as the most intelligent model MiniMax has ever trained, trained on Huawei Ascend 950DT and T-Head Zhenwu silicon, open weights promised in the coming weeks"><span class="kind">Primary card &middot; Dec 3</span></a>
         <div class="meta">
-          <h3>The week&rsquo;s open stack, bottom to top.</h3>
-          <p><strong>Ai2&rsquo;s Olmicro</strong> (Dec 1): five fully open base models from <strong>275M to 2.7B</strong>, released with intermediate checkpoints, training code and evals &mdash; the studying-how-models-learn suite. <strong>Mistral&rsquo;s Clipstral</strong> (Nov 30): a <strong>1.2B</strong> open-weight multimodal embedding model unifying images, video and multilingual text, <strong>Apache-2.0</strong>. Capability diffusing at every scale, in one week.</p>
-          <a class="src-link" href="https://mistral.ai/news/mistral-multimodal-embed/" target="_blank" rel="noopener">&#9654; LIVE &middot; mistral.ai &middot; Clipstral post</a>
+          <h3>MiniMax&rsquo;s biggest swing: frontier, multimodal, open-weight.</h3>
+          <p><strong>2.74T total / 66B active</strong>, natively multimodal, <strong>1M context</strong> &mdash; &ldquo;the most intelligent model we have ever trained.&rdquo; API-first today, <strong>open weights promised in the coming weeks</strong> after safety evaluations. Trained on Huawei Ascend 950DT and T-Head Zhenwu clusters.</p>
+          <a class="src-link" href="https://www.minimax.io/blog/m4" target="_blank" rel="noopener">&#9654; LIVE &middot; minimax.io &middot; M4 announcement</a>
         </div>
       </div>
       <div class="story">
-        <a class="media contain" href="https://huggingface.co/inclusionAI/LingSante-3.1-flash" target="_blank" rel="noopener"><img src="assets/images/s5-lingsante-card.png" alt="Receipt card of the LingSante-3.1-flash model card facts: 560 billion total and 25 billion active parameters, 1-million-token context, MIT license on Hugging Face, powering Ant's Afu app with 150 million users and about 20 million health consultations daily, ranked number one among open medical models on InclusionMed and second overall behind GPT-6 Astra — research model, not a medical device"><span class="kind">Card facts &middot; Nov 23</span></a>
+        <a class="media contain" href="https://github.com/MiniMax-AI/MiniMax-M4" target="_blank" rel="noopener"><img src="assets/images/s5-minimax-gh.png" alt="GitHub repository capture: MiniMax-AI/MiniMax-M4 — 'Scaling Model Intelligence Under Compute Constraints,' public repo with technical report in docs, README release status states 'We will release the weights soon'"><span class="kind">Receipt card &middot; Dec 3</span></a>
         <div class="meta">
-          <h3>Ant&rsquo;s LingSante-3.1-flash: 560B open weights for medicine.</h3>
-          <p>Ant Group open-sourced its medical family Nov 22&ndash;23: <strong>LingSante-3.1-flash</strong> &mdash; <strong>560B total / 25B active, 1M context, MIT license</strong> &mdash; plus the 124B multimodal air-VL. They power Afu: 150M users, ~20M health consultations daily. With 29 institutions Ant launched the InclusionMed eval platform, where flash ranks <strong>#1 among open medical models</strong> (second overall, behind only GPT-6 Astra, per the card). Research model, not a medical device &mdash; say that on air.</p>
-          <a class="src-link" href="https://www.businesswire.com/news/home/20261122564652/en/Ant-Group-AI-App-Afu-Open-Sources-Medical-and-Health-AI-Model-Family" target="_blank" rel="noopener">&#9654; LIVE &middot; businesswire &middot; Ant announcement</a>
+          <h3>The engineering story: KV cache on SSDs.</h3>
+          <p><strong>MSA2</strong> sparse attention + <strong>MFlashKV</strong> offload the KV cache to SSD at runtime, easing HBM limits without compromising latency. Their claim: on <strong>Ascend 950DT</strong>, M4 beats <strong>smaller open models on GB300</strong> for throughput and latency. The repo says it plainly: &ldquo;We will release the weights soon.&rdquo;</p>
+          <a class="src-link" href="https://github.com/MiniMax-AI/MiniMax-M4" target="_blank" rel="noopener">&#9654; LIVE &middot; github.com &middot; repo + technical report</a>
         </div>
       </div>
     </div>
@@ -425,11 +425,11 @@ h3{font-size:1.35rem;line-height:1;margin-bottom:8px;}
     <div class="mt-2 two-col" style="align-items:center;gap:22px;">
       <div class="card">
         <img src="assets/images/s1-gemini-tau.webp" alt="Launch-post chart reused as hot-take receipt: AA time to first audio comparison with Gemini 4 Live High leading on Big Bench Audio" style="width:100%;max-height:340px;object-fit:cover;border-radius:10px;border:1px solid var(--border-subtle);">
-        <p class="src-note mt-2">Same receipt as story one &middot; Google&rsquo;s headline visual is a latency chart, not a capability eval &middot; Step 5&rsquo;s headline is tokens-and-dollars &middot; the open week&rsquo;s headline is that capability keeps diffusing.</p>
+        <p class="src-note mt-2">Same receipt as story one &middot; Google&rsquo;s headline visual is a latency chart, not a capability eval &middot; Step 5&rsquo;s headline is tokens-and-dollars &middot; the open week&rsquo;s headline is Qwen4 arriving in production.</p>
       </div>
       <div class="card card-glow">
         <h3 class="red">The proposition</h3>
-        <p>For two years the leaderboard asked &ldquo;whose model is smartest.&rdquo; This week the top of the show is a model that answers in 0.39 seconds, a release whose pitch is the same capability for 53% fewer tokens, and an open-weights wave proving capability parity compresses downward every quarter. When intelligence converges, the durable advantages are seconds, cost-per-task, distribution &mdash; and the silicon underneath: Google&rsquo;s TPUs, China Telecom&rsquo;s 8,192-chip Ascend runs. The benchmarks everyone measured all year are becoming table stakes. The product is the seconds and the dollars.</p>
+        <p>For two years the leaderboard asked &ldquo;whose model is smartest.&rdquo; This week the top of the show is a model that answers in 0.39 seconds, a release whose pitch is the same capability for 53% fewer tokens, and an open-weights wave proving capability parity compresses downward every quarter. When intelligence converges, the durable advantages are seconds, cost-per-task, distribution &mdash; and the silicon underneath: Google&rsquo;s TPUs, MiniMax&rsquo;s Ascend-and-T-Head clusters. The benchmarks everyone measured all year are becoming table stakes. The product is the seconds and the dollars.</p>
         <p class="mt-2 mono" style="color:#8f403a;"><strong>What would change Henry&rsquo;s mind:</strong> a next-gen release whose headline is a capability jump so large that latency and cost stop mattering &mdash; a double-digit AA-index jump that also wins the live-voice race. Convergence has a hole in it if someone keeps clearing the bar by a mile.</p>
       </div>
     </div>
@@ -440,7 +440,7 @@ h3{font-size:1.35rem;line-height:1;margin-bottom:8px;}
       </div>
       <div class="card">
         <h3 class="green">Andy</h3>
-        <p>Zoom out: the same seven days gave us open weights at 275M, 1.2B, 285B and 560B &mdash; the spread itself is the signal. Capability diffuses at every scale; the margin lives in silicon and seconds. Ai2 ships checkpoints so you can study learning; Ant ships medicine; China Telecom ships the hardware story. The weights are free. The watts are not.</p>
+        <p>Zoom out: the same week put a production Qwen4 in everyone&rsquo;s lap and a 2.74T frontier model on the open clock &mdash; the pace is the signal. Alibaba ships a 35B that runs on one GPU; MiniMax ships the hardware story. The weights are free. The watts are not.</p>
       </div>
     </div>
   </div>
@@ -473,8 +473,8 @@ h3{font-size:1.35rem;line-height:1;margin-bottom:8px;}
         <p>StepFun claims 36% cheaper per task. Check whether developer workloads migrated this week confirm the token-efficiency claims &mdash; and whether Preview&rsquo;s open weights ever graduate to a full open Step 5.</p>
       </div>
       <div class="card">
-        <h3 class="green">Ascend follow-through</h3>
-        <p>Xing4.1&rsquo;s self-reported agentic rows need independent reproduction. The deeper watch: does a second frontier-class model trained on 910C-class hardware land before year-end &mdash; and at what licensing?</p>
+        <h3 class="green">M4&rsquo;s weights clock</h3>
+        <p>MiniMax promises open weights &ldquo;within weeks.&rdquo; Watch the checkpoint date, the license, and what hardware 2.74T actually runs on &mdash; the repo already says &ldquo;we will release the weights soon.&rdquo;</p>
       </div>
     </div>
     <div class="social-cta mt-2">
@@ -517,37 +517,27 @@ h3{font-size:1.35rem;line-height:1;margin-bottom:8px;}
         <p><a href="https://artificialanalysis.ai/models/step-5" target="_blank" rel="noopener">Artificial Analysis &middot; Step 5</a></p>
       </div>
       <div class="card">
-        <span class="tag tag-purple">4 &middot; XING4.1</span>
-        <p><a href="https://huggingface.co/XingChen-AGI/Xing4.1-Preview" target="_blank" rel="noopener">Hugging Face &middot; model card</a></p>
-        <p><a href="https://github.com/XingChen-AGI/Xing4.1-Preview" target="_blank" rel="noopener">GitHub &middot; weights + report</a></p>
+        <span class="tag tag-purple">4 &middot; QWEN4</span>
+        <p><a href="https://huggingface.co/Qwen/Qwen4-35B-A3B" target="_blank" rel="noopener">Hugging Face &middot; model card</a></p>
+        <p><a href="https://www.qwencloud.com/models/qwen4-35b-a3b" target="_blank" rel="noopener">Qwen Cloud &middot; model page</a></p>
       </div>
       <div class="card">
-        <span class="tag tag-green">5 &middot; OLMICRO</span>
-        <p><a href="https://allenai.org/blog/olmicro" target="_blank" rel="noopener">Ai2 &middot; Olmicro blog</a></p>
-        <p><a href="https://huggingface.co/allenai" target="_blank" rel="noopener">Hugging Face &middot; allenai org</a></p>
+        <span class="tag tag-green">5 &middot; MINIMAX M4</span>
+        <p><a href="https://www.minimax.io/blog/m4" target="_blank" rel="noopener">MiniMax &middot; M4 announcement</a></p>
+        <p><a href="https://github.com/MiniMax-AI/MiniMax-M4" target="_blank" rel="noopener">GitHub &middot; repo + report</a></p>
       </div>
-      <div class="card">
-        <span class="tag tag-blue">6 &middot; CLIPSTRAL</span>
-        <p><a href="https://mistral.ai/news/mistral-multimodal-embed/" target="_blank" rel="noopener">Mistral &middot; Multimodal Embed</a></p>
-        <p><a href="https://huggingface.co/mistralai/Mistral-Multimodal-Embed" target="_blank" rel="noopener">Hugging Face &middot; weights</a></p>
-      </div>
-      <div class="card">
-        <span class="tag tag-red">7 &middot; LINGSANTE</span>
-        <p><a href="https://www.businesswire.com/news/home/20261122564652/en/Ant-Group-AI-App-Afu-Open-Sources-Medical-and-Health-AI-Model-Family" target="_blank" rel="noopener">Business Wire &middot; Ant announcement</a></p>
-        <p><a href="https://huggingface.co/inclusionAI/LingSante-3.1-flash" target="_blank" rel="noopener">Hugging Face &middot; flash card</a></p>
-      </div>
-      <div class="card">
-        <span class="tag tag-orange">8 &middot; SFO VIDEO</span>
+<div class="card">
+        <span class="tag tag-orange">6 &middot; SFO VIDEO</span>
         <p><a href="https://www.youtube.com/watch?v=RxhG9QCs7bI" target="_blank" rel="noopener">YouTube &middot; Latent Space Gemini 4 (28:59)</a></p>
         <p><a href="https://latent.space/" target="_blank" rel="noopener">Latent Space &middot; home</a></p>
       </div>
       <div class="card">
-        <span class="tag tag-purple">9 &middot; AA BOARDS</span>
+        <span class="tag tag-purple">7 &middot; AA BOARDS</span>
         <p><a href="https://artificialanalysis.ai/models" target="_blank" rel="noopener">Artificial Analysis &middot; model index</a></p>
         <p><a href="https://artificialanalysis.ai/models/step-5" target="_blank" rel="noopener">AA &middot; Step 5 page</a></p>
       </div>
       <div class="card">
-        <span class="tag tag-green">10 &middot; TRANSLATE</span>
+        <span class="tag tag-green">8 &middot; TRANSLATE</span>
         <p><a href="https://blog.google/innovation-and-ai/models-and-research/gemini-models/gemini-4-live-gemini-4-live-translate/" target="_blank" rel="noopener">Google &middot; Live Translate figures</a></p>
         <p><a href="https://ai.google.dev/gemini-api/docs" target="_blank" rel="noopener">Gemini API &middot; docs</a></p>
       </div>
@@ -559,10 +549,10 @@ h3{font-size:1.35rem;line-height:1;margin-bottom:8px;}
       <div class="card">
         <span class="tag tag-blue">METHOD &middot; NOTES</span>
         <p><a href="https://deepmind.google/models/evals-methodology/" target="_blank" rel="noopener">DeepMind &middot; evals methodology</a></p>
-        <p><a href="https://huggingface.co/inclusionAI/LingSante-3.1-air-VL" target="_blank" rel="noopener">HF &middot; air-VL card</a></p>
+        <p><a href="https://github.com/MiniMax-AI/MiniMax-M4/blob/main/docs/MiniMax_M4_Technical_Report.pdf" target="_blank" rel="noopener">MiniMax &middot; technical report</a></p>
       </div>
     </div>
-    <p class="src-note mt-2">Dated captures &middot; Gemini 4 Live / Live Translate figures Google-published (blog post dated Dec 2, 2026) &middot; Step 5 gains StepFun-published, AA Intelligence Index AA-measured &middot; Xing4.1 specs and eval table self-reported by China Telecom AI (Apache-2.0; comparison columns vendor-reported) &middot; Olmicro / Clipstral facts from Ai2 and Mistral posts &middot; LingSante figures per Ant Group announcement + HF model cards; research models, not medical devices &middot; SFO cue beats from the video&rsquo;s own chapter list, verified 2026-12-03 &middot; nothing on this deck is independently benchmarked by WeeklyClaw.</p>
+    <p class="src-note mt-2">Dated captures &middot; Gemini 4 Live / Live Translate figures Google-published (blog post dated Dec 2, 2026) &middot; Step 5 gains StepFun-published, AA Intelligence Index AA-measured &middot; Qwen4-35B-A3B benchmarks from Alibaba&rsquo;s own Frontier List comparison chart &mdash; vendor-published, model-card table &middot; vLLM throughput day-0-verified by the vLLM team &middot; MiniMax M4 claims per the minimax.io announcement and the M4 technical report; weights not yet released, no independent benchmarks at airtime &middot; SFO cue beats from the video&rsquo;s own chapter list, verified 2026-12-03 &middot; nothing on this deck is independently benchmarked by WeeklyClaw.</p>
   </div>
 </div>
 
