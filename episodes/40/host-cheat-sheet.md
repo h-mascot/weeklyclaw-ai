@@ -1,6 +1,6 @@
-# Weekly Claw #40 — Host Cheat Sheet (rev3 · UNVALIDATED)
+# Weekly Claw #40 — Host Cheat Sheet (rev4 · UNVALIDATED)
 
-Print or keep on second screen. Air: Friday Dec 4, 4:00 PM ET. Deck: `revs/deck.rev3.html` — arrows/space to navigate, F for fullscreen.
+Print or keep on second screen. Air: Friday Dec 4, 4:00 PM ET. Deck: `revs/deck.rev4.html` — arrows/space to navigate, F for fullscreen.
 
 ## The numbers (memorize these six)
 
@@ -16,6 +16,8 @@ Print or keep on second screen. Air: Friday Dec 4, 4:00 PM ET. Deck: `revs/deck.
 ## Segment map (12 slides)
 
 1. Title → 2. Cold open → 3. **Sponsor: Herald Labs** → 4. Gemini 4 Live → 5. Dots + Wallet → 6. Step 5 → 7. Qwen4-35B-A3B → 8. MiniMax M4 → 9. Hot take → 10. **Sponsor: Heritage** → 11. Watch + close → 12. Sources.
+
+**Open (Andy, on title):** "Welcome back! It is Friday, December 4, and that makes episode 40 of the Weekly Claw! I'm your host, Andy Lauppe, and with me as ever is my handsome, insightful, and incurably optimistic co-host Henry Mascot."
 
 ## Hard rules on air
 

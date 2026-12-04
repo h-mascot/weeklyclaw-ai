@@ -27,20 +27,20 @@ code { background:rgba(36,32,28,.08); padding:.1em .3em; border-radius:4px; }
 <header><nav class="shell" aria-label="Episode navigation"><a class="wordmark" href="/">Weekly Claw</a><div><a class="button secondary" href="/episodes">Episodes</a> <a class="button" href="/episodes/40/deck">Open slides</a></div></nav></header>
 <main class="shell">
 <section class="intro"><p class="eyebrow">Episode 40 · December 4, 2026</p><h1>Open weights had its week. Speed answered.</h1><p>Two races ran at once this week. The open-weights community had its biggest seven days of the fall: Alibaba shipped Qwen4-35B-A3B — the first open model of the Qwen4…</p></section>
-<article><h2>Weekly Claw #40 — Show Agenda (rev3 · UNVALIDATED)</h2>
+<article><h2>Weekly Claw #40 — Show Agenda (rev4 · UNVALIDATED)</h2>
 <p><strong>Episode:</strong> 40 — &quot;Open weights had its week. Speed answered.&quot;</p>
 <p><strong>Show date:</strong> Friday, December 4, 2026 · 4:00 PM ET (21:00 UTC)</p>
 <p><strong>Hosts:</strong> Henry Mascot (@HiM) · Andy (@AndyML)</p>
 <p><strong>Target runtime:</strong> ~30.5 min content · <strong>Hard stop:</strong> 45 minutes</p>
-<p><strong>Build path:</strong> direct-hermes; rev2 = host-directed story swap (Henry, Telegram 14:10 ET Dec 4): slides 7–8 contents replaced with Qwen4-35B-A3B and MiniMax M4</p>
-<p><strong>Deck:</strong> <code>revs/deck.rev3.html</code> (12 slides) · <strong>Speaker notes:</strong> <code>speaker-notes.rev3.md</code></p>
+<p><strong>Build path:</strong> direct-hermes; rev2 = host-directed story swap (Henry, Telegram 14:10 ET Dec 4): slides 7–8 contents replaced with Qwen4-35B-A3B and MiniMax M4; rev3 = SFO dropped (Andy); rev4 = welcome intro added (Andy, 15:48 ET)</p>
+<p><strong>Deck:</strong> <code>revs/deck.rev4.html</code> (12 slides) · <strong>Speaker notes:</strong> <code>speaker-notes.rev4.md</code></p>
 <p><strong>Research window:</strong> Nov 20 → Dec 4, 2026 (EP39 aired Nov 20; Nov 27 episode skipped — five-day gap window used)</p>
 <h3>Episode thesis</h3>
 <p>Two races ran at once this week. The open-weights community had its biggest seven days of the fall: Alibaba shipped Qwen4-35B-A3B — the first open model of the Qwen4 generation, 35B total / 3B active, native 1M context, Apache-2.0, day-0 in llama.cpp and vLLM at 514 tok/s single-stream on one B300; and MiniMax announced M4 — 2.74T total / 66B active, natively multimodal, 1M context, open weights promised within weeks, built for Huawei Ascend and T-Head silicon. Meanwhile the closed labs stopped competing on benchmarks and started competing on seconds and dollars: Google led a flagship launch with a latency number — 0.39 seconds to first audio — plus a live translator at under two seconds; StepFun&#x27;s whole victory lap is &quot;same capability, 53% fewer tokens, 36% cheaper per task&quot;; and OpenAI gave every Plus subscriber a proactive dot with a Wallet built on four card networks behind it. The throughline for the episode: <strong>when intelligence converges, the moat moves from weights to watts — latency, cost-per-task, distribution, and the silicon underneath.</strong></p>
 <h3>Segment map (build reference)</h3>
 <p>| # | Segment | Minutes | Cumulative |</p>
 <p>|---|---|---|---|</p>
-<p>| 1 | Cold open | 2.5 | 0:00–2:30 |</p>
+<p>| 1 | Cold open · welcome + frame | 2.5 | 0:00–2:30 |</p>
 <p>| 2 | Sponsor · The Herald Labs | 1.5 | 2:30–4:00 |</p>
 <p>| 3 | News 1/5 · Gemini 4 Live + Live Translate | 4.0 | 4:00–8:00 |</p>
 <p>| 4 | News 2/5 · Dots worldwide + ChatGPT Wallet | 3.5 | 8:00–11:30 |</p>
@@ -54,7 +54,9 @@ code { background:rgba(36,32,28,.08); padding:.1em .3em; border-radius:4px; }
 <p>Break-glass: if running long at the 25:30 mark, cut News 5/5 story B (M4 GitHub/report detail) to one line. Never cut the vendor-chart label on Qwen4 or the sources caveat block.</p>
 <p>---</p>
 <h3>1 · Cold open (2.5 min)</h3>
-<p><strong>Visual cue:</strong> Title → cold open slide. Five arc steps, five hooks. Henry opens, reads the frame, hits the numbers, hands off.</p>
+<p><strong>Visual cue:</strong> Title slide up. Andy opens with the welcome, hands to Henry; frame on the cold-open slide.</p>
+<p><strong>Welcome (Andy, on title, ~20 s):</strong> &quot;Welcome back! It is Friday, December 4, and that makes episode 40 of the Weekly Claw! I&#x27;m your host, Andy Lauppe, and with me as ever is my handsome, insightful, and incurably optimistic co-host Henry Mascot.&quot;</p>
+<p>Five arc steps, five hooks. Henry reads the frame, hits the numbers, hands off.</p>
 <p><strong>Segment talking points:</strong></p>
 <ul>
 <li>Frame: two races in one week — open weights shipping a new generation, closed labs competing on seconds and dollars.</li>
@@ -72,7 +74,7 @@ code { background:rgba(36,32,28,.08); padding:.1em .3em; border-radius:4px; }
 <li>&quot;The weights are free. The watts are not.&quot;</li>
 </ul>
 <p><strong>Henry landing line:</strong> &quot;Open weights had its week. Speed answered.&quot;</p>
-<p><strong>Andy fallback talk track:</strong> It is the first Friday of December, and the AI week that just ended ran two races at once. Google launched Gemini 4 Live and led with a stopwatch — 0.39 seconds to first audio, three times faster than its last live model, plus a translator that keeps up with speech in under two seconds. OpenAI put dots in every Plus account on earth and built a wallet with Amex, Chase, Mastercard and Visa behind agent checkout. StepFun&#x27;s new Step 5 doubled its intelligence index score while burning half the tokens. And open weights had its biggest week of the fall — Alibaba shipped the first open Qwen4, thirty-five billion parameters with a million-token context that runs on a single GPU, and MiniMax announced M4, two-point-seven-four trillion parameters with open weights promised within weeks. Five stories, one video, thirty-five minutes. Stay with us.</p>
+<p><strong>Andy fallback talk track:</strong> It is the first Friday of December, and the AI week that just ended ran two races at once. Google launched Gemini 4 Live and led with a stopwatch — 0.39 seconds to first audio, three times faster than its last live model, plus a translator that keeps up with speech in under two seconds. OpenAI put dots in every Plus account on earth and built a wallet with Amex, Chase, Mastercard and Visa behind agent checkout. StepFun&#x27;s new Step 5 doubled its intelligence index score while burning half the tokens. And open weights had its biggest week of the fall — Alibaba shipped the first open Qwen4, thirty-five billion parameters with a million-token context that runs on a single GPU, and MiniMax announced M4, two-point-seven-four trillion parameters with open weights promised within weeks. Five stories, thirty minutes. Stay with us.</p>
 <p><strong>Handoff cue:</strong> &quot;First — The Herald Labs.&quot;</p>
 <p><strong>Sources / production notes:</strong></p>
 <ul>
@@ -109,7 +111,7 @@ code { background:rgba(36,32,28,.08); padding:.1em .3em; border-radius:4px; }
 <li>&quot;When Google leads with latency, every latency number in the industry just became an eval.&quot;</li>
 </ul>
 <p><strong>Henry landing line:</strong> &quot;The eval era didn&#x27;t end. It got demoted.&quot;</p>
-<p><strong>Andy fallback talk track:</strong> See <code>speaker-notes.rev2.md</code> § s-seg-gemini (complete track).</p>
+<p><strong>Andy fallback talk track:</strong> See <code>speaker-notes.rev4.md</code> § s-seg-gemini (complete track).</p>
 <p><strong>Handoff cue:</strong> &quot;Google wants your ears. OpenAI wants your errands — dots and a wallet.&quot;</p>
 <p><strong>Sources / production notes:</strong></p>
 <ul>
@@ -133,7 +135,7 @@ code { background:rgba(36,32,28,.08); padding:.1em .3em; border-radius:4px; }
 <li>&quot;Proactive assistants just got a default install base.&quot;</li>
 </ul>
 <p><strong>Henry landing line:</strong> &quot;Checkout was the last permission slip. It&#x27;s signed.&quot;</p>
-<p><strong>Andy fallback talk track:</strong> See <code>speaker-notes.rev2.md</code> § s-seg-dots.</p>
+<p><strong>Andy fallback talk track:</strong> See <code>speaker-notes.rev4.md</code> § s-seg-dots.</p>
 <p><strong>Handoff cue:</strong> &quot;While the labs fight for your wallet, StepFun is fighting for your bill.&quot;</p>
 <p><strong>Sources / production notes:</strong></p>
 <ul>
@@ -157,7 +159,7 @@ code { background:rgba(36,32,28,.08); padding:.1em .3em; border-radius:4px; }
 <li>&quot;AA&#x27;s verdict: below average in intelligence, well priced. That&#x27;s a compliment now.&quot;</li>
 </ul>
 <p><strong>Henry landing line:</strong> &quot;The frontier isn&#x27;t a point anymore. It&#x27;s a price curve.&quot;</p>
-<p><strong>Andy fallback talk track:</strong> See <code>speaker-notes.rev2.md</code> § s-seg-step5.</p>
+<p><strong>Andy fallback talk track:</strong> See <code>speaker-notes.rev4.md</code> § s-seg-step5.</p>
 <p><strong>Handoff cue:</strong> &quot;Cheaper intelligence needs efficient weights — which brings us to Alibaba&#x27;s Qwen4.&quot;</p>
 <p><strong>Sources / production notes:</strong></p>
 <ul>
@@ -181,7 +183,7 @@ code { background:rgba(36,32,28,.08); padding:.1em .3em; border-radius:4px; }
 <li>&quot;It wins the agentic benches and loses the coding benches — and they published the chart anyway.&quot;</li>
 </ul>
 <p><strong>Henry landing line:</strong> &quot;Qwen4 is the generation that ships. This is the one that runs.&quot;</p>
-<p><strong>Andy fallback talk track:</strong> See <code>speaker-notes.rev2.md</code> § s-seg-qwen.</p>
+<p><strong>Andy fallback talk track:</strong> See <code>speaker-notes.rev4.md</code> § s-seg-qwen.</p>
 <p><strong>Handoff cue:</strong> &quot;And the biggest number of the week isn&#x27;t a release — it&#x27;s a promise.&quot;</p>
 <p><strong>Sources / production notes:</strong></p>
 <ul>
@@ -206,7 +208,7 @@ code { background:rgba(36,32,28,.08); padding:.1em .3em; border-radius:4px; }
 <li>&quot;API today, weights &#x27;soon.&#x27; Hold them to the date.&quot;</li>
 </ul>
 <p><strong>Henry landing line:</strong> &quot;M4 isn&#x27;t a model yet. It&#x27;s a promise with a date.&quot;</p>
-<p><strong>Andy fallback talk track:</strong> See <code>speaker-notes.rev2.md</code> § s-seg-minimax.</p>
+<p><strong>Andy fallback talk track:</strong> See <code>speaker-notes.rev4.md</code> § s-seg-minimax.</p>
 <p><strong>Handoff cue:</strong> &quot;Which raises the question this episode keeps circling — video first.&quot;</p>
 <p><strong>Sources / production notes:</strong></p>
 <ul>
@@ -229,7 +231,7 @@ code { background:rgba(36,32,28,.08); padding:.1em .3em; border-radius:4px; }
 <li>&quot;The weights are free. The watts are not.&quot;</li>
 </ul>
 <p><strong>Henry landing line:</strong> &quot;Latency is the new leaderboard.&quot;</p>
-<p><strong>Andy fallback talk track:</strong> See <code>speaker-notes.rev2.md</code> § s-hot-take.</p>
+<p><strong>Andy fallback talk track:</strong> See <code>speaker-notes.rev4.md</code> § s-hot-take.</p>
 <p><strong>Handoff cue:</strong> &quot;Let&#x27;s put the week in one breath — recap.&quot;</p>
 <p><strong>Sources / production notes:</strong> Receipt reuse is declared on-slide (&quot;Same receipt as story one&quot;). Do not add new claims here.</p>
 <h3>9 · Recap of the week (Andy-led, spoken once) (1.5 min)</h3>
@@ -243,7 +245,7 @@ code { background:rgba(36,32,28,.08); padding:.1em .3em; border-radius:4px; }
 <li>MiniMax M4: 2.74T/66B active, 1M context — open weights promised within weeks.</li>
 </ul>
 <p><strong>Andy landing line:</strong> &quot;That was the week: the weights got free, the answers got fast, and the bill got small.&quot;</p>
-<p><strong>Henry fallback:</strong> if Andy is offline, Henry reads the recap from <code>speaker-notes.rev2.md</code> § recap verbatim — still exactly once.</p>
+<p><strong>Henry fallback:</strong> if Andy is offline, Henry reads the recap from <code>speaker-notes.rev4.md</code> § recap verbatim — still exactly once.</p>
 <p><strong>Handoff cue:</strong> &quot;Two minutes on the sponsors, then where to follow.&quot;</p>
 <h3>10 · Sponsor — Heritage Telecom (2.0 min)</h3>
 <p><strong>Visual cue:</strong> Heritage sponsor video, manual play; poster fallback.</p>
