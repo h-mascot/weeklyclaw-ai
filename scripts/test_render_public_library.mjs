@@ -26,6 +26,7 @@ try {
       url: "https://www.youtube.com/watch?v=aaaaaaaaaaa",
       videoId: "aaaaaaaaaaa",
       summary: ["Verified summary"],
+      deckUrl: null,
       transcript: { status: "published", captionType: "authored_or_unspecified", segments: [{ id: "seven-12", startSeconds: 12.5, speaker: "Henry", text: "A timestamped public segment." }, { id: "seven-18", startSeconds: 18, speaker: "Henry", text: "A consecutive turn stays in the same group." }, { id: "seven-24", speaker: "speaker_1", text: "An unidentified speaker keeps an honest label." }] },
       clips: [
         { title: "Verified clip", url: "https://x.com/weeklyclaw/status/123", status: "published" },
@@ -47,6 +48,7 @@ try {
   assert.doesNotMatch(firstDetail, /Ready despite public flag/);
   assert.doesNotMatch(firstDetail, /Scheduled despite public flag/);
   assert.doesNotMatch(firstDetail, /Scheduled publication/);
+  assert.doesNotMatch(firstDetail, /Slides ↗/, "an explicit null deckUrl suppresses a local draft deck");
   assert.doesNotMatch(firstDetail, /Weekly Claw #7<\/h1>/, "display title should not duplicate the episode label");
   assert.match(firstDetail, /data-start-seconds="12\.5"/);
   assert.match(firstDetail, /class="transcript-speaker-group" data-speaker-group="henry"/);

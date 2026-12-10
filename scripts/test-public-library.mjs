@@ -13,10 +13,10 @@ const outputPath = join(root, "public-episodes.json");
 assert.ok(existsSync(outputPath));
 const corpus = JSON.parse(readFileSync(outputPath, "utf8"));
 assert.equal(corpus.schemaVersion, 1);
-assert.equal(corpus.episodes.length, 28);
-assert.deepEqual(corpus.episodes.map((episode) => episode.week), [10, 11, 12, 13, 14, 15, 16, 17, 18, 19, 20, 21, 22, 23, 24, 25, 26, 27, 28, 29, 30, 31, 32, 33, 34, 35, 36, 37]);
+assert.equal(corpus.episodes.length, 30);
+assert.deepEqual(corpus.episodes.map((episode) => episode.week), [10, 11, 12, 13, 14, 15, 16, 17, 18, 19, 20, 21, 22, 23, 24, 25, 26, 27, 28, 29, 30, 31, 32, 33, 34, 35, 36, 37, 39, 40]);
 assert.deepEqual(corpus.coverage.transcriptPublished, [22, 24, 27, 28, 29, 30, 31, 36]);
-assert.deepEqual(corpus.coverage.transcriptMissing, [10, 11, 12, 13, 14, 15, 16, 17, 18, 19, 20, 21, 23, 25, 26, 32, 33, 34, 35, 37]);
+assert.deepEqual(corpus.coverage.transcriptMissing, [10, 11, 12, 13, 14, 15, 16, 17, 18, 19, 20, 21, 23, 25, 26, 32, 33, 34, 35, 37, 39, 40]);
 assert.equal(corpus.coverage.publicClipCount, 0);
 assert.ok(corpus.episodes.find((episode) => episode.week === 27).transcript.segments.length > 400);
 assert.ok(corpus.episodes.find((episode) => episode.week === 31).transcript.segments.length > 900);
@@ -27,7 +27,8 @@ const episodeKeys = ["clips", "date", "dateLabel", "deckUrl", "publicationEviden
 const transcriptKeys = ["captionType", "language", "possibleCaptionErrors", "segments", "sourceHash", "sourceUrl", "status"];
 for (const episode of corpus.episodes) {
   assert.deepEqual(Object.keys(episode).sort(), [...episodeKeys, ...(episode.thumbnailUrl ? ["thumbnailUrl"] : [])].sort());
-  assert.equal(typeof episode.deckUrl, "string");
+  if (episode.week === 39 || episode.week === 40) assert.equal(episode.deckUrl, null);
+  else assert.equal(typeof episode.deckUrl, "string");
   assert.deepEqual(episode.clips, []);
   assert.match(episode.url, /^https:\/\/((www\.)?youtube\.com\/watch\?v=|weeklyclaw\.ai\/)/);
   if (episode.videoId) assert.match(episode.url, new RegExp(`[?&]v=${episode.videoId.replace(/[.*+?^${}()|[\]\\]/g, "\\$&")}`));
@@ -46,6 +47,12 @@ for (const forbidden of ["/Users/", "/private/", "/var/folders/", '"sourcePath"'
 }
 assert.equal(corpus.episodes.find((episode) => episode.week === 32).videoId, "RRYBhrJiyU8");
 assert.equal(corpus.episodes.find((episode) => episode.week === 32).thumbnailUrl, "/assets/youtube-thumbnails/w32-approved-c.png");
+assert.equal(corpus.episodes.find((episode) => episode.week === 39).videoId, "K7m7JUVfmyY");
+assert.equal(corpus.episodes.find((episode) => episode.week === 39).thumbnailUrl, "/assets/youtube-thumbnails/w39-approved-a-exact-1280x720.png");
+assert.equal(corpus.episodes.find((episode) => episode.week === 39).deckUrl, null);
+assert.equal(corpus.episodes.find((episode) => episode.week === 40).videoId, "lA-oKOI-odc");
+assert.equal(corpus.episodes.find((episode) => episode.week === 40).thumbnailUrl, "/assets/youtube-thumbnails/w40-approved-b-r3-1280x720.png");
+assert.equal(corpus.episodes.find((episode) => episode.week === 40).deckUrl, null);
 
 // The builder's explicit field projection must ignore private source metadata,
 // and a transcript whose declared video ID changes must fail closed.

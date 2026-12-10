@@ -9,8 +9,8 @@
   },
   "coverage": {
     "inventoryStart": 10,
-    "inventoryEnd": 37,
-    "episodeCount": 28,
+    "inventoryEnd": 40,
+    "episodeCount": 30,
     "transcriptPublished": [
       22,
       24,
@@ -41,7 +41,9 @@
       33,
       34,
       35,
-      37
+      37,
+      39,
+      40
     ],
     "publicClipCount": 0,
     "publicationEvidence": {
@@ -167,6 +169,12 @@
         "YouTube transcript panel export 2026-11-01"
       ],
       "37": [
+        "episodes.json"
+      ],
+      "39": [
+        "episodes.json"
+      ],
+      "40": [
         "episodes.json"
       ]
     },
@@ -44976,6 +44984,74 @@
         "Sponsors: Herald Labs and Heritage Telecom."
       ],
       "deckUrl": "/episodes/37/deck",
+      "publicationStatus": "public_verified",
+      "publicationEvidence": [
+        "episodes.json"
+      ],
+      "transcript": {
+        "status": "missing",
+        "sourceUrl": null,
+        "language": null,
+        "captionType": null,
+        "sourceHash": null,
+        "possibleCaptionErrors": false,
+        "segments": []
+      },
+      "clips": []
+    },
+    {
+      "week": 39,
+      "title": "Anthropic IPO, Gemini 4 Neon, Chip Controls, AI Research, Agent Costs & Security | Weekly Claw 39",
+      "date": "2026-11-20",
+      "dateLabel": "20 Nov 2026",
+      "url": "https://www.youtube.com/watch?v=K7m7JUVfmyY",
+      "videoId": "K7m7JUVfmyY",
+      "thumbnailUrl": "/assets/youtube-thumbnails/w39-approved-a-exact-1280x720.png",
+      "summary": [
+        "Andy Lauppe and Henry Mascot break down why the price of AI matters from advanced chips to the cost of getting an agent to finish a task.",
+        "Advanced chip controls and foundries.",
+        "Anthropic’s IPO and safety commitments.",
+        "Gemini 4 Neon and frontier model releases.",
+        "Benchmarks and cost per task.",
+        "Claude and black-hole physics.",
+        "OpenAI’s research-agent study.",
+        "Credential exposure and recovery drills.",
+        "Anthropic as a public company and the week’s closing thoughts."
+      ],
+      "deckUrl": null,
+      "publicationStatus": "public_verified",
+      "publicationEvidence": [
+        "episodes.json"
+      ],
+      "transcript": {
+        "status": "missing",
+        "sourceUrl": null,
+        "language": null,
+        "captionType": null,
+        "sourceHash": null,
+        "possibleCaptionErrors": false,
+        "segments": []
+      },
+      "clips": []
+    },
+    {
+      "week": 40,
+      "title": "Open Weights Are Back | Weekly Claw 40",
+      "date": "2026-12-04",
+      "dateLabel": "4 Dec 2026",
+      "url": "https://www.youtube.com/watch?v=lA-oKOI-odc",
+      "videoId": "lA-oKOI-odc",
+      "thumbnailUrl": "/assets/youtube-thumbnails/w40-approved-b-r3-1280x720.png",
+      "summary": [
+        "Andy Lauppe and Henry Mascot break down the week open weights returned at frontier scale—MiniMax M4’s 2.74T-parameter announcement trained on Huawei Ascend and T-Head Zhenwu chips, and Alibaba’s Apache-2.0 Qwen4-35B-A3B running fast locally.",
+        "Google Gemini 4 Live and 0.39s voice-to-voice translation.",
+        "Salesforce SOV-Omni-1-Mini and speech-to-speech benchmarks.",
+        "OpenAI ChatGPT Dot and ChatGPT Wallet.",
+        "StepFun Step 5: same-or-better performance at 53% fewer tokens.",
+        "Why the moat may be moving from weights to watts, plus Bending Spoons on inference cost per pull request.",
+        "Sponsors: The Herald Labs and Heritage Telecom."
+      ],
+      "deckUrl": null,
       "publicationStatus": "public_verified",
       "publicationEvidence": [
         "episodes.json"

@@ -130,7 +130,9 @@ function normalizeEpisode(episode) {
     platform: String(clip?.platform || "Published clip"),
     startSeconds: typeof clip?.startSeconds === "number" && Number.isFinite(clip.startSeconds) && clip.startSeconds >= 0 ? clip.startSeconds : null,
   })).filter((clip) => clip.url) : [];
-  const deckUrl = safeUrl(episode?.deckUrl, { internal: true }) || (existsSync(join(root, "episodes", String(week), "deck.html")) ? `/episodes/${week}/deck` : null);
+  const deckUrl = Object.prototype.hasOwnProperty.call(episode || {}, "deckUrl")
+    ? safeUrl(episode.deckUrl, { internal: true })
+    : (existsSync(join(root, "episodes", String(week), "deck.html")) ? `/episodes/${week}/deck` : null);
   return {
     week,
     title,

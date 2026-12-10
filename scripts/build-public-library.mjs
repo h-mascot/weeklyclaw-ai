@@ -182,7 +182,8 @@ function safeEvidence(record) {
   return Array.isArray(record?.evidence) ? record.evidence.filter((item) => typeof item === "string" && item.trim()).map((item) => item.trim()) : [];
 }
 
-function localDeckUrl(week) {
+function localDeckUrl(week, source = null) {
+  if (source && Object.prototype.hasOwnProperty.call(source, "deckUrl") && source.deckUrl === null) return null;
   return existsSync(join(root, "episodes", String(week), "deck.html")) ? `/episodes/${week}/deck` : null;
 }
 
@@ -238,7 +239,7 @@ function normalizeCurrentEpisode(source, supplement, week) {
       videoId,
       ...(thumbnailUrl ? { thumbnailUrl } : {}),
       summary: (Array.isArray(source.summary) ? source.summary : []).filter((item) => typeof item === "string" && item.trim()).map((item) => item.trim()),
-      deckUrl: localDeckUrl(week),
+      deckUrl: localDeckUrl(week, source),
       publicationStatus: "public_verified",
       publicationEvidence: evidence,
       transcript: { status: "published", sourceUrl: record.sourceUrl, ...metadata, segments: transcriptSegments },
@@ -254,7 +255,7 @@ function normalizeCurrentEpisode(source, supplement, week) {
     videoId,
     ...(thumbnailUrl ? { thumbnailUrl } : {}),
     summary: (Array.isArray(source.summary) ? source.summary : []).filter((item) => typeof item === "string" && item.trim()).map((item) => item.trim()),
-    deckUrl: localDeckUrl(week),
+    deckUrl: localDeckUrl(week, source),
     publicationStatus: "public_verified",
     publicationEvidence: evidence,
     transcript: { status: "missing", sourceUrl: null, ...metadata, segments: [] },
