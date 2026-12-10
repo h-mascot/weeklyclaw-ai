@@ -1,0 +1,43 @@
+{
+  "episode": 41,
+  "built": "2026-12-10",
+  "deck": "episodes/41/deck.html",
+  "slide_order": [
+    "s-title",
+    "s-cold-open",
+    "s-sponsor-heritage",
+    "s-seg-agent",
+    "s-seg-nanobanana",
+    "s-seg-muse",
+    "s-seg-trace",
+    "s-seg-transcribe",
+    "s-sfo",
+    "s-hot-take",
+    "s-sponsor-herald",
+    "s-watch",
+    "s-sources"
+  ],
+  "assets": [
+    {"file": "assets/images/s1-agent-workspace.png", "type": "SCREEN_CAPTURE", "used_by": ["s-seg-agent", "s-hot-take"], "source_url": "https://workspace.google.com/blog/product-announcements/introducing-the-gemini-agent-and-minis-in-google-workspace/", "verified": "OCR: announcement headline", "captured": "2026-12-10"},
+    {"file": "assets/images/s1-geminiforce.png", "type": "SCREEN_CAPTURE", "used_by": ["s-seg-agent"], "source_url": "https://salesforcetime.com/2026/12/09/salesforce-and-google-cloud-announce-geminiforce/", "note": "primary salesforce.com page bot-walled to headless render; capture via secondary, primary linked on slide", "verified": "OCR: Salesforce and Google Cloud Announce Geminiforce - December 9, 2026", "captured": "2026-12-10"},
+    {"file": "assets/images/nb3-transparent-stickers.webp", "type": "SCREEN_CAPTURE", "used_by": ["s-seg-nanobanana"], "source_url": "https://blog.google/innovation-and-ai/models-and-research/gemini-models/nano-banana-3/", "note": "official launch-post demo asset from gweb-uniblog-publish-prod CDN", "verified": "Web/P 1200x494 from Google CDN", "captured": "2026-12-10"},
+    {"file": "assets/images/nb3-blog-header.webp", "type": "SCREEN_CAPTURE", "used_by": ["s-seg-nanobanana"], "source_url": "https://blog.google/innovation-and-ai/models-and-research/gemini-models/nano-banana-3/", "note": "launch-post header, width-200 variant (larger variants 404 at CDN)", "verified": "Web/P 200x112 from Google CDN", "captured": "2026-12-10"},
+    {"file": "assets/images/s3-muse-aa.png", "type": "SCREEN_CAPTURE", "used_by": ["s-seg-muse"], "source_url": "https://artificialanalysis.ai/articles/muse-ember-1-1", "verified": "OCR: scores 41... 1.75x cheaper per task... $0.08 per task", "captured": "2026-12-10"},
+    {"file": "assets/images/s3-muse-blog-top.png", "type": "SCREEN_CAPTURE", "used_by": ["s-seg-muse"], "source_url": "https://research.meta.ai/blog/muse-ember-1-1", "verified": "OCR: launch title + Dec 8 date", "captured": "2026-12-10"},
+    {"file": "assets/images/s41-trace-card.png", "type": "RENDERED_RECEIPT", "used_by": ["s-seg-trace"], "source_urls": ["https://gottheimer.house.gov/posts/release-gottheimer-moolenaar-introduce-bipartisan-legislation-to-stop-cybercriminals-from-using-open-source-ai-hacking-tools", "https://www.semafor.com/article/12/09/2026/bipartisan-duo-wants-to-trace-ai-model-use"], "note": "rendered card (qa/trace-card.html); official page JS-walled to headless render; every claim footnoted on the card", "verified": "OCR: RECEIPT CARD - RENDERED / TRACE ACT INTRODUCED DEC 9", "captured": "2026-12-10"},
+    {"file": "assets/images/s4-minimax-safetywatch.png", "type": "SCREEN_CAPTURE", "used_by": ["s-seg-trace"], "source_url": "https://theaisafetywatch.com/2026/12/07/minimax-m4-cryptography-restrictions-open-weights-safety/", "note": "SCMP primary bot-walled; capture via AI Safety Watch, SCMP linked on slide", "verified": "OCR: MiniMax restricts AI cryptography capabilities and holds back M4 model weights", "captured": "2026-12-10"},
+    {"file": "assets/images/transcribe2-blog-header.png", "type": "SCREEN_CAPTURE", "used_by": ["s-seg-transcribe"], "source_url": "https://cohere.com/blog/transcribe-2", "verified": "PNG 1130x636 from Cohere CDN", "captured": "2026-12-10"},
+    {"file": "assets/images/s5-transcribe-nano-hf.png", "type": "SCREEN_CAPTURE", "used_by": ["s-seg-transcribe"], "source_url": "https://huggingface.co/CohereLabs/cohere-transcribe-2.0-nano", "verified": "OCR: CohereLabs/cohere-transcribe-2.0-nano, ASR, Safetensors, 14 languages", "captured": "2026-12-10"},
+    {"file": "assets/images/sfo41-apify.jpg", "type": "SCREEN_CAPTURE", "used_by": ["s-sfo"], "source_url": "https://www.youtube.com/watch?v=RgKcyG61-3Y", "note": "yt-dlp thumbnail of official upload", "verified": "JPEG 1280x720", "captured": "2026-12-10"},
+    {"file": "assets/images/s41-sfo-cuesheet.png", "type": "RENDERED_RECEIPT", "used_by": ["s-sfo"], "source_url": "https://latent.space/p/apify/", "note": "rendered cue sheet (qa/sfo-cuesheet.html); beats transcribed from episode page", "verified": "OCR: THE STATE OF AGENTIC COMMERCE / Latent Space Dec 8", "captured": "2026-12-10"},
+    {"file": "assets/images/heritage-telecom-ad-poster.jpg", "type": "SPONSOR_POSTER", "used_by": ["s-sponsor-heritage"], "source": "qa/ad-build/heritage-telecom-ad-h3-v2-tail.jpg (EP41 ad-build)", "captured": "2026-12-10"},
+    {"file": "assets/images/herald-labs-ad-poster.jpg", "type": "SPONSOR_POSTER", "used_by": ["s-sponsor-herald"], "source": "qa/ad-build/herald-labs-ad-h3-v2-tail.jpg (EP41 ad-build)", "captured": "2026-12-10"},
+    {"file": "assets/videos/heritage-telecom-ad-h3-v2.mp4", "type": "SPONSOR_VIDEO", "used_by": ["s-sponsor-heritage"], "gate": {"ffprobe": "clean", "duration_s": 15.08, "bytes": 10239748}, "provenance": "EP41 ad-build; MiniMax-M4 brief, MiniMax-H3 render, grounded on heritagetel.com; EP40 assets untouched"},
+    {"file": "assets/videos/herald-labs-ad-h3-v2.mp4", "type": "SPONSOR_VIDEO", "used_by": ["s-sponsor-herald"], "gate": {"ffprobe": "clean", "duration_s": 15.08, "bytes": 9794888}, "provenance": "EP41 ad-build; grounded on heraldlab.si; EP40 assets untouched"},
+    {"file": "assets/sponsors/heritage-telecom-mark-256.png", "type": "SPONSOR_MARK", "used_by": ["s-title"], "sha256": "32b75bb508e6a0996b4ac03cf8907a868146af3ae2da24fbd561b86559de5fc5"},
+    {"file": "assets/sponsors/herald-labs-icon.svg", "type": "SPONSOR_MARK", "used_by": ["s-title"], "sha256": "1e6615a52974dc52a1a9838788c46eb680099d74ad98fa75d282563f8c928886"},
+    {"file": "assets/socials/weeklyclaw-discord-qr.png", "type": "SOCIAL_QR", "used_by": ["s-watch", "s-sources"], "link": "https://weeklyclaw.ai/discord", "sha256": "657cad2ca0d4130cae27d07076f491b6e0f95ad681c7bdd54e89a80453732975"}
+  ],
+  "banned_strings": ["lorem", "TODO", "PLACEHOLDER", "TBD", "GENERATED_EDITORIAL_BANNER", "DALL-E", "Midjourney", "stable-diffusion"],
+  "title_metadata": {"expected": "Weekly Claw #41 &mdash; December 11, 2026", "episode": 41, "show_date_ny": "2026-12-11"}
+}
