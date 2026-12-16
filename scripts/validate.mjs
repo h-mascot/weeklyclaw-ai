@@ -10,6 +10,7 @@ const required = [
   'changelog/index.html',
   'episodes/index.html',
   'episodes.json',
+  '.well-known/herald-site.json',
   'feed.xml',
   'episodes/10/deck.html',
   'episodes/11/deck.html',
@@ -109,7 +110,7 @@ for (const needle of [
   'Latest Episodes',
   'Supported by',
   'Herald Labs',
-  'https://labs.theherald.co/',
+  'https://heraldlab.si/',
   'https://superada.ai/',
   'https://heritagetel.com/',
   'assets/sponsors/heritage-logo.png',
@@ -599,6 +600,28 @@ for (const route of ['https://weeklyclaw.ai/', 'https://weeklyclaw.ai/episodes',
 const vj = JSON.parse(readFileSync(new URL('../vercel.json', import.meta.url), 'utf8'));
 if (!vj.redirects.some((r) => r.has && r.has.some((h) => h.value === 'www.weeklyclaw.ai'))) {
   console.error('vercel.json missing www.weeklyclaw.ai redirect');
+  process.exit(1);
+}
+const heraldHeaderRule = (vj.headers || []).find((h) => h.source === '/.well-known/herald-site.json');
+if (!heraldHeaderRule || !(heraldHeaderRule.headers || []).some((h) => h.key === 'Content-Type' && h.value === 'application/json; charset=utf-8')) {
+  console.error('vercel.json missing /.well-known/herald-site.json Content-Type header rule');
+  process.exit(1);
+}
+
+const heraldManifest = JSON.parse(readFileSync(new URL('../.well-known/herald-site.json', import.meta.url), 'utf8'));
+if (
+  heraldManifest.schemaVersion !== '1.0' ||
+  heraldManifest.slug !== 'weeklyclaw' ||
+  heraldManifest.name !== 'Weekly Claw' ||
+  heraldManifest.canonicalUrl !== 'https://weeklyclaw.ai' ||
+  heraldManifest.status !== 'live' ||
+  !/^[a-f0-9]{64}$/.test(heraldManifest.contentHash || '') ||
+  !/^[a-f0-9]{12}$/.test(heraldManifest.visualRevision || '') ||
+  !/^\d{4}-\d{2}-\d{2}T00:00:00\.000Z$/.test(heraldManifest.updatedAt || '') ||
+  !Array.isArray(heraldManifest.highlights) ||
+  heraldManifest.highlights.length === 0
+) {
+  console.error('.well-known/herald-site.json failed manifest contract validation');
   process.exit(1);
 }
 
