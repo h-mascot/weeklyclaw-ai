@@ -1,0 +1,43 @@
+{
+  "episode": 42,
+  "built": "2026-12-17",
+  "deck": "episodes/42/deck.html",
+  "slide_order": [
+    "s-title",
+    "s-cold-open",
+    "s-sponsor-herald",
+    "s-seg-deepseek",
+    "s-seg-beal",
+    "s-seg-titanium",
+    "s-seg-decision",
+    "s-seg-hydra",
+    "s-sfo",
+    "s-hot-take",
+    "s-sponsor-heritage",
+    "s-watch",
+    "s-sources"
+  ],
+  "assets": [
+    {"file": "assets/images/s1-deepseek-aa.png", "type": "SCREEN_CAPTURE", "used_by": ["s-seg-deepseek"], "source_url": "https://artificialanalysis.ai/models/deepseek-v4-1-flash", "verified": "OCR: DeepSeek V4.1 Flash 1214 Intelligence Performance Price Analysis, open weights, released December 2026, index 41", "captured": "2026-12-17"},
+    {"file": "assets/images/s1-deepseek-hf.png", "type": "SCREEN_CAPTURE", "used_by": ["s-seg-deepseek"], "source_url": "https://huggingface.co/deepseek-ai/DeepSeek-V4.1-Flash-1214", "verified": "OCR: deepseek-ai/DeepSeek-V4.1-Flash-1214, image-text-to-text, MIT license, updated Dec 14", "captured": "2026-12-17"},
+    {"file": "assets/images/s2-mit-beal.png", "type": "SCREEN_CAPTURE", "used_by": ["s-seg-beal"], "source_url": "https://math.mit.edu/~drew/beal/", "verified": "OCR: Beal's conjecture and Fermat's Last Theorem, openai/math family 385, Andrew Sutherland (MIT), checks run with Claude Code", "captured": "2026-12-17"},
+    {"file": "assets/images/s2-verge-beal.png", "type": "SCREEN_CAPTURE", "used_by": ["s-seg-beal"], "source_url": "https://theverge.com/ai-artificial-intelligence/1056834/openai-drops-some-marginal-mathematics", "verified": "OCR: The Verge, posted Dec 15 2026, AI's takeover of mathematics", "captured": "2026-12-17"},
+    {"file": "assets/images/s3-titanium-blog.png", "type": "SCREEN_CAPTURE", "used_by": ["s-seg-titanium"], "source_url": "https://blog.google/innovation-and-ai/models-and-research/gemini-models/gemini-titanium-frontier-cyber-defense/", "verified": "OCR: Advancing frontier cyber defense with Gemini Titanium, Dec 16 2026, frontier cybersecurity model", "captured": "2026-12-17"},
+    {"file": "assets/images/s42-dwmp-card.png", "type": "RENDERED_RECEIPT", "used_by": ["s-seg-titanium"], "source_urls": ["https://openai.com/index/dynamic-weird-machine-programming/", "https://www.theregister.com/ai-and-ml/2026/12/16/openai-floats-a-technique-that-makes-exploits-become-more-effective-as-they-run/5316880"], "note": "rendered card (qa/dwmp-card.html); OpenAI page JS-walled to headless render; every claim footnoted on the card; NGINX demo figures labeled vendor-reported", "verified": "OCR: RECEIPT CARD - RENDERED / DYNAMIC WEIRD MACHINE PROGRAMMING", "captured": "2026-12-17"},
+    {"file": "assets/images/s4-decision2-blog.png", "type": "SCREEN_CAPTURE", "used_by": ["s-seg-decision"], "source_url": "https://blog.google/innovation-and-ai/models-and-research/gemini-models/gemini-decision-2/", "verified": "OCR: Gemini Decision 2: A frontier decision model, Dec 15 2026, frontier on the Artificial Analysis Decision Index, up 13 points", "captured": "2026-12-17"},
+    {"file": "assets/images/s4-decision2-aa.png", "type": "SCREEN_CAPTURE", "used_by": ["s-seg-decision"], "source_url": "https://artificialanalysis.ai/decision-models/gemini-decision-2", "verified": "OCR: Artificial Analysis Decision Index, Gemini Decision 2: Release, Decision Index Score, Performance", "captured": "2026-12-17"},
+    {"file": "assets/images/s5-hydra-hf.png", "type": "SCREEN_CAPTURE", "used_by": ["s-seg-hydra"], "source_url": "https://huggingface.co/perplexity-ai/hydra-1-flash", "verified": "OCR: perplexity-ai/hydra-1-flash, Text Generation, Safetensors", "captured": "2026-12-17"},
+    {"file": "assets/images/s42-hydra-card.png", "type": "RENDERED_RECEIPT", "used_by": ["s-seg-hydra"], "source_urls": ["https://x.com/perplexity_ai/status/2133248476440117552", "https://huggingface.co/perplexity-ai/hydra-1-flash"], "note": "rendered card (qa/hydra-card.html); X post JS-walled to headless render; Vals AI numbers quoted from Perplexity's announcement; 11th-overall caveat included", "verified": "OCR: RECEIPT CARD - RENDERED / HYDRA 1 FLASH - OPEN WEIGHTS GO VERTICAL", "captured": "2026-12-17"},
+    {"file": "assets/images/sfo42-poster.jpg", "type": "SCREEN_CAPTURE", "used_by": ["s-sfo"], "source_url": "https://www.youtube.com/watch?v=c6005rsvdAg", "note": "yt-dlp thumbnail of official upload", "verified": "JPEG 60840 bytes, official thumbnail", "captured": "2026-12-17"},
+    {"file": "assets/images/sfo42-cuesheet.png", "type": "RENDERED_RECEIPT", "used_by": ["s-sfo", "s-hot-take"], "source_url": "https://www.youtube.com/watch?v=c6005rsvdAg", "note": "rendered cue sheet (qa/sfo-cuesheet42.html); quote-level beats from published episode summaries; timestamped cues pending transcript (auto-caption fetch 429 at build)", "verified": "OCR: SIGNAL FROM OUTSIDE - CUE SHEET / SILICON VALLEY IS REWARD HACKING", "captured": "2026-12-17"},
+    {"file": "assets/images/heritage-telecom-ad-poster.jpg", "type": "SPONSOR_POSTER", "used_by": ["s-sponsor-heritage"], "source": "EP41 ad-build poster (EP41 assets untouched)", "captured": "2026-12-17"},
+    {"file": "assets/images/herald-labs-ad-poster.jpg", "type": "SPONSOR_POSTER", "used_by": ["s-sponsor-herald"], "source": "EP41 ad-build poster (EP41 assets untouched)", "captured": "2026-12-17"},
+    {"file": "assets/videos/heritage-telecom-ad-h3-v2.mp4", "type": "SPONSOR_VIDEO", "used_by": ["s-sponsor-heritage"], "gate": {"ffprobe": "pending-validated", "duration_s": 15.08, "bytes": 10239748}, "provenance": "EP41 ad-build; MiniMax-M4 brief, MiniMax-H3 render, grounded on heritagetel.com; EP40/41 assets untouched; sha256 prefix 0df158d63da1d786"},
+    {"file": "assets/videos/herald-labs-ad-h3-v2.mp4", "type": "SPONSOR_VIDEO", "used_by": ["s-sponsor-herald"], "gate": {"ffprobe": "pending-validated", "duration_s": 15.08, "bytes": 9794888}, "provenance": "EP41 ad-build; grounded on heraldlab.si; EP40/41 assets untouched; sha256 prefix 1fdc3a7505a15d06"},
+    {"file": "assets/sponsors/heritage-telecom-mark-256.png", "type": "SPONSOR_MARK", "used_by": ["s-title"], "sha256": "32b75bb508e6a0996b4ac03cf8907a868146af3ae2da24fbd561b86559de5fc5"},
+    {"file": "assets/sponsors/herald-labs-icon.svg", "type": "SPONSOR_MARK", "used_by": ["s-title"], "sha256": "1e6615a52974dc52a1a9838788c46eb680099d74ad98fa75d282563f8c928886"},
+    {"file": "assets/socials/weeklyclaw-discord-qr.png", "type": "SOCIAL_QR", "used_by": ["s-watch", "s-sources"], "link": "https://weeklyclaw.ai/discord", "sha256": "657cad2ca0d4130cae27d07076f491b6e0f95ad681c7bdd54e89a80453732975"}
+  ],
+  "banned_strings": ["lorem", "TODO", "PLACEHOLDER", "TBD", "GENERATED_EDITORIAL_BANNER", "DALL-E", "Midjourney", "stable-diffusion"],
+  "title_metadata": {"expected": "Weekly Claw #42 &mdash; December 18, 2026", "episode": 42, "show_date_ny": "2026-12-18"}
+}

@@ -1,0 +1,645 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Weekly Claw #42 &mdash; December 18, 2026</title>
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Anton&family=Barlow+Condensed:wght@400;500;600;700;800&family=IBM+Plex+Mono:wght@400;500;600;700&family=IBM+Plex+Sans:wght@400;500;600;700&display=swap');
+:root{
+  --bg-dark:#ece4d5;--bg-card:#f7f0e4;
+  --claw-red:#2a7e6b;--claw-orange:#286f7d;
+  --claw-gradient:linear-gradient(135deg,#2a7e6b,#286f7d);
+  --text-primary:#28231f;--text-secondary:#5f564e;--text-muted:#74695f;
+  --border-subtle:#b5a996;
+  --accent-blue:#286f7d;--accent-green:#2a7e6b;--accent-purple:#6a5d91;--accent-yellow:#9a6b22;
+  --site-paper:#fff9ee;--site-ink:#24201c;--site-mint:#9de5c9;--site-cyan:#82d2e6;
+  --display:"Barlow Condensed","Arial Narrow",sans-serif;
+  --mono:"IBM Plex Mono",ui-monospace,monospace;
+}
+*{margin:0;padding:0;box-sizing:border-box;}
+html,body{width:100%;height:100%;color-scheme:light;
+  background:repeating-linear-gradient(0deg,rgba(81,69,56,.018) 0,rgba(81,69,56,.018) 1px,transparent 1px,transparent 4px),radial-gradient(circle at 50% -10%,rgba(255,255,255,.72),transparent 34rem),var(--bg-dark);
+  color:var(--text-primary);font-family:var(--display);letter-spacing:.005em;overflow:hidden;}
+.slide-container{width:100%;height:100vh;position:relative;overflow:hidden;}
+.slide{position:absolute;top:0;left:0;width:100%;height:100%;display:flex;flex-direction:column;justify-content:center;align-items:center;
+  padding:52px 68px 64px;opacity:0;pointer-events:none;transition:opacity 0.45s ease;
+  background:linear-gradient(rgba(57,49,42,.065) 1px,transparent 1px),linear-gradient(90deg,rgba(57,49,42,.065) 1px,transparent 1px),radial-gradient(circle at 88% 18%,rgba(114,199,217,.16),transparent 30rem),var(--site-paper);
+  background-size:56px 56px,56px 56px,auto,auto;}
+.slide::before{position:absolute;inset:18px;z-index:1;content:"";pointer-events:none;border:2px solid rgba(54,47,40,.20);border-radius:22px;}
+.slide.active{opacity:1;pointer-events:all;}
+.slide.active .content{animation:rise 0.6s cubic-bezier(.2,.7,.2,1) both;}
+@keyframes rise{from{opacity:0;transform:translateY(16px);}to{opacity:1;transform:none;}}
+.progress-bar{position:fixed;top:0;left:0;height:5px;background:var(--claw-gradient);transition:width 0.4s ease;z-index:100;}
+.slide-counter{position:fixed;bottom:22px;right:32px;font-family:var(--mono);font-size:13px;color:#74695f;z-index:100;}
+.nav-dots{position:fixed;bottom:22px;left:50%;transform:translateX(-50%);display:flex;gap:6px;z-index:100;max-width:60%;flex-wrap:wrap;justify-content:center;}
+.nav-dot{width:8px;height:8px;border-radius:50%;background:#9c9184;border:1px solid #766b60;cursor:pointer;transition:all 0.3s;}
+.nav-dot.active{background:var(--claw-red);width:24px;border-radius:4px;}
+.kb-hint{position:fixed;bottom:22px;left:32px;font-size:11px;color:#74695f;font-family:var(--mono);z-index:100;}
+.kb-hint kbd{color:var(--site-ink);background:#e2d8c9;border:1px solid #a99d8c;border-radius:4px;padding:2px 6px;font-size:10px;}
+h1,h2,h3{font-family:var(--display);font-weight:800;letter-spacing:-.025em;}
+h1,h2{text-transform:uppercase;}
+h1{font-size:4rem;line-height:.92;margin-bottom:16px;}
+h2{font-size:2.25rem;line-height:1.02;margin-bottom:12px;}
+h3{font-size:1.35rem;line-height:1;margin-bottom:8px;}
+.subtitle{font-size:1.15rem;color:var(--text-secondary);line-height:1.5;max-width:820px;}
+.mono{font-family:var(--mono);}
+.gradient-text{background:var(--claw-gradient);-webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent;}
+.gradient-line{width:80px;height:5px;background:var(--claw-gradient);border-radius:2px;margin:12px auto;}
+.gradient-line.wide{width:120px;}
+.red{color:#8f403a;}.orange,.blue{color:#225e6a;}.green{color:#216655;}.purple{color:#5d527b;}.yellow{color:#7b5a1c;}.muted{color:var(--text-secondary);}
+.two-col{display:grid;grid-template-columns:1fr 1fr;gap:22px;width:100%;max-width:1160px;}
+.three-col{display:grid;grid-template-columns:1fr 1fr 1fr;gap:18px;width:100%;max-width:1160px;}
+.text-center{text-align:center;}
+.mt-1{margin-top:8px;}.mt-2{margin-top:14px;}.mt-3{margin-top:20px;}
+.content{position:relative;z-index:2;width:100%;max-width:1184px;display:flex;flex-direction:column;align-items:center;}
+.card{background:var(--bg-card);border:2px solid var(--border-subtle);border-radius:18px;padding:20px 22px;text-align:left;position:relative;overflow:hidden;box-shadow:inset 0 0 0 6px var(--site-paper),0 10px 24px rgba(79,64,49,.06);}
+.card h3{font-size:1.15rem;margin-bottom:6px;}
+.card p,.card li{font-size:0.95rem;color:var(--text-secondary);line-height:1.45;}
+.card-glow{border-color:var(--claw-red);box-shadow:inset 0 0 0 6px var(--site-paper),0 0 28px rgba(42,126,107,.10);}
+.tag{display:inline-block;padding:4px 12px;border-radius:3px;font-size:0.68rem;font-weight:700;text-transform:uppercase;letter-spacing:0.06em;font-family:var(--mono);}
+.tag-red{color:#8f403a;background:#f1d7d2;}.tag-orange{color:#225e6a;background:#dcebed;}.tag-green{color:#216655;background:#ddefe6;}.tag-blue{color:#225e6a;background:#dcebed;}.tag-yellow{color:#7b5a1c;background:#eee1bd;}.tag-purple{color:#5d527b;background:#e4deec;}
+.pill{display:inline-flex;align-items:center;gap:7px;color:var(--text-secondary);border:1px solid var(--border-subtle);border-radius:4px;background:rgba(255,249,238,.72);padding:5px 12px;font-size:0.74rem;font-family:var(--mono);font-weight:600;}
+.pill.red{color:#8f403a;border-color:#bd8b84;background:#f7e6df;}
+.pill.blue{color:#225e6a;border-color:#82b8c2;background:#e0f0f0;}
+.pill.green{color:#216655;border-color:#8fc8b5;background:#e3f2e9;}
+.pill.yellow{color:#7b5a1c;border-color:#cbb67e;background:#f4ead2;}
+.quote-block{color:var(--site-ink);border-left:7px solid var(--claw-red);border-radius:0 12px 12px 0;background:rgba(42,126,107,.08);padding:14px 22px;margin:12px 0;font-family:var(--display);font-size:1.18rem;font-weight:600;line-height:1.45;max-width:1040px;}
+.quote-block.orange{border-left-color:var(--claw-orange);background:rgba(40,111,125,.08);}
+.alert-card{background:#f7e6df;border:2px solid #a6645e;border-radius:18px;padding:18px 26px;max-width:1040px;width:100%;box-shadow:inset 0 0 0 6px var(--site-paper),0 10px 24px rgba(79,64,49,.06);}
+.alert-card h3{color:#8f403a;}
+.warn-card{background:#f4ead2;border:2px solid #b89e64;border-radius:12px;padding:14px 22px;max-width:1040px;width:100%;}
+.part-label{font-family:var(--mono);font-size:0.74rem;color:#24695e;font-weight:700;letter-spacing:0.12em;text-transform:uppercase;margin-bottom:10px;}
+.story-num{font-family:var(--mono);font-size:0.78rem;letter-spacing:0.14em;color:#24695e;font-weight:700;text-transform:uppercase;margin-bottom:12px;}
+.hook{display:flex;align-items:center;gap:16px;background:var(--bg-card);border:2px solid var(--border-subtle);border-radius:14px;padding:13px 20px;width:100%;max-width:920px;margin-bottom:10px;box-shadow:inset 0 0 0 6px var(--site-paper),0 10px 24px rgba(79,64,49,.06);}
+.hook-num{font-family:var(--mono);font-size:1.3rem;font-weight:800;flex-shrink:0;width:30px;}
+.hook-text{font-size:1.02rem;font-weight:600;line-height:1.35;}
+.bullet-list{list-style:none;padding:0;margin:0;}
+.bullet-list li{position:relative;padding-left:20px;margin-bottom:7px;font-size:0.96rem;color:var(--text-secondary);line-height:1.45;}
+.bullet-list li::before{content:'';position:absolute;left:0;top:8px;width:8px;height:8px;border-radius:1px;background:var(--claw-gradient);}
+.bullet-list li strong{color:var(--text-primary);font-weight:600;}
+.slide-brand{position:absolute;top:24px;left:36px;font-family:var(--mono);font-size:.72rem;letter-spacing:.04em;text-transform:uppercase;display:flex;align-items:center;gap:9px;color:#74695f;z-index:5;}
+.slide-brand svg{display:block;width:24px;height:24px;filter:drop-shadow(0 2px 4px rgba(42,126,107,.18));}
+.slide-tag{position:absolute;top:24px;right:36px;font-size:0.7rem;font-family:var(--mono);color:#74695f;z-index:5;letter-spacing:0.08em;}
+.arc-wrap{display:flex;width:100%;max-width:1080px;justify-content:space-between;align-items:flex-start;gap:6px;flex-wrap:wrap;}
+.arc-step{flex:1;min-width:130px;text-align:center;position:relative;}
+.arc-num{width:38px;height:38px;border-radius:50%;color:var(--site-ink);background:var(--bg-card);border:2px solid var(--border-subtle);display:flex;align-items:center;justify-content:center;margin:0 auto 8px;font-family:var(--mono);font-weight:700;font-size:0.9rem;}
+.arc-step.now .arc-num{color:var(--site-paper);background:var(--claw-gradient);border-color:transparent;box-shadow:0 0 0 5px rgba(42,126,107,.13);}
+.arc-label{font-size:0.84rem;color:var(--text-secondary);font-weight:600;line-height:1.3;}
+.arc-step.now .arc-label{color:var(--site-ink);}
+.split{display:grid;grid-template-columns:1fr 1fr;gap:28px;width:100%;max-width:1120px;align-items:center;}
+.split.narrow-right{grid-template-columns:1.15fr 0.85fr;}
+.shot-frame{border-radius:14px;overflow:hidden;border:2px solid var(--border-subtle);background:var(--site-ink);box-shadow:inset 0 0 0 6px var(--site-paper),0 10px 24px rgba(79,64,49,.08);}
+.shot-bar{display:flex;align-items:center;gap:6px;padding:9px 12px;background:#ded4c5;border-bottom:1px solid #a99d8c;}
+.shot-dot{width:9px;height:9px;border-radius:50%;}
+.shot-frame img,.shot-frame video{display:block;width:100%;height:auto;}
+.shot-cap{margin-top:10px;font-family:var(--mono);font-size:0.72rem;color:#74695f;letter-spacing:0.04em;text-align:center;}
+.channel-chip{display:inline-flex;align-items:center;gap:8px;color:var(--text-secondary);border:1px solid var(--border-subtle);border-radius:4px;background:rgba(255,249,238,.72);padding:9px 16px;font-weight:600;font-size:0.92rem;margin:5px;font-family:var(--mono);}
+.brand-mark{width:34px;height:34px;border-radius:9px;display:inline-flex;align-items:center;justify-content:center;flex-shrink:0;font-family:var(--mono);font-weight:700;font-size:0.85rem;border:1px solid rgba(36,32,28,.18);}
+.brand-mark.sm{width:22px;height:22px;border-radius:6px;font-size:0.62rem;}
+.bm-herald{background:linear-gradient(135deg,#1a2b4a,#0c1526);color:#7dd3fc;}
+.bm-heritage{background:linear-gradient(135deg,#1c3c3c,#0f2727);color:#f4d58d;}
+.logo-row{display:flex;gap:10px;flex-wrap:wrap;justify-content:center;align-items:center;}
+.sponsor-logo{display:block;object-fit:contain;flex-shrink:0;}
+.sponsor-logo-chip{width:28px;height:28px;}
+.sponsor-logo-chip.herald{border-radius:7px;}
+.sponsor-logo-chip.heritage{border-radius:50%;background:#fff;}
+.sponsor-lockup{display:flex;align-items:center;justify-content:center;background:rgba(255,255,255,.88);border:1px solid var(--border-subtle);box-shadow:0 12px 34px rgba(36,32,28,.08);}
+.sponsor-lockup.herald{gap:18px;padding:16px 28px;border-radius:14px;}
+.sponsor-lockup.herald img{width:72px;height:72px;border-radius:16px;}
+.sponsor-lockup.herald span{color:#11131d;font-size:2rem;font-weight:850;letter-spacing:-.03em;}
+.sponsor-lockup.heritage{width:min(660px,80vw);padding:14px 24px;border-radius:14px;}
+.sponsor-lockup.heritage img{width:100%;max-height:150px;}
+.sponsor-video .content{gap:10px;}
+.sponsor-video video{display:block;width:min(100%,calc((100vh - 210px)*16/9));max-height:calc(100vh - 210px);aspect-ratio:16/9;object-fit:contain;background:#000;border-radius:12px;box-shadow:0 12px 34px rgba(36,32,28,.16);}
+.sponsor-video .sponsor-footer{display:flex;align-items:center;justify-content:center;gap:18px;flex-wrap:wrap;font-family:var(--mono);font-size:.8rem;}
+.sponsor-video .sponsor-footer a{color:#216655;}
+.social-cta{display:flex;align-items:center;justify-content:center;gap:26px;width:100%;max-width:1040px;}
+.social-links{text-align:center;min-width:0;}
+.discord-qr{display:grid;grid-template-columns:112px auto;align-items:center;gap:14px;padding:10px 16px 10px 10px;border:2px solid var(--border-subtle);border-radius:14px;background:#fffdf8;box-shadow:0 12px 30px rgba(79,64,49,.10);color:var(--text-primary);text-decoration:none;text-align:left;flex-shrink:0;}
+.discord-qr img{display:block;width:112px;height:112px;image-rendering:pixelated;}
+.discord-qr strong{display:block;font-size:1.12rem;color:#5865f2;}
+.discord-qr small{display:block;margin-top:5px;font-family:var(--mono);font-size:.68rem;line-height:1.35;color:var(--text-secondary);}
+.glow-orb{position:absolute;border-radius:50%;filter:blur(90px);opacity:.10;pointer-events:none;z-index:0;}
+.orb-red,.orb-green{background:#2a7e6b;}.orb-orange,.orb-blue{background:#286f7d;}.orb-purple{background:#6a5d91;}
+.claw-bg{position:absolute;width:520px;opacity:.035;z-index:0;pointer-events:none;}
+.src-links{display:flex;flex-wrap:wrap;gap:6px 14px;justify-content:center;margin-top:14px;max-width:1100px;}
+.src-links a{font-family:var(--mono);font-size:0.66rem;color:#225e6a;text-decoration:none;border-bottom:1px dashed #82b8c2;word-break:break-all;}
+.src-links a:hover{color:var(--site-ink);border-bottom-style:solid;}
+.src-note{font-family:var(--mono);font-size:0.64rem;color:#74695f;margin-top:6px;}
+@media(max-width:900px){.slide{padding:44px 40px 58px;}h1{font-size:3rem;}h2{font-size:2rem;}.two-col,.three-col,.split{grid-template-columns:1fr;}}
+</style>
+
+<style>
+.slide.news{padding:56px 64px 66px;}
+.slide.news .content{max-width:1440px;height:100%;justify-content:center;align-items:stretch;}
+.news-head{display:flex;flex-direction:column;align-items:flex-start;padding:0 4px;}
+.news-head .part-label{margin-bottom:6px;}
+.news-head h2{font-size:2.5rem;line-height:1;margin:0;text-align:left;}
+.pair{display:grid;grid-template-columns:1fr 1fr;gap:28px;width:100%;margin-top:20px;}
+.story{display:flex;flex-direction:column;min-width:0;background:var(--bg-card);border:2px solid var(--border-subtle);border-radius:18px;padding:10px;box-shadow:inset 0 0 0 6px var(--site-paper),0 12px 28px rgba(79,64,49,.08);transition:border-color .2s;}
+.story:hover{border-color:var(--claw-red);}
+.story .media{position:relative;display:block;aspect-ratio:16/10;width:100%;border-radius:12px;overflow:hidden;background:#fff;border:1px solid var(--border-subtle);}
+.story .media img{display:block;width:100%;height:100%;object-fit:cover;object-position:top center;}
+.story .media.contain{background:#f6f3ec;}
+.story .media.contain img{object-fit:contain;object-position:center;}
+.story .media.video{background:#14110e;}
+.story .media.video .kind{right:auto;left:10px;}
+.story .media video{display:block;width:100%;height:100%;object-fit:contain;background:#14110e;}
+.story .media .kind{position:absolute;right:10px;top:10px;z-index:2;font-family:var(--mono);font-size:.62rem;font-weight:600;letter-spacing:.08em;text-transform:uppercase;padding:4px 9px;border-radius:3px;background:rgba(36,32,28,.84);color:var(--site-paper);pointer-events:none;}
+.story .meta{display:flex;flex-direction:column;gap:6px;padding:14px 10px 6px;}
+.story .meta h3{font-size:1.55rem;line-height:1.06;margin:0;color:var(--text-primary);}
+.story .meta p{font-size:1.06rem;line-height:1.35;margin:0;color:var(--text-secondary);}
+.story .meta .src-link{font-family:var(--mono);font-size:.72rem;font-weight:600;color:#225e6a;text-decoration:none;margin-top:2px;}
+.story .meta .src-link:hover{text-decoration:underline;}
+#s-hot-take .receipts-img{width:100%;max-width:1080px;border-radius:14px;border:2px solid var(--border-subtle);box-shadow:0 12px 30px rgba(79,64,49,.10);}
+#s-sources .content{max-width:1440px;}
+#s-sources h2{margin-bottom:4px;}
+.src-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;width:100%;}
+#s-sources .card{padding:9px 13px;border-radius:12px;box-shadow:inset 0 0 0 4px var(--site-paper);}
+#s-sources .tag{font-size:.56rem;padding:2px 7px;margin-bottom:4px;}
+#s-sources .card p{font-size:.86rem;line-height:1.3;}
+#s-sources .card a{color:#225e6a;text-decoration:none;border-bottom:1px dashed #82b8c2;}
+#s-sources .src-note{font-size:.6rem;line-height:1.25;text-align:center;}
+
+/* full-bleed sponsor video (host-directed 2026-11-12): video covers the slide.
+   Slide padding (52/68/64) and the static .content anchor would letterbox the
+   video, so: slide padding 0, content static, video absolute to the slide. */
+.slide.sponsor-video{padding:0;}
+.slide.sponsor-video::before{display:none;}
+.slide.sponsor-video .content{position:static;max-width:none;width:100%;height:100%;justify-content:flex-end;align-items:center;gap:0;}
+.slide.sponsor-video video{position:absolute;top:0;left:0;width:100%;height:100%;max-height:none;aspect-ratio:auto;object-fit:cover;border-radius:0;box-shadow:none;z-index:1;}
+.slide.sponsor-video .part-label{position:absolute;top:64px;left:0;right:0;z-index:3;color:#fff;text-align:center;background:rgba(15,13,11,.62);border-radius:999px;padding:8px 18px;width:max-content;margin:0 auto;text-shadow:none;}
+.slide.sponsor-video .sponsor-footer{position:relative;z-index:3;padding:10px 18px;margin-bottom:64px;background:rgba(15,13,11,.55);border-radius:999px;backdrop-filter:blur(4px);}
+.slide.sponsor-video .sponsor-footer a{color:#fff;}
+</style>
+<script defer src="https://analytics.henrymascot.com/script.js" data-website-id="d3a6d170-e9f1-4301-a801-50ce6aadcaf1" data-tag="WeeklyClaw"></script></head>
+
+<body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <defs>
+    <symbol id="weeklyclaw-logo" viewBox="0 0 64 64">
+      <rect x="2" y="2" width="60" height="60" rx="12" fill="#f2eadb" stroke="#2f2923" stroke-width="3"></rect>
+      <path d="M12 19 16 9M21 19 25 9M30 19 34 9" fill="none" stroke="#2d8472" stroke-width="4" stroke-linecap="round"></path>
+      <path d="m13 27 8 25 11-18 10 18 9-25" fill="none" stroke="#211c18" stroke-width="7" stroke-linecap="round" stroke-linejoin="round"></path>
+    </symbol>
+  </defs>
+</svg>
+
+<div class="slide-counter"><span id="slideNum">1</span> / <span id="slideTotal">13</span></div>
+
+<div class="slide active" id="s-title">
+  <svg class="claw-bg" style="top:2%;right:-4%;"><use href="#weeklyclaw-logo"/></svg>
+  <div class="glow-orb orb-red" style="width:520px;height:520px;top:-160px;left:-140px;"></div>
+  <div class="glow-orb orb-orange" style="width:420px;height:420px;bottom:-140px;right:-100px;"></div>
+  <div class="content">
+    <svg aria-label="Weekly Claw logo" style="width:92px;height:92px;margin-bottom:14px;filter:drop-shadow(0 12px 24px rgba(42,126,107,.22));"><use href="#weeklyclaw-logo"/></svg>
+    <div class="part-label">Episode 42 &middot; Friday, December 18, 2026 &middot; 4:00 PM ET</div>
+    <h1 style="font-size:4.7rem;text-align:center;margin-bottom:6px;"><span class="gradient-text">Weekly Claw</span></h1>
+    <div class="gradient-line wide"></div>
+    <p class="subtitle text-center mt-2" style="max-width:980px;">
+      DeepSeek answered the efficiency frontier in six days &mdash; and co-trained the answer on Huawei silicon. OpenAI claimed Beal&rsquo;s conjecture, and MIT&rsquo;s Lean kernel says the checks pass. Google put its frontier cyber model behind vetted doors while OpenAI demoed an exploit that rewrites itself mid-run. Decision models became a land grab, Perplexity open-sourced a research-agent model with a third-party scorecard &mdash; and Latent Space explains why every number above deserves your suspicion.
+    </p>
+    <div class="mt-3" style="display:flex;gap:12px;flex-wrap:wrap;justify-content:center;">
+      <span class="pill blue">Hosts: @AndyML &middot; @HiM</span>
+      <span class="pill green">~34 min &middot; 5 stories &middot; one video anchor</span>
+    </div>
+    <div class="mt-3 logo-row">
+      <span class="pill">Sponsored by</span>
+      <span class="channel-chip"><img class="sponsor-logo sponsor-logo-chip herald" src="assets/sponsors/herald-labs-icon.svg" alt="Herald Labs logo"> The Herald Labs</span>
+      <span class="channel-chip"><img class="sponsor-logo sponsor-logo-chip heritage" src="assets/sponsors/heritage-telecom-mark-256.png" alt="Heritage Telecom logo"> Heritage Telecom</span>
+    </div>
+    <div class="mt-3 mono muted" style="font-size:0.8rem;letter-spacing:0.16em;text-transform:uppercase;">&ldquo;Show me the receipt.&rdquo;</div>
+  </div>
+</div>
+<div class="slide" id="s-cold-open">
+  <div class="slide-brand"><svg><use href="#weeklyclaw-logo"/></svg> Weekly Claw #42</div><div class="slide-tag">01 / COLD OPEN</div>
+  <div class="glow-orb orb-red" style="width:460px;height:460px;top:-150px;right:-120px;"></div>
+  <div class="content">
+    <div class="part-label">Cold open &middot; the frame</div>
+    <h2 class="text-center">Every launch led with a number. <span class="gradient-text">Show me the receipt.</span></h2>
+    <div class="gradient-line"></div>
+    <p class="subtitle text-center mt-1" style="max-width:980px;">This week every headline arrived pre-scored: benchmark tables, index placements, every-trial demos. The scarce resource wasn&rsquo;t capability &mdash; it was measurement nobody paid for. Open efficiency answered Meta in six days on two silicon camps, a conjecture fell with kernel checks, cyber capability went behind vetted doors, and the decision-model land grab began in earnest.</p>
+    <div class="mt-2 arc-wrap">
+      <div class="arc-step now"><div class="arc-num">1</div><div class="arc-label">Open efficiency answers</div></div>
+      <div class="arc-step"><div class="arc-num">2</div><div class="arc-label">Math with kernel checks</div></div>
+      <div class="arc-step"><div class="arc-num">3</div><div class="arc-label">Cyber behind vetted doors</div></div>
+      <div class="arc-step"><div class="arc-num">4</div><div class="arc-label">The decision-model land grab</div></div>
+      <div class="arc-step"><div class="arc-num">5</div><div class="arc-label">Open goes vertical</div></div>
+    </div>
+    <div class="mt-2" style="width:100%;display:flex;flex-direction:column;align-items:center;">
+      <div class="hook"><span class="hook-num gradient-text">&#128188;</span><span class="hook-text"><span class="orange">DeepSeek V4.1 Flash 1214</span>: 41 on the AA index, Terminal-Bench 4.1 up to <span class="orange">61.1 from 39.2</span> &mdash; and, for the first time, <span class="orange">co-trained on Nvidia and Huawei Ascend 950DT</span> silicon, at unchanged prices.</span></div>
+      <div class="hook"><span class="hook-num gradient-text">&#129309;</span><span class="hook-text">OpenAI claimed a proof of <span class="orange">Beal&rsquo;s conjecture</span> &mdash; and MIT&rsquo;s Andrew Sutherland machine-verified the Lean formalization: <span class="orange">925 modules, ~176K lines, kernel replays pass</span>. The checks were run with Claude Code.</span></div>
+      <div class="hook"><span class="hook-num gradient-text">&#128737;</span><span class="hook-text"><span class="orange">Gemini Titanium</span>, Google&rsquo;s first dedicated frontier cyber model &mdash; for vetted defenders, distributed through Wiz. And OpenAI&rsquo;s <span class="orange">&ldquo;dynamic weird machine programming&rdquo;</span>: an exploit that rewrites itself while it runs.</span></div>
+      <div class="hook"><span class="hook-num gradient-text">&#9889;</span><span class="hook-text">Decision models became a land grab: <span class="orange">Gemini Decision 2 ties for first on the AA Decision Index (79, up 13)</span> at 120&ndash;170 ms &mdash; and NVIDIA open-sourced an <span class="orange">8B Nemotron 3.5 Decision</span>.</span></div>
+      <div class="hook"><span class="hook-num gradient-text">&#129702;</span><span class="hook-text">Perplexity shipped <span class="orange">Hydra 1 Flash</span>: 321B open MIT weights for research agents &mdash; with <span class="orange">third-party Vals receipts</span>: first among open-weight models on Legal Research Bench v2.</span></div>
+      <div class="hook"><span class="hook-num gradient-text">&#127908;</span><span class="hook-text">Video anchor: Jessy Huang on <span class="orange">how Silicon Valley fakes its numbers</span> &mdash; &ldquo;founders are the policy, VCs are the reward model.&rdquo; Swap the nouns and it&rsquo;s this week&rsquo;s benchmark cycle.</span></div>
+    </div>
+  </div>
+</div>
+<div class="slide sponsor-video" id="s-sponsor-herald">
+  <div class="slide-brand"><svg><use href="#weeklyclaw-logo"/></svg> Weekly Claw #42</div><div class="slide-tag">SPONSOR</div>
+  <div class="content">
+    <div class="part-label">Brought to you by The Herald Labs</div>
+    <video controls preload="metadata" playsinline poster="assets/images/herald-labs-ad-poster.jpg" aria-label="The Herald Labs sponsor ad for The Weekly Claw episode 42">
+      <source src="assets/videos/herald-labs-ad-h3-v2.mp4" type="video/mp4">
+      Your browser does not support embedded video. <a href="assets/videos/herald-labs-ad-h3-v2.mp4">Download The Herald Labs ad</a>.
+    </video>
+    <div class="sponsor-footer"><a href="https://heraldlab.si/" target="_blank" rel="noopener">heraldlab.si</a><a href="assets/videos/herald-labs-ad-h3-v2.mp4" download>Download video</a></div>
+  </div>
+</div>
+<div class="slide news" id="s-seg-deepseek">
+  <div class="slide-brand"><svg><use href="#weeklyclaw-logo"/></svg> Weekly Claw #42</div><div class="slide-tag">WHAT HAPPENED THIS WEEK &middot; 1 / 5</div>
+  <div class="glow-orb orb-green" style="width:380px;height:380px;top:-100px;right:-90px;"></div>
+  <div class="content">
+    <div class="news-head">
+      <div class="part-label">What happened this week &middot; open efficiency answers</div>
+      <h2>DeepSeek replies in six days &mdash; <span class="gradient-text">co-trained on two silicon camps.</span></h2>
+    </div>
+    <div class="pair">
+      <div class="story">
+        <a class="media" href="https://artificialanalysis.ai/models/deepseek-v4-1-flash" target="_blank" rel="noopener"><img src="assets/images/s1-deepseek-aa.png" alt="Artificial Analysis model page capture, Dec 17: DeepSeek V4.1 Flash 1214 — Intelligence, Performance and Price Analysis; open weights, released December 2026; Intelligence Index score 41"><span class="kind">Independent receipt &middot; Dec 17</span></a>
+        <div class="meta">
+          <h3>The independent receipt: 41 on the AA index.</h3>
+          <p>Artificial Analysis scores <strong>DeepSeek-V4.1-Flash-1214 at 41</strong> on its Intelligence Index &mdash; open weights, released December 2026, sitting in the same efficiency tier Meta&rsquo;s Muse Ember 1.1 just defined at 41. Six days after Meta&rsquo;s move, the open reply landed. It&rsquo;s an upgrade to July&rsquo;s V4-Flash-0731 &mdash; the model that already punched above its weight class.</p>
+          <a class="src-link" href="https://artificialanalysis.ai/models/deepseek-v4-1-flash" target="_blank" rel="noopener">&#9654; LIVE &middot; artificialanalysis.ai &middot; measurement</a>
+        </div>
+      </div>
+      <div class="story">
+        <a class="media" href="https://huggingface.co/deepseek-ai/DeepSeek-V4.1-Flash-1214" target="_blank" rel="noopener"><img src="assets/images/s1-deepseek-hf.png" alt="Hugging Face model card capture, Dec 17: deepseek-ai/DeepSeek-V4.1-Flash-1214 — image-text-to-text, updated Dec 14, MIT license"><span class="kind">Model card &middot; Dec 14</span></a>
+        <div class="meta">
+          <h3>The vendor table &mdash; and the silicon receipt.</h3>
+          <p>DeepSeek&rsquo;s own card: <strong>Terminal-Bench 4.1 at 61.1, up from 39.2</strong> for the 1017 build &mdash; past GPT 6.2 Sol&rsquo;s 61.5 territory and above MiniMax M4&rsquo;s 56.6 &mdash; plus <strong>OSWorld v2.1 at 83.3</strong>, 1M context, parallel tool calls. The bigger headline is hardware: <strong>jointly trained on Nvidia and Huawei Ascend 950DT</strong>, writing Ascend kernels <strong>~3.57x faster</strong> than its predecessor. Third-party Blackbox Arena: 37/100 at $1.08 per task. Price unchanged.</p>
+          <a class="src-link" href="https://huggingface.co/deepseek-ai/DeepSeek-V4.1-Flash-1214" target="_blank" rel="noopener">&#9654; LIVE &middot; huggingface.co &middot; model card</a>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+<div class="slide news" id="s-seg-beal">
+  <div class="slide-brand"><svg><use href="#weeklyclaw-logo"/></svg> Weekly Claw #42</div><div class="slide-tag">WHAT HAPPENED THIS WEEK &middot; 2 / 5</div>
+  <div class="glow-orb orb-purple" style="width:380px;height:380px;top:-100px;left:-90px;"></div>
+  <div class="content">
+    <div class="news-head">
+      <div class="part-label">What happened this week &middot; math with kernel checks</div>
+      <h2>Beal falls &mdash; <span class="gradient-text">and the kernel says the checks pass.</span></h2>
+    </div>
+    <div class="pair">
+      <div class="story">
+        <a class="media" href="https://math.mit.edu/~drew/beal/" target="_blank" rel="noopener"><img src="assets/images/s2-mit-beal.png" alt="MIT verification page capture, Dec 17: Beal's conjecture and Fermat's Last Theorem — openai/math family 385: Beal's conjecture in gcd form; Andrew Sutherland (MIT), checks run with Claude Code; all checks pass"><span class="kind">First-hand receipt &middot; Dec 17</span></a>
+        <div class="meta">
+          <h3>All checks pass &mdash; with a scope caveat on the page itself.</h3>
+          <p>The million-dollar Beal Prize problem, open since 1997. OpenAI claims a proof; MIT&rsquo;s <strong>Andrew Sutherland</strong> machine-verified the Lean formalization &mdash; <strong>925 modules, 176,218 lines</strong> &mdash; with <strong>kernel replays run by multiple independent checkers: all pass</strong>. The statements match DeepMind&rsquo;s Formal Conjectures repo. And the page is honest: the Lean proof <strong>differs from the paper&rsquo;s proof</strong> &mdash; &ldquo;whether they say what the papers claim is a separate question.&rdquo; Footnote of the year: the checks were <strong>run with Claude Code</strong>.</p>
+          <a class="src-link" href="https://math.mit.edu/~drew/beal/" target="_blank" rel="noopener">&#9654; LIVE &middot; math.mit.edu &middot; verification page</a>
+        </div>
+      </div>
+      <div class="story">
+        <a class="media" href="https://theverge.com/ai-artificial-intelligence/1056834/openai-drops-some-marginal-mathematics" target="_blank" rel="noopener"><img src="assets/images/s2-verge-beal.png" alt="The Verge story capture, Dec 15: coverage of OpenAI's mathematics result and the drama around AI's takeover of mathematics"><span class="kind">News capture &middot; Dec 15</span></a>
+        <div class="meta">
+          <h3>Why this one matters: verification got fast.</h3>
+          <p>Whatever the eventual refereeing verdict, the process is the story: a frontier lab shipped a proof <strong>with a public machine-checkable formalization</strong>, and independent kernel replays confirmed it in days &mdash; not the years classical refereeing took for historic prize problems. The receipts layer now exists for mathematics. The open question, stated on MIT&rsquo;s own page: a checked formalization proves the Lean says what it says &mdash; <strong>not</strong> that it says what the paper claims.</p>
+          <a class="src-link" href="https://theverge.com/ai-artificial-intelligence/1056834/openai-drops-some-marginal-mathematics" target="_blank" rel="noopener">&#9654; LIVE &middot; theverge.com &middot; coverage</a>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+<div class="slide news" id="s-seg-titanium">
+  <div class="slide-brand"><svg><use href="#weeklyclaw-logo"/></svg> Weekly Claw #42</div><div class="slide-tag">WHAT HAPPENED THIS WEEK &middot; 3 / 5</div>
+  <div class="glow-orb orb-red" style="width:380px;height:380px;bottom:-110px;left:-90px;"></div>
+  <div class="content">
+    <div class="news-head">
+      <div class="part-label">What happened this week &middot; cyber behind vetted doors</div>
+      <h2>Frontier cyber goes <span class="gradient-text">behind vetted doors.</span></h2>
+    </div>
+    <div class="pair">
+      <div class="story">
+        <a class="media" href="https://blog.google/innovation-and-ai/models-and-research/gemini-models/gemini-titanium-frontier-cyber-defense/" target="_blank" rel="noopener"><img src="assets/images/s3-titanium-blog.png" alt="Google blog capture, Dec 16: Advancing frontier cyber defense with Gemini Titanium — our frontier cybersecurity model with state-of-the-art performance"><span class="kind">Launch capture &middot; Dec 16</span></a>
+        <div class="meta">
+          <h3>Titanium: Google&rsquo;s first dedicated frontier cyber model.</h3>
+          <p><strong>Gemini Titanium</strong> (Dec 16): vulnerability discovery, patching and red teaming; Google says it beats <strong>Gemini 4 Neon</strong> on cyber benchmarks and helped researchers <strong>uncover zero-day vulnerabilities in critical systems</strong>. The gate matters as much as the model: access restricted to <strong>vetted cyber defenders and critical-infrastructure customers</strong>, distributed through <strong>Wiz</strong> &mdash; the $32B acquisition &mdash; after three months of joint training. Last week it was TRACE and MiniMax gating one capability; this week <strong>restricted access became a launch format</strong> at a frontier lab.</p>
+          <a class="src-link" href="https://blog.google/innovation-and-ai/models-and-research/gemini-models/gemini-titanium-frontier-cyber-defense/" target="_blank" rel="noopener">&#9654; LIVE &middot; blog.google &middot; launch post</a>
+        </div>
+      </div>
+      <div class="story">
+        <a class="media contain" href="https://openai.com/index/dynamic-weird-machine-programming/" target="_blank" rel="noopener"><img src="assets/images/s42-dwmp-card.png" alt="Rendered receipt card: OpenAI's Dynamic Weird Machine Programming post, Dec 15, by Dave Aitel — the exploit keeps adapting while it runs; GPT-6 Cyber reached code execution in every trial on an NGINX HTTP/2 flaw under heavy load while a hardcoded exploit stopped in every run; OpenAI plans exploitability assessments, guidance, and possibly open-source skills or test harnesses — claims footnoted to the primary post and The Register"><span class="kind">Receipt card &middot; Dec 15</span></a>
+        <div class="meta">
+          <h3>OpenAI&rsquo;s counterpoint: the exploit that rewrites itself.</h3>
+          <p>One day earlier, OpenAI&rsquo;s <strong>&ldquo;Dynamic Weird Machine Programming&rdquo;</strong> (Dave Aitel): the model <strong>adapts the exploit while it runs</strong> against the live target. Vendor-reported demo: on an <strong>NGINX HTTP/2 flaw under heavy load, GPT-6 Cyber reached code execution in every trial</strong> where a hardcoded exploit stopped in every run. OpenAI says defenders get time to patch &mdash; and floats <strong>open-source skills or test harnesses</strong>. No independent replay exists yet; the demo is the lab&rsquo;s own scoreboard.</p>
+          <a class="src-link" href="https://openai.com/index/dynamic-weird-machine-programming/" target="_blank" rel="noopener">&#9654; LIVE &middot; openai.com &middot; research post</a>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+<div class="slide news" id="s-seg-decision">
+  <div class="slide-brand"><svg><use href="#weeklyclaw-logo"/></svg> Weekly Claw #42</div><div class="slide-tag">WHAT HAPPENED THIS WEEK &middot; 4 / 5</div>
+  <div class="glow-orb orb-orange" style="width:380px;height:380px;top:-100px;right:-90px;"></div>
+  <div class="content">
+    <div class="news-head">
+      <div class="part-label">What happened this week &middot; the decision-model land grab</div>
+      <h2>Decision models become <span class="gradient-text">a land grab.</span></h2>
+    </div>
+    <div class="pair">
+      <div class="story">
+        <a class="media" href="https://blog.google/innovation-and-ai/models-and-research/gemini-models/gemini-decision-2/" target="_blank" rel="noopener"><img src="assets/images/s4-decision2-blog.png" alt="Google blog capture, Dec 15: Gemini Decision 2, a frontier decision model — frontier on the Artificial Analysis Decision Index, up 13 points"><span class="kind">Launch capture &middot; Dec 15</span></a>
+        <div class="meta">
+          <h3>Google ties the top: 79 on the AA Decision Index.</h3>
+          <p><strong>Gemini Decision 2</strong> (Dec 15): ties for first on the <strong>Artificial Analysis Decision Index v2.1 at 79, up 13 points</strong>, with <strong>120&ndash;170 ms</strong> end-to-end latency at <strong>$0.10 per million input tokens, zero-output pricing</strong>. It returns probability scores for fixed options in a single forward pass &mdash; no text generation. Available in AI Studio and public preview in Gemini for business. Third-party note: per-task costs still run ~2.4x GLiDE v1.3 at matched performance.</p>
+          <a class="src-link" href="https://blog.google/innovation-and-ai/models-and-research/gemini-models/gemini-decision-2/" target="_blank" rel="noopener">&#9654; LIVE &middot; blog.google &middot; launch post</a>
+        </div>
+      </div>
+      <div class="story">
+        <a class="media" href="https://artificialanalysis.ai/decision-models/gemini-decision-2" target="_blank" rel="noopener"><img src="assets/images/s4-decision2-aa.png" alt="Artificial Analysis Decision Index page capture, Dec 17: Gemini Decision 2 release, Decision Index score, performance and price analysis"><span class="kind">Independent receipt &middot; Dec 17</span></a>
+        <div class="meta">
+          <h3>NVIDIA answers open: 8B decisions at 98 ms.</h3>
+          <p>Same day, <strong>Nemotron 3.5 Decision</strong>: an <strong>open 8B</strong> model (OpenMDW license) scoring <strong>66 on the AA index &mdash; level with the best open models under 10B</strong> &mdash; at <strong>98 ms per task</strong>, roughly 18 ms median on an RTX PRO 6000. Customer receipts: CrowdStrike +15% triage accuracy at a fifth of the compute; a banking benchmark caught 59/66 prompt injections at 0.48 s per message vs 14.2 s. The category is barely three months old and already has two independent leaderboards.</p>
+          <a class="src-link" href="https://developer.nvidia.com/blog/nvidia-nemotron-3-5-decision-brings-fast-accurate-decisions-to-ai-agents/" target="_blank" rel="noopener">&#9654; LIVE &middot; developer.nvidia.com &middot; technical blog</a>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+<div class="slide news" id="s-seg-hydra">
+  <div class="slide-brand"><svg><use href="#weeklyclaw-logo"/></svg> Weekly Claw #42</div><div class="slide-tag">WHAT HAPPENED THIS WEEK &middot; 5 / 5</div>
+  <div class="glow-orb orb-green" style="width:380px;height:380px;bottom:-110px;right:-90px;"></div>
+  <div class="content">
+    <div class="news-head">
+      <div class="part-label">What happened this week &middot; open goes vertical</div>
+      <h2>Perplexity opens a <span class="gradient-text">research-agent model.</span></h2>
+    </div>
+    <div class="pair">
+      <div class="story">
+        <a class="media" href="https://huggingface.co/perplexity-ai/hydra-1-flash" target="_blank" rel="noopener"><img src="assets/images/s5-hydra-hf.png" alt="Hugging Face model card capture, Dec 17: perplexity-ai/hydra-1-flash — text generation, Safetensors, updated Dec 16"><span class="kind">Model card &middot; Dec 16</span></a>
+        <div class="meta">
+          <h3>321B open weights, built for agents that research.</h3>
+          <p><strong>Hydra 1 Flash</strong> (Dec 16): open weights on Hugging Face under <strong>MIT</strong>, commercial use included. <strong>321B parameters</strong>, post-trained from Z.ai&rsquo;s <strong>GLM-5.3-Flash</strong> with asynchronous multi-agent reinforcement learning &mdash; built for web research by <strong>one agent or many collaborating</strong>. The specialization is the signal: general-purpose labs keep chasing the index; Perplexity shipped a model that does one workflow and released it.</p>
+          <a class="src-link" href="https://huggingface.co/perplexity-ai/hydra-1-flash" target="_blank" rel="noopener">&#9654; LIVE &middot; huggingface.co &middot; model card</a>
+        </div>
+      </div>
+      <div class="story">
+        <a class="media contain" href="https://x.com/perplexity_ai/status/2133248476440117552" target="_blank" rel="noopener"><img src="assets/images/s42-hydra-card.png" alt="Rendered receipt card: Perplexity's Hydra 1 Flash announcement, Dec 16 — Vals AI independent evaluations without further training: 55.8% on Legal Research Bench v2, up from the base model's 47.6%, first among open-weight models; Finance Agent v2.1 at 63.5% from 60.6% — claims footnoted to the X post and Hugging Face"><span class="kind">Receipt card &middot; Dec 16</span></a>
+        <div class="meta">
+          <h3>The receipts are third-party &mdash; with a footnote.</h3>
+          <p>Perplexity&rsquo;s headline numbers are <strong>independent Vals AI runs, without further training, out of distribution</strong>: <strong>55.8% on Legal Research Bench v2</strong> (base: 47.6%) &mdash; <strong>first among open-weight models</strong> &mdash; and Finance Agent v2.1 at <strong>63.5%, up from 60.6%</strong>. The honest footnote: &ldquo;first among open-weight&rdquo; is 11th overall on that legal board. Vertical beats general within the lane; the field still leads outside it.</p>
+          <a class="src-link" href="https://x.com/perplexity_ai/status/2133248476440117552" target="_blank" rel="noopener">&#9654; LIVE &middot; x.com &middot; announcement post</a>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+<div class="slide news" id="s-sfo">
+  <div class="slide-brand"><svg><use href="#weeklyclaw-logo"/></svg> Weekly Claw #42</div><div class="slide-tag">06 / SIGNAL FROM OUTSIDE</div>
+  <div class="glow-orb orb-blue" style="width:380px;height:380px;bottom:-110px;left:-90px;"></div>
+  <div class="content">
+    <div class="news-head">
+      <div class="part-label">Signal from outside &middot; the numbers get audited</div>
+      <h2>&ldquo;Founders are the policy. <span class="gradient-text">VCs are the reward model.&rdquo;</span></h2>
+    </div>
+    <div class="pair">
+      <div class="story">
+        <a class="media video" href="https://www.youtube.com/watch?v=c6005rsvdAg" target="_blank" rel="noopener"><img src="assets/images/sfo42-poster.jpg" alt="Latent Space episode thumbnail: Silicon Valley Is Reward Hacking — Jessy Huang, Lightning Pod with swyx, published December 13, 2026, 33 minutes"><span class="kind">SFO video &middot; Dec 13 &middot; 33 min</span></a>
+        <div class="meta">
+          <h3>Jessy Huang: how the numbers get made.</h3>
+          <p>A Latent Space Lightning Pod (Dec 13, 32:54): how founders <strong>annualize their best month</strong>, <strong>swap $5M letters of intent with batchmates</strong>, and <strong>buy GitHub stars for 6&cent; apiece</strong> &mdash; and the checklist engineers should run before joining. Her frame: Silicon Valley is a <strong>faulty reinforcement learning environment</strong> &mdash; founders are the policy, VCs are the reward model.</p>
+          <a class="src-link" href="https://www.youtube.com/watch?v=c6005rsvdAg" target="_blank" rel="noopener">&#9654; PLAY &middot; youtu.be/c6005rsvdAg &middot; official upload</a>
+        </div>
+      </div>
+      <div class="story">
+        <a class="media contain" href="https://www.youtube.com/watch?v=c6005rsvdAg" target="_blank" rel="noopener"><img src="assets/images/sfo42-cuesheet.png" alt="Rendered cue sheet for the Latent Space Jessy Huang episode: annualize your best month, swap $5M letters of intent, GitHub stars for six cents apiece, faulty reinforcement learning environment thesis, engineer's startup checklist — quote-level beats, timestamped cues pending transcript"><span class="kind">Cue sheet &middot; rendered</span></a>
+        <div class="meta">
+          <h3>Why this episode, this week.</h3>
+          <p>Because every number on tonight&rsquo;s board is vendor-scored until someone else measures it: DeepSeek&rsquo;s Terminal-Bench table is DeepSeek&rsquo;s; Titanium&rsquo;s cyber wins are Google&rsquo;s; the every-trial NGINX demo is OpenAI&rsquo;s. The stories that held up are the ones with outside receipts &mdash; AA&rsquo;s 41, Vals&rsquo; 55.8%, MIT&rsquo;s kernel replays. Swap the nouns: <strong>labs are the policy, leaderboards are the reward model.</strong></p>
+          <a class="src-link" href="https://www.youtube.com/watch?v=c6005rsvdAg" target="_blank" rel="noopener">&#9654; PLAY &middot; beats on the cue sheet &rarr;</a>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+<div class="slide" id="s-hot-take">
+  <div class="slide-brand"><svg><use href="#weeklyclaw-logo"/></svg> Weekly Claw #42</div><div class="slide-tag">07 / HOT TAKE &middot; 4 MIN</div>
+  <div class="glow-orb orb-orange" style="width:420px;height:420px;bottom:-130px;left:-100px;"></div>
+  <div class="content">
+    <div class="part-label">Hot take &middot; the proposition</div>
+    <h2 class="text-center">Benchmarks are the new pitch deck. <span class="gradient-text">Ask who paid for the scoreboard.</span></h2>
+    <div class="gradient-line"></div>
+    <div class="mt-2 two-col" style="align-items:center;gap:22px;">
+      <div class="card">
+        <img src="assets/images/sfo42-cuesheet.png" alt="Receipt reused from the SFO segment: the Jessy Huang cue sheet — the same reward-hacking playbook, applied to benchmark cycles instead of fundraising" style="width:100%;max-height:340px;object-fit:cover;border-radius:10px;border:1px solid var(--border-subtle);">
+        <p class="src-note mt-2">Same receipt as the video anchor &middot; the playbook didn&rsquo;t change, the arena did &middot; annualize your best month became headline your best benchmark &middot; and the people scoring it are also the people being scored.</p>
+      </div>
+      <div class="card card-glow">
+        <h3 class="red">The proposition</h3>
+        <p>Every launch this week led with a number somebody paid for: DeepSeek&rsquo;s Terminal-Bench table, Google&rsquo;s cyber wins, OpenAI&rsquo;s every-trial demo, Perplexity&rsquo;s benchmark context. That&rsquo;s not a conspiracy &mdash; it&rsquo;s Jessy Huang&rsquo;s faulty RL environment with different nouns: <strong>labs are the policy, leaderboards are the reward model, and the scoreboard raises the round.</strong> The scarce asset of 2026 isn&rsquo;t capability; it&rsquo;s measurement nobody paid for.</p>
+        <p class="mt-2 mono" style="color:#8f403a;"><strong>What would change Henry&rsquo;s mind:</strong> a lab that pre-registers its headline claims with an independent auditor before launch &mdash; or publishes signed eval logs the day of release. And if independent indexes stop tracking vendor tables (diverging consistently), the audit-layer thesis dies.</p>
+      </div>
+    </div>
+    <div class="mt-3 two-col" style="gap:18px;">
+      <div class="card">
+        <h3 class="red">Henry</h3>
+        <p>The tell is what survived scrutiny this week. AA gave DeepSeek the same 41 it gave Muse &mdash; measured, not claimed. Vals confirmed Hydra&rsquo;s gains out of distribution. MIT&rsquo;s Lean kernel replayed 176K lines in days. Everything else &mdash; the 61.1, the cyber benchmarks, the NGINX demo &mdash; is still the vendor&rsquo;s own homework. Treat every benchmark like ARR: ask who benefits when you believe it.</p>
+      </div>
+      <div class="card">
+        <h3 class="green">Andy</h3>
+        <p>The counterweight: the audit layer shipped this week too. NVIDIA&rsquo;s 8B got indexed by two independent boards; Hydra&rsquo;s receipt came from Vals, not marketing; the Beal checks replay in a kernel anyone can run. Independent measurement is becoming infrastructure &mdash; slower than the hype, but it catches up within weeks now. That gap is closing, and it&rsquo;s the most important curve on the board.</p>
+      </div>
+    </div>
+  </div>
+</div>
+<div class="slide sponsor-video" id="s-sponsor-heritage">
+  <div class="slide-brand"><svg><use href="#weeklyclaw-logo"/></svg> Weekly Claw #42</div><div class="slide-tag">SPONSOR</div>
+  <div class="content">
+    <div class="part-label">Brought to you by Heritage Telecom</div>
+    <video controls preload="metadata" playsinline poster="assets/images/heritage-telecom-ad-poster.jpg" aria-label="Heritage Telecom sponsor ad for The Weekly Claw episode 42">
+      <source src="assets/videos/heritage-telecom-ad-h3-v2.mp4" type="video/mp4">
+      Your browser does not support embedded video. <a href="assets/videos/heritage-telecom-ad-h3-v2.mp4">Download the Heritage Telecom ad</a>.
+    </video>
+    <div class="sponsor-footer"><a href="https://heritagetel.com/" target="_blank" rel="noopener">heritagetel.com</a><a href="assets/videos/heritage-telecom-ad-h3-v2.mp4" download>Download video</a></div>
+  </div>
+</div>
+<div class="slide" id="s-watch">
+  <div class="slide-brand"><svg><use href="#weeklyclaw-logo"/></svg> Weekly Claw #42</div><div class="slide-tag">08 / CLOSE</div>
+  <svg class="claw-bg" style="bottom:-6%;left:-4%;"><use href="#weeklyclaw-logo"/></svg>
+  <div class="content">
+    <div class="part-label">One to watch + where to follow</div>
+    <h2 class="text-center">See you <span class="gradient-text">next Friday.</span></h2>
+    <div class="gradient-line"></div>
+    <div class="mt-2 three-col">
+      <div class="card">
+        <h3 class="red">The Ascend follow-through</h3>
+        <p>DeepSeek says V4.1 Flash was jointly trained on Nvidia and Huawei Ascend 950DT, and writes its own Ascend kernels 3.57x faster. Watch whether the next build trains at scale on domestic silicon &mdash; and what export policy does in response. The kernel-writing loop closing is the real story.</p>
+      </div>
+      <div class="card">
+        <h3 class="orange">The Beal precedent</h3>
+        <p>Does OpenAI publish the full formalization and the paper-to-Lean mapping? Do other prize problems get the kernel-check treatment &mdash; verification as a service? And does the referee process endorse what the Lean actually says, answering MIT&rsquo;s caveat on the record?</p>
+      </div>
+      <div class="card">
+        <h3 class="green">Titanium&rsquo;s walls &mdash; and OpenAI&rsquo;s harnesses</h3>
+        <p>Does vetted-access hold for Titanium, or does capability leak through partners? Do OpenAI&rsquo;s promised open-source cyber skills and test harnesses actually ship &mdash; and does anyone independently replay the NGINX demo?</p>
+      </div>
+    </div>
+    <div class="social-cta mt-2">
+      <div class="social-links">
+        <div>
+          <span class="channel-chip">&#127968; weeklyclaw.ai</span>
+          <span class="channel-chip">&#9654;&#65039; Full episodes on YouTube</span>
+          <span class="channel-chip">&#10005; Clips &amp; takes on X</span>
+        </div>
+        <p class="mt-2 text-center" style="font-size:1.05rem;color:var(--text-primary);"><strong>Back next Friday:</strong> December 25 &middot; 4 PM ET</p>
+        <a class="discord-qr" href="https://weeklyclaw.ai/discord" target="_blank" rel="noopener" aria-label="Join the Weekly Claw Discord">
+          <img src="assets/socials/weeklyclaw-discord-qr.png" alt="QR code for weeklyclaw.ai/discord">
+          <span><strong>Join Discord</strong><small>Scan or visit<br>weeklyclaw.ai/discord</small></span>
+        </a>
+      </div>
+    </div>
+    <p class="mt-2 mono muted" style="font-size:0.82rem;letter-spacing:0.16em;text-transform:uppercase;">Show me the receipt.</p>
+  </div>
+</div>
+<div class="slide" id="s-sources">
+  <div class="slide-brand"><svg><use href="#weeklyclaw-logo"/></svg> Weekly Claw #42</div><div class="slide-tag">SOURCES / LINKS</div>
+  <div class="content">
+    <div class="part-label">Every claim, one click &middot; verified 2026-12-17</div>
+    <h2 class="text-center">Sources &amp; <span class="gradient-text">Links.</span></h2>
+    <div class="gradient-line"></div>
+    <div class="mt-2 src-grid">
+      <div class="card">
+        <span class="tag tag-green">1 &middot; DEEPSEEK V4.1 FLASH</span>
+        <p><a href="https://huggingface.co/deepseek-ai/DeepSeek-V4.1-Flash-1214" target="_blank" rel="noopener">Hugging Face &middot; model card</a></p>
+        <p><a href="https://artificialanalysis.ai/models/deepseek-v4-1-flash" target="_blank" rel="noopener">Artificial Analysis &middot; measurement</a></p>
+      </div>
+      <div class="card">
+        <span class="tag tag-blue">1B &middot; ASCEND CO-TRAINING</span>
+        <p><a href="https://www.tomshardware.com/tech-industry/artificial-intelligence/deepseek-trained-its-newest-v4-1-flash-on-huaweis-ascend-950dt-alongside-nvidia-gpus-in-its-own-tests-the-model-now-writes-ascend-kernels-that-run-about-3-57x-faster-than-its-predecessor" target="_blank" rel="noopener">Tom&rsquo;s Hardware &middot; Ascend 950DT</a></p>
+        <p><a href="https://qz.com/deepseek-flash-model-nvidia-huawei-chips-121426" target="_blank" rel="noopener">Quartz &middot; Nvidia + Huawei chips</a></p>
+      </div>
+      <div class="card">
+        <span class="tag tag-purple">2 &middot; BEAL CONJECTURE</span>
+        <p><a href="https://math.mit.edu/~drew/beal/" target="_blank" rel="noopener">MIT &middot; verification page (all checks pass)</a></p>
+        <p><a href="https://theverge.com/ai-artificial-intelligence/1056834/openai-drops-some-marginal-mathematics" target="_blank" rel="noopener">The Verge &middot; coverage (Dec 15)</a></p>
+      </div>
+      <div class="card">
+        <span class="tag tag-orange">3 &middot; GEMINI TITANIUM</span>
+        <p><a href="https://blog.google/innovation-and-ai/models-and-research/gemini-models/gemini-titanium-frontier-cyber-defense/" target="_blank" rel="noopener">Google &middot; launch post</a></p>
+        <p><a href="https://techcrunch.com/2026/12/16/google-launches-titanium-its-first-dedicated-frontier-cyber-model/" target="_blank" rel="noopener">TechCrunch &middot; first dedicated cyber model</a></p>
+      </div>
+      <div class="card">
+        <span class="tag tag-red">3B &middot; DWMP / GPT-6 CYBER</span>
+        <p><a href="https://openai.com/index/dynamic-weird-machine-programming/" target="_blank" rel="noopener">OpenAI &middot; research post (Dec 15)</a></p>
+        <p><a href="https://www.theregister.com/ai-and-ml/2026/12/16/openai-floats-a-technique-that-makes-exploits-become-more-effective-as-they-run/5316880" target="_blank" rel="noopener">The Register &middot; analysis (Dec 16)</a></p>
+      </div>
+      <div class="card">
+        <span class="tag tag-yellow">4 &middot; DECISION MODELS</span>
+        <p><a href="https://blog.google/innovation-and-ai/models-and-research/gemini-models/gemini-decision-2/" target="_blank" rel="noopener">Google &middot; Gemini Decision 2</a></p>
+        <p><a href="https://artificialanalysis.ai/decision-models/gemini-decision-2" target="_blank" rel="noopener">Artificial Analysis &middot; Decision Index</a></p>
+      </div>
+      <div class="card">
+        <span class="tag tag-green">4B &middot; NEMOTRON 3.5 DECISION</span>
+        <p><a href="https://developer.nvidia.com/blog/nvidia-nemotron-3-5-decision-brings-fast-accurate-decisions-to-ai-agents/" target="_blank" rel="noopener">NVIDIA &middot; technical blog</a></p>
+        <p><a href="https://artificialanalysis.ai/articles/nvidia-nemotron-3-5-decision" target="_blank" rel="noopener">Artificial Analysis &middot; open-weights frontier</a></p>
+      </div>
+      <div class="card">
+        <span class="tag tag-blue">5 &middot; HYDRA 1 FLASH</span>
+        <p><a href="https://huggingface.co/perplexity-ai/hydra-1-flash" target="_blank" rel="noopener">Hugging Face &middot; model card (MIT)</a></p>
+        <p><a href="https://x.com/perplexity_ai/status/2133248476440117552" target="_blank" rel="noopener">Perplexity &middot; announcement + Vals receipts</a></p>
+      </div>
+      <div class="card">
+        <span class="tag tag-purple">SFO &middot; REWARD HACKING</span>
+        <p><a href="https://www.youtube.com/watch?v=c6005rsvdAg" target="_blank" rel="noopener">YouTube &middot; official upload (Dec 13)</a></p>
+        <p><a href="https://latent.space/" target="_blank" rel="noopener">Latent Space &middot; episode page</a></p>
+      </div>
+      <div class="card">
+        <span class="tag tag-red">STACK &middot; LINKS</span>
+        <p><a href="https://weeklyclaw.ai" target="_blank" rel="noopener">weeklyclaw.ai &middot; archive</a></p>
+        <p><a href="https://weeklyclaw.ai/discord" target="_blank" rel="noopener">weeklyclaw.ai/discord</a></p>
+      </div>
+      <div class="card">
+        <span class="tag tag-blue">METHOD &middot; NOTES</span>
+        <p><a href="https://artificialanalysis.ai/decision-models/nemotron-3-5-decision" target="_blank" rel="noopener">Artificial Analysis &middot; Nemotron 3.5 Decision</a></p>
+        <p><a href="https://www.wiz.io/blog/gemini-titanium-offensive-security-wiz" target="_blank" rel="noopener">Wiz &middot; Titanium collaboration note</a></p>
+      </div>
+    </div>
+    <a class="discord-qr mt-2" href="https://weeklyclaw.ai/discord" target="_blank" rel="noopener" aria-label="Join the Weekly Claw Discord" style="margin-top:14px;">
+      <img src="assets/socials/weeklyclaw-discord-qr.png" alt="QR code for weeklyclaw.ai/discord">
+      <span><strong>Join Discord</strong><small>Scan or visit<br>weeklyclaw.ai/discord</small></span>
+    </a>
+    <p class="src-note mt-2">Dated captures &middot; DeepSeek V4.1-Flash-1214 per the Hugging Face model card (Dec 14: benchmark tables, MIT license, 1M context &mdash; vendor-published) and Artificial Analysis (index 41, Dec 17); Ascend 950DT co-training and 3.57x kernel claims per DeepSeek&rsquo;s release as reported by Tom&rsquo;s Hardware, Quartz and TNW (Dec 15&ndash;17); Blackbox Arena figures via The Decoder (Dec 14) &middot; Beal: verification status per MIT&rsquo;s page (Dec 17, first-hand), which states kernel replays by multiple independent checkers pass, that the Lean proof differs from the paper&rsquo;s proof, and that checks were run with Claude Code; claim context via The Verge (Dec 15) &middot; Gemini Titanium per Google&rsquo;s launch post (Dec 16) with TechCrunch, ZDNET, unite.ai and Wiz&rsquo;s note; access is restricted to vetted defenders via Wiz &middot; Dynamic Weird Machine Programming per OpenAI&rsquo;s post (Dec 15; official page bot-walled to headless capture &mdash; slide visual is a rendered receipt card footnoted to the primary) with The Register (Dec 16); NGINX demo figures are OpenAI-reported with no independent replay at build time &middot; Gemini Decision 2 per Google&rsquo;s launch post (Dec 15) and Artificial Analysis&rsquo;s Decision Index page; the 2.4x cost comparison is a third-party analysis &middot; Nemotron 3.5 Decision per NVIDIA&rsquo;s technical blog and model card (Dec 15) and Artificial Analysis&rsquo;s article; customer figures are NVIDIA-reported &middot; Hydra 1 Flash per Perplexity&rsquo;s announcement post (Dec 16) and the HF model card; Vals AI runs are independent but commissioned; the 11th-overall context via third-party writeups &middot; SFO numbers per Latent Space&rsquo;s official upload and published summaries (Dec 13) &middot; nothing on this deck is independently benchmarked by WeeklyClaw.</p>
+  </div>
+</div>
+
+</div>
+
+<script>
+(function() {
+  const slides = document.querySelectorAll('.slide');
+  const total = slides.length;
+  let current = 0;
+  const slideNumEl = document.getElementById('slideNum');
+  const slideTotalEl = document.getElementById('slideTotal');
+  const progressBar = document.getElementById('progressBar');
+  const navDots = document.getElementById('navDots');
+  slideTotalEl.textContent = total;
+  for (let i = 0; i < total; i++) {
+    const dot = document.createElement('div');
+    dot.className = 'nav-dot' + (i === 0 ? ' active' : '');
+    dot.addEventListener('click', () => go(i));
+    navDots.appendChild(dot);
+  }
+  const dots = navDots.querySelectorAll('.nav-dot');
+  function go(i) {
+    if (i < 0 || i >= total) return;
+    slides[current].classList.remove('active');
+    dots[current].classList.remove('active');
+    current = i;
+    slides[current].classList.add('active');
+    dots[current].classList.add('active');
+    slideNumEl.textContent = current + 1;
+    progressBar.style.width = ((current + 1) / total * 100) + '%';
+    if (history.replaceState) history.replaceState(null, '', '#' + slides[current].id);
+  }
+  progressBar.style.width = (1 / total * 100) + '%';
+  document.addEventListener('keydown', (e) => {
+    if (e.target instanceof Element && e.target.closest('video, audio, input, textarea, select, button, a, [contenteditable]')) return;
+    if (e.key === 'ArrowRight' || e.key === ' ' || e.key === 'PageDown') { e.preventDefault(); go(current + 1); }
+    else if (e.key === 'ArrowLeft' || e.key === 'PageUp') { e.preventDefault(); go(current - 1); }
+    else if (e.key === 'Home') { e.preventDefault(); go(0); }
+    else if (e.key === 'End') { e.preventDefault(); go(total - 1); }
+    else if (e.key === 'f' || e.key === 'F') {
+      if (!document.fullscreenElement) document.documentElement.requestFullscreen();
+      else document.exitFullscreen();
+    }
+  });
+  let wheelLock = false;
+  document.addEventListener('wheel', (e) => {
+    if (e.target instanceof Element && e.target.closest('video, audio')) return;
+    e.preventDefault();
+    if (wheelLock) return;
+    const delta = e.deltaY || e.deltaX;
+    if (Math.abs(delta) < 12) return;
+    wheelLock = true; setTimeout(() => wheelLock = false, 650);
+    go(delta > 0 ? current + 1 : current - 1);
+  }, { passive: false });
+  let touchX = 0, touchY = 0;
+  document.addEventListener('touchstart', (e) => { touchX = e.touches[0].clientX; touchY = e.touches[0].clientY; }, { passive: true });
+  document.addEventListener('touchend', (e) => {
+    if (e.target instanceof Element && e.target.closest('video, audio')) return;
+    const dx = e.changedTouches[0].clientX - touchX;
+    const dy = e.changedTouches[0].clientY - touchY;
+    if (Math.abs(dx) > 40 && Math.abs(dx) > Math.abs(dy)) go(dx < 0 ? current + 1 : current - 1);
+  }, { passive: true });
+  if (location.hash) {
+    const target = document.querySelector(location.hash);
+    if (target && target.classList.contains('slide')) {
+      const idx = Array.prototype.indexOf.call(slides, target);
+      if (idx >= 0) go(idx);
+    }
+  }
+})();
+</script>
+<script>
+(function() {
+  const pauseHidden = () => document.querySelectorAll('.slide:not(.active) video').forEach(v => { if (!v.paused) v.pause(); });
+  new MutationObserver(pauseHidden).observe(document.querySelector('.slide-container'), { subtree: true, attributes: true, attributeFilter: ['class'] });
+})();
+</script>
+</body>
+</html>
