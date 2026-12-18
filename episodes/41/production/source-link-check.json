@@ -1,0 +1,116 @@
+[
+  {
+    "url": "https://workspace.google.com/blog/product-announcements/introducing-the-gemini-agent-and-minis-in-google-workspace/",
+    "status": 200,
+    "title": "New Gemini agent integrated in Google Workspace apps | Google Workspace Blog",
+    "bytes": 238147
+  },
+  {
+    "url": "https://blog.google/innovation-and-ai/models-and-research/gemini-models/nano-banana-3/",
+    "status": 200,
+    "title": "Introducing Nano Banana 3",
+    "bytes": 499710
+  },
+  {
+    "url": "https://artificialanalysis.ai/articles/muse-ember-1-1",
+    "status": 200,
+    "title": "Meta&#x27;s Muse Ember 1.1 scores 41 on the Intelligence Index, up 5 points at about 1.75x lower Cost per Task | Artificial Analysis",
+    "bytes": 168806
+  },
+  {
+    "url": "https://cohere.com/blog/transcribe-2",
+    "status": 200,
+    "title": "Cohere Transcribe 2: Open-Weight Speech Recognition | Cohere",
+    "bytes": 499697
+  },
+  {
+    "url": "https://huggingface.co/CohereLabs/cohere-transcribe-2.0-nano",
+    "status": 200,
+    "title": "CohereLabs/cohere-transcribe-2.0-nano \u00b7 Hugging Face",
+    "bytes": 280442
+  },
+  {
+    "url": "https://latent.space/p/apify",
+    "status": 200,
+    "title": "The State of Agentic Commerce \u2014 Jan \u010curn, CEO of Apify \u2014 Latent Space",
+    "bytes": 60516
+  },
+  {
+    "url": "https://blog.google/company-news/inside-google/message-ceo/gemini-agent-expansion/",
+    "status": 200,
+    "title": "Gemini agent for business expands globally",
+    "bytes": 441418
+  },
+  {
+    "url": "https://cohere.com/research/papers/cohere-transcribe-2-0-robust-speech-recognition-with-timestamps-2026-12-07",
+    "status": 200,
+    "title": "Cohere Transcribe 2.0: robust speech recognition with timestamps",
+    "bytes": 300597
+  },
+  {
+    "url": "https://artificialanalysis.ai/models/deepseek-v4-1-flash",
+    "status": 200,
+    "title": "DeepSeek V4.1 Flash 1214 Models - Intelligence, Performance &amp; Price Comparison | Artificial Analysis",
+    "bytes": 499895
+  },
+  {
+    "url": "https://huggingface.co/deepseek-ai/DeepSeek-V4.1-Flash-1214",
+    "status": 200,
+    "title": "deepseek-ai/DeepSeek-V4.1-Flash-1214 \u00b7 Hugging Face",
+    "bytes": 437057
+  },
+  {
+    "url": "https://math.mit.edu/~drew/beal/",
+    "status": 200,
+    "title": "Beal\u2019s conjecture and Fermat\u2019s Last Theorem: verification status",
+    "bytes": 18235
+  },
+  {
+    "url": "https://blog.google/innovation-and-ai/models-and-research/gemini-models/gemini-titanium-frontier-cyber-defense/",
+    "status": 200,
+    "title": "Introducing Gemini Titanium for frontier cyber defense",
+    "bytes": 499658
+  },
+  {
+    "url": "https://blog.google/innovation-and-ai/models-and-research/gemini-models/gemini-decision-2/",
+    "status": 200,
+    "title": "Gemini Decision 2: A frontier decision model",
+    "bytes": 459723
+  },
+  {
+    "url": "https://artificialanalysis.ai/decision-models/gemini-decision-2",
+    "status": 200,
+    "title": "Gemini Decision 2: Release, Decision Index Score, Performance &amp; Price | Artificial Analysis",
+    "bytes": 499938
+  },
+  {
+    "url": "https://huggingface.co/perplexity-ai/hydra-1-flash",
+    "status": 200,
+    "title": "perplexity-ai/hydra-1-flash \u00b7 Hugging Face",
+    "bytes": 467484
+  },
+  {
+    "url": "https://www.youtube.com/watch?v=c6005rsvdAg",
+    "status": 200,
+    "title": "",
+    "bytes": 500000
+  },
+  {
+    "url": "https://artificialanalysis.ai/articles/nvidia-nemotron-3-5-decision",
+    "status": 200,
+    "title": "NVIDIA&#x27;s Nemotron 3.5 Decision lands on the open weights Decision Index frontier | Artificial Analysis",
+    "bytes": 162697
+  },
+  {
+    "url": "https://latent.space/",
+    "status": 200,
+    "title": "Latent Space \u2014 The AI Engineer publication",
+    "bytes": 64340
+  },
+  {
+    "url": "https://artificialanalysis.ai/decision-models/nemotron-3-5-decision",
+    "status": 200,
+    "title": "Nemotron 3.5 Decision: Release, Decision Index Score, Performance &amp; Price | Artificial Analysis",
+    "bytes": 499938
+  }
+]

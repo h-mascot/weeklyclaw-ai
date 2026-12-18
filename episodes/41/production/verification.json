@@ -1,0 +1,359 @@
+{
+  "structure": true,
+  "results": [
+    {
+      "size": [
+        1920,
+        1080
+      ],
+      "id": "s-title",
+      "top": 313.75,
+      "bottom": 754.25,
+      "width": 1184,
+      "viewport": 1080,
+      "overflow": false,
+      "broken": []
+    },
+    {
+      "size": [
+        1920,
+        1080
+      ],
+      "id": "s-cold-open",
+      "top": 350.6875,
+      "bottom": 717.296875,
+      "width": 1184,
+      "viewport": 1080,
+      "overflow": false,
+      "broken": []
+    },
+    {
+      "size": [
+        1920,
+        1080
+      ],
+      "id": "s-sponsor-heritage",
+      "top": 0,
+      "bottom": 1080,
+      "width": 1920,
+      "viewport": 1080,
+      "overflow": false,
+      "broken": []
+    },
+    {
+      "size": [
+        1920,
+        1080
+      ],
+      "id": "s-seg-agent",
+      "top": 350.6875,
+      "bottom": 717.296875,
+      "width": 1184,
+      "viewport": 1080,
+      "overflow": false,
+      "broken": []
+    },
+    {
+      "size": [
+        1920,
+        1080
+      ],
+      "id": "s-seg-efficiency",
+      "top": 337.25,
+      "bottom": 730.734375,
+      "width": 1184,
+      "viewport": 1080,
+      "overflow": false,
+      "broken": []
+    },
+    {
+      "size": [
+        1920,
+        1080
+      ],
+      "id": "s-seg-decision",
+      "top": 337.25,
+      "bottom": 730.734375,
+      "width": 1184,
+      "viewport": 1080,
+      "overflow": false,
+      "broken": []
+    },
+    {
+      "size": [
+        1920,
+        1080
+      ],
+      "id": "s-seg-transcribe",
+      "top": 337.25,
+      "bottom": 730.734375,
+      "width": 1184,
+      "viewport": 1080,
+      "overflow": false,
+      "broken": []
+    },
+    {
+      "size": [
+        1920,
+        1080
+      ],
+      "id": "s-seg-verify",
+      "top": 337.25,
+      "bottom": 730.734375,
+      "width": 1184,
+      "viewport": 1080,
+      "overflow": false,
+      "broken": []
+    },
+    {
+      "size": [
+        1920,
+        1080
+      ],
+      "id": "s-sfo",
+      "top": 337.25,
+      "bottom": 730.734375,
+      "width": 1184,
+      "viewport": 1080,
+      "overflow": false,
+      "broken": []
+    },
+    {
+      "size": [
+        1920,
+        1080
+      ],
+      "id": "s-hot-take",
+      "top": 337.25,
+      "bottom": 730.734375,
+      "width": 1184,
+      "viewport": 1080,
+      "overflow": false,
+      "broken": []
+    },
+    {
+      "size": [
+        1920,
+        1080
+      ],
+      "id": "s-sponsor-herald",
+      "top": 0,
+      "bottom": 1080,
+      "width": 1920,
+      "viewport": 1080,
+      "overflow": false,
+      "broken": []
+    },
+    {
+      "size": [
+        1920,
+        1080
+      ],
+      "id": "s-watch",
+      "top": 273.390625,
+      "bottom": 794.609375,
+      "width": 1184,
+      "viewport": 1080,
+      "overflow": false,
+      "broken": []
+    },
+    {
+      "size": [
+        1920,
+        1080
+      ],
+      "id": "s-sources",
+      "top": 230.96875,
+      "bottom": 837.03125,
+      "width": 1440,
+      "viewport": 1080,
+      "overflow": false,
+      "broken": []
+    },
+    {
+      "size": [
+        1280,
+        720
+      ],
+      "id": "s-title",
+      "top": 150.859375,
+      "bottom": 569.125,
+      "width": 1152,
+      "viewport": 720,
+      "overflow": false,
+      "broken": []
+    },
+    {
+      "size": [
+        1280,
+        720
+      ],
+      "id": "s-cold-open",
+      "top": 195.984375,
+      "bottom": 524,
+      "width": 1152,
+      "viewport": 720,
+      "overflow": false,
+      "broken": []
+    },
+    {
+      "size": [
+        1280,
+        720
+      ],
+      "id": "s-sponsor-heritage",
+      "top": 0,
+      "bottom": 720,
+      "width": 1280,
+      "viewport": 720,
+      "overflow": false,
+      "broken": []
+    },
+    {
+      "size": [
+        1280,
+        720
+      ],
+      "id": "s-seg-agent",
+      "top": 195.984375,
+      "bottom": 524,
+      "width": 1152,
+      "viewport": 720,
+      "overflow": false,
+      "broken": []
+    },
+    {
+      "size": [
+        1280,
+        720
+      ],
+      "id": "s-seg-efficiency",
+      "top": 195.984375,
+      "bottom": 524,
+      "width": 1152,
+      "viewport": 720,
+      "overflow": false,
+      "broken": []
+    },
+    {
+      "size": [
+        1280,
+        720
+      ],
+      "id": "s-seg-decision",
+      "top": 195.984375,
+      "bottom": 524,
+      "width": 1152,
+      "viewport": 720,
+      "overflow": false,
+      "broken": []
+    },
+    {
+      "size": [
+        1280,
+        720
+      ],
+      "id": "s-seg-transcribe",
+      "top": 184.234375,
+      "bottom": 535.765625,
+      "width": 1152,
+      "viewport": 720,
+      "overflow": false,
+      "broken": []
+    },
+    {
+      "size": [
+        1280,
+        720
+      ],
+      "id": "s-seg-verify",
+      "top": 184.234375,
+      "bottom": 535.765625,
+      "width": 1152,
+      "viewport": 720,
+      "overflow": false,
+      "broken": []
+    },
+    {
+      "size": [
+        1280,
+        720
+      ],
+      "id": "s-sfo",
+      "top": 184.234375,
+      "bottom": 535.765625,
+      "width": 1152,
+      "viewport": 720,
+      "overflow": false,
+      "broken": []
+    },
+    {
+      "size": [
+        1280,
+        720
+      ],
+      "id": "s-hot-take",
+      "top": 195.984375,
+      "bottom": 524,
+      "width": 1152,
+      "viewport": 720,
+      "overflow": false,
+      "broken": []
+    },
+    {
+      "size": [
+        1280,
+        720
+      ],
+      "id": "s-sponsor-herald",
+      "top": 0,
+      "bottom": 720,
+      "width": 1280,
+      "viewport": 720,
+      "overflow": false,
+      "broken": []
+    },
+    {
+      "size": [
+        1280,
+        720
+      ],
+      "id": "s-watch",
+      "top": 119.1875,
+      "bottom": 600.8125,
+      "width": 1152,
+      "viewport": 720,
+      "overflow": false,
+      "broken": []
+    },
+    {
+      "size": [
+        1280,
+        720
+      ],
+      "id": "s-sources",
+      "top": 55.96875,
+      "bottom": 664.03125,
+      "width": 1152,
+      "viewport": 720,
+      "overflow": false,
+      "broken": []
+    }
+  ],
+  "errors": [],
+  "navigation": {
+    "home": "s-title",
+    "arrow": "s-cold-open",
+    "end": "s-sources"
+  },
+  "media": [
+    {
+      "src": "assets/videos/heritage-telecom-ad-h3-v2.mp4",
+      "exists": true
+    },
+    {
+      "src": "assets/videos/herald-labs-ad-h3-v2.mp4",
+      "exists": true
+    }
+  ]
+}

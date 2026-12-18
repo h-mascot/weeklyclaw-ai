@@ -1,32 +1,50 @@
-# Henry's sections — EP41 (speaks slides 2, 4–8, SFO react, hot take)
+# EP41 — Henry’s discussion notes
 
-## Cold open (s-cold-open) — ~2.5 min
-"The work-agent left the demo stage and took a desk. Google is rolling its Gemini agent into Workspace worldwide — minis are virtual coworkers with their own corporate email and calendar. Salesforce wired the same agent into Slack and Tableau the same day. And while the agent got a badge, the open-weights wave got asked for ID: a bipartisan bill would make Hugging Face and GitHub verify who uploads or downloads powerful models — and MiniMax gated its own cryptanalysis before anyone in Washington had to. Open shipping still answered: Cohere took the speech-recognition frontier under Apache-2.0. Five stories, one video anchor about agents that buy things."
+December 18, 2026. Proposed host copy, not quotations from Henry’s prior posts.
+Goal: builders leave with a better delegation decision, not a longer model shopping list.
 
-## S1 agent (3.5 min)
-Key beats: global rollout Dec 9; optimized for Gemini 4 Neon; Cloud Identity + Entra ID governance; minis have their own email/calendar/software access; Geminiforce connects Salesforce/Slack/Tableau.
-Landing line: "An agent with org-chart identity is an employee-shaped deployment decision — that's a distribution story, not a benchmark story."
+## s-cold-open · 2 min
+“An agent can have a badge, a budget and a model score. None of those tells you whether it fixed the right problem.”
+Our running example: a spoken incident report, a broken connector, a proposed patch and a need for fresh data. Follow identity, worker economics, routing, input quality and evidence. Keep the cold open short; Andy recaps once at the end.
 
-## S2 NB3 (3.0 min)
-Key beats: tap/doodle/prompt isolation; layer split with inpainting; hex recolor; transparent stickers; SVG with live text + scene-aware effects; multi-turn consistency; 4K/8K; day-one ubiquity incl. Workspace Docs/Slides/Drive.
-Landing line: "Image generation became precision editing. The pitch is control, not novelty."
+## s-seg-agent · 4 min
+Google is shipping organization-shaped agents: email, calendars and identity governance. The builder’s question is not whether to call one a coworker. It is what the account is allowed to do and how to turn it off.
+Ask Andy whether a maintenance agent should have a separate identity. Separate read logs / propose change / open PR / deploy. Owning an account improves attribution; it cannot define all those permissions by itself.
+Transition: “Which worker do we put behind that identity?”
 
-## S3 Muse (3.0 min)
-Key beats: AA 41 (up 5), ~$0.08/task, cheapest 30+ scorer; AutomationBench 42.2, Terminal-Bench 54.0; 256K at 48K cost; free to Dec 15 then $0.07/$0.35, no long-context premium; subagent positioning; no open weights.
-Landing line: "The efficiency frontier moved in four weeks, not a quarter — and Meta priced it in."
+## s-seg-efficiency · 4 min
+Muse and DeepSeek are one economics story, not two model-launch stories. AA’s Dec8 Muse release analysis gives 41 at about eight cents/task and ~1.75× lower cost; the same analysis warns that the knowledge evaluation hallucination rate rose. DeepSeek V4.1 Flash 1214’s release card reports Terminal-Bench 4.1 61.1 versus 39.2 for October, with MIT weights.
+These are differently scoped results. Do not claim a worker swap is safe from a general score. Price the completed job: inference + retries + review + recovery. Cheap is valuable when the task is bounded and its outcome is checkable.
+AA changed its Intelligence Index on Dec18. Treat these as release snapshots, not today’s v5.1 standings. No expired free-window promotion.
+Ask which workload Andy would move first and the rollback signal he would choose.
+Transition: “For some calls, the best generation model is no generation model.”
 
-## S4 TRACE/M4 (4.0 min)
-Key beats: Gottheimer + Moolenaar Dec 9; HF/GitHub registration for adversary-developed models/agents/hacking tools; Commerce writes rules; $50K/$10K; privacy rules; Brad Smith allusion; quote on card. MiniMax restricted M4 cryptanalysis + delayed weights (NIST-submission claim per SCMP; safety head: restricted closed-source may be needed).
-Landing line: "Last week's promise was 'weights in weeks.' This week the clock stopped."
+## s-seg-decision · 3.5 min
+Gemini Decision2 and open 8B Nemotron Decision show specialization for repeated choices. Attribute Google’s 79 and 120–170ms; AA reports Nemotron at 66 and 98ms under its own setup. Do not rank their speeds as if the test environments matched.
+Discuss routing incidents to a worker, deciding escalation, ranking evidence. Use representative labeled cases, including ambiguity and adversarial inputs. Keep permission checks deterministic and independent: the routing output cannot approve its own side effects.
+Ask where a text-generation call is doing a small classification job today.
+Transition: “Choosing the right route does not help if the input was wrong.”
 
-## S5 Transcribe (3.0 min)
-Key beats: 4.39% English WER (−3.45 vs Whisper large-v3), 2.55% six-language, #1 open on Open ASR Leaderboard; word timestamps, language detect, verbatim/clean; 14 languages; Apache-2.0; Nano 450M matches original Transcribe at quarter size; 14s/hour Mac mini — say "an unofficial community benchmark"; OpenRouter from $0.00000833/sec.
-Landing line: "The week the weights got asked for ID, open shipping still took a frontier."
+## s-seg-transcribe · 3 min
+Cohere’s open speech release makes local or private deployment more practical: 450M Nano, Apache2, timestamps, auto language and clean/verbatim output. This is an interface story, not a dictation-app roundup.
+A timestamp lets the system point back to what it heard. It does not prove the speaker, the intent or permission to restart a service. Keep original evidence, flag uncertain names/numbers and confirm material ambiguity.
+Ask what happens when the incident says “don’t restart.” Avoid the unofficial Mac mini throughput claim.
+Transition: “So what does ‘verified’ really mean?”
 
-## SFO react (after video)
-"EP40 we told the wallet story at the card networks. This is the same shift one layer down — at the tools. Apify pays builders over two million a month because agents buy scrapers. The rails are still prototype-grade — x402 at 1.5 million a month, machine payments at fifteen hundred. So: who holds the wallet when your agent hires a scraper — and who's liable when it overpays?"
+## s-seg-verify · 4 min
+OpenAI published a Lean artifact for Beal’s conjecture; MIT’s Andrew Sutherland reports independent checks pass. Use that page as a concrete distinction between a generated artifact and an independently replayable check. The reported 925 modules/176,218 lines passed kernel replay; the page explicitly says the Lean proof differs from the accompanying paper.
+Do not turn that into “the whole claim is settled.” The lesson is that verification has a scope. A proof checks a formal statement; a test checks asserted behaviors; an integration check checks a boundary. You still need the specification to match the user’s intended outcome.
+Concrete analogy: billing tests may perfectly enforce the wrong rate. Ask what Andy’s equivalent of a kernel check is and what remains outside it.
+Transition: “Does that contract change when the agent buys the tool?”
 
-## Hot take (s-hot-take) — ~3 min
-Proposition: "I tweeted Tuesday night: models are eating harnesses. Wednesday Google proved it. The Gemini agent didn't ship beside Workspace — it shipped inside it, with email, calendar, and identity governance. Salesforce provisioned it into CRM, Slack and Tableau the same day. Apify pays builders because agents buy tools themselves. When the model arrives with identity, governance, and a wallet, the orchestration layer is a shim around features the model already ships with."
-Andy's counterweight: "Cohere ships Apache-2.0 weights that run anywhere, and open tool markets monetize exactly the layer the suites want to own. Weights on your own silicon are the escape hatch — they just won speech recognition."
-Mind-changer: "An orchestration layer that outgrows the models underneath it — or enterprises standardizing harness-first, where the model is swappable and the workflow layer owns identity and tools."
+## s-sfo · react and discuss, no video
+Andy introduces Latent Space’s Jan Čurn conversation. Published notes describe an agent paying for a Luma scraper and uncertain job cost. Do not narrate the entire source or recite its revenue/payment-protocol tables.
+Our question: maintenance agent needs fresh data — build a scraper, rent a maintained one or ask a human? Discuss ownership cost, useful output, source trust and failure behavior.
+Our proposed contract: approved providers, maximum spend/results, receipts, bounded retries and duplicate-charge handling. Do not attribute that complete feature list to Apify. Distinguish access credentials from authority to spend.
+Land: acquiring a capability is still an action inside a bounded delegation.
+
+## s-hot-take · 3.5 min with Andy
+Proposed thesis: “Execution is becoming easier to acquire. Trusted delegation is not.” Explain the contract: identity, scope, budget, evidence, recovery.
+Invite Andy’s real counterargument: capability still determines what work is possible, and control overhead must earn its keep. Receipts are necessary evidence, not sufficient proof of a good outcome.
+Mind changer: end-to-end agents outperforming explicit workflows on representative tasks, with equal permission control, recovery and better full ownership economics. Avoid absolute predictions that models eliminate all harnesses.
+Hand back for the final sponsor and Andy’s one recap. No new closing monologue.

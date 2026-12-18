@@ -1,80 +1,103 @@
-# Weekly Claw #41 — Agenda rev1 (2026-12-10 BUILD)
+# Weekly Claw #41 — Delegate the work. Keep the receipts.
 
-Friday, December 11, 2026 · 4:00 PM ET · ~34 min target, hard stop 45.
-Hosts: Andy (@AndyML) + Henry (@HiM). Frame: **"Agents got a badge. The weights got asked for ID."**
+Friday, December 18, 2026 · 4:00 PM ET · 34.5-minute target · hard stop 45.
+Replaces the skipped December 11 episode 41. Draws selectively from the original 41 and premature 42 drafts, covering December 7–18. This is not episode 42 and not a ten-story catch-up.
 
----
+## Format and roles
+- Audience: builders using AI agents to build and maintain systems, agentic or otherwise.
+- Andy welcomes, reads sponsors, introduces the outside discussion, counters the hot take and gives the only recap.
+- Henry frames the show and leads all five news discussions. New argument wording is proposed host copy, not a quotation attributed to Henry.
+- External videos are reading/discussion references. No playback, clip cue, screen-share detour or video handoff. Sponsor spots remain separate, manually controlled and unchanged.
+- Sponsor order follows the actual episode number: Heritage Telecom first; The Herald Labs last. No skipped-week rotation.
 
-## 1 · s-title — Andy welcome intro (1.0 min)
-- Andy: welcome, episode 41, December 11. Two sponsors this week — Heritage Telecom and The Herald Labs. Five stories, one video anchor.
-- Hand to Henry for the frame.
+## 1 · s-title — Welcome · Andy · 1 minute · 00:00–01:00
+- Say: “We skipped last week, so this is episode 41. We’ve pulled the strongest material from two weeks into one builder-focused show.”
+- Frame: “What can you delegate now, and what evidence do you need before trusting the result?”
+- Promise five stories, one outside discussion, one practical experiment. Welcome both sponsors.
+- Handoff: “Henry, where does the new stack actually change our work?”
 
-## 2 · s-cold-open — Henry, the frame (2.5 min)
-- The work-agent left the demo stage and took a desk: Google rolls the Gemini agent into Workspace globally; minis are virtual coworkers with their own corporate email and calendar; Salesforce wires the same agent into Slack and Tableau.
-- Meanwhile the open-weights wave met its counterweight: a bipartisan KYC bill aimed at Hugging Face and GitHub, and MiniMax gating its own M4 cryptanalysis — while Cohere's Apache-2.0 speech models answer back.
-- Run the five arc steps, then the six hooks (agent, Geminiforce, NB3, Muse, TRACE/M4, Transcribe + Apify anchor).
+## 2 · s-cold-open — The delegation stack · Henry · 2 minutes · 01:00–03:00
+- Open: “An agent can have an email address, a cheap worker model and a tool budget. None of that tells you whether it fixed the right problem.”
+- Use one running example: a spoken incident report leads a maintenance agent to a failing connector, a proposed patch and a need for fresh external data.
+- Map tonight’s arc: identity → worker economics → routing → speech input → evidence.
+- Do not read out five detailed headline summaries here. Reserve the single recap for Andy at the close.
 
-## 3 · s-sponsor-heritage — Andy sponsor read (1.5 min)
-- Heritage Telecom, first read this episode. 15-second spot, then Andy's one-liner. heritagetel.com.
+## 3 · s-sponsor-heritage — Heritage Telecom · Andy · 1.5 minutes · 03:00–04:30
+- Existing sponsor spot/read; heritagetel.com. Do not invent claims or alter sponsor media.
 
-## 4 · s-seg-agent — Henry (3.5 min) — WHAT HAPPENED · 1/5
-- Google began the global rollout of the Gemini agent for business Wednesday: optimized for Gemini 4 Neon, built into Workspace, governed with Cloud Identity + Microsoft Entra ID.
-- Minis: virtual co-workers with their own corporate email addresses, calendars, and access to company software (CNBC's framing).
-- Geminiforce: Salesforce + Google Cloud connect Salesforce, Slack, Tableau to the Gemini agent — same day.
-- Landing: an agent with org-chart identity is an employee-shaped deployment decision. Distribution, not benchmarks.
-- Receipts: workspace.google.com announcement; Sundar's post; CNBC; salesforce.com/news/stories/geminiforce-announcement.
+## 4 · s-seg-agent — An identity is not a permission slip · Henry · 4 minutes · 04:30–08:30
+- What happened: Google’s December 9 Workspace agent/minis announcement includes managed identities, email/calendars and Cloud Identity/Microsoft Entra ID governance.
+- Why builders care: a separate identity enables attribution and revocation. It does not grant blanket authority to change systems.
+- Ask Andy: “Would you give your maintenance agent its own account, or keep letting it borrow yours?”
+- Concrete distinction: reading logs, drafting a patch, opening a PR and deploying the patch are different permissions.
+- Land: connect identity to scoped authority and a revocation path.
+- Transition: “Now that it has a badge, what worker do you put behind it?”
 
-## 5 · s-seg-nanobanana — Henry (3.0 min) — 2/5
-- Nano Banana 3, Dec 8: isolate any object (tap/doodle/prompt), split images into layers with occlusions filled, hex-code recolor, named-font restyle, transparent stickers.
-- SVG outputs in API/Flow: live editable text, adaptive shadows, curved-surface labels, reactive reflections. Multi-turn edits hold; subjects stay consistent; 1K/2K native → 4K/8K upscale.
-- Day-one ubiquity: Gemini app, AI Studio, Workspace Docs/Slides/Drive (business tiers), Ads, Flow, Antigravity, Adobe, Figma Weave, Comfy.
-- Landing: image generation became precision editing — the pitch is control, not novelty.
-- Optional color (hedged): community image→3D point-cloud demos on X.
+## 5 · s-seg-efficiency — Cheaper workers, not cheaper mistakes · Henry · 4 minutes · 08:30–12:30
+- Combine original 41’s Muse story with draft 42’s DeepSeek story; do not give each a separate model-tour segment.
+- AA December 8 release analysis: Muse Ember 1.1 scored 41 and about $0.08/task, ~1.75× cheaper than its predecessor. It also had a higher hallucination rate on AA’s knowledge evaluation. That caveat is part of the story.
+- DeepSeek V4.1 Flash 1214 December 14 model card: open weights, MIT; vendor Terminal-Bench 4.1 61.1 versus 39.2 for the October predecessor. Those figures are not a Weekly Claw reproduction.
+- Ask: “Which repeated task would you move to the cheaper worker first, and what would make you move it back?”
+- Answer in workflow terms: completed-job cost includes retries, human review, recovery and failure rate. Do not equate same index score with interchangeable agents.
+- Date warning: AA published an Index v5.1 update December 18. Old release figures are historical snapshots, not current rankings or directly comparable to the new version. The expired Muse free window is not a current offer.
+- Transition: “Some expensive calls should not be generation calls at all.”
 
-## 6 · s-seg-muse — Henry (3.0 min) — 3/5
-- Muse Ember 1.1 (Dec 8): AA Intelligence Index 41, up five points on Ember 1.0, ~1.75x cheaper per task — cheapest model scoring 30+ at ~$0.08/task (Artificial Analysis).
-- Vendor tables: AutomationBench-AA 42.2 vs 37.8; Terminal-Bench 4.1-AA 54.0 vs 41.9; 256K context at 1.0's 48K cost.
-- Pricing: free through Dec 15; then $0.07/$0.35 per M tokens (−30%), no long-context premium, half-price cached reads.
-- Positioning: subagent — Wonder plans, Ember handles the volume. API-first, no open weights.
-- Landing: the efficiency frontier moved in four weeks, not a quarter.
+## 6 · s-seg-decision — A router is not an authorizer · Henry · 3.5 minutes · 12:30–16:00
+- Google reports Gemini Decision 2 at AA Decision Index 79 and 120–170 ms latency. AA December 15 analysis gives open 8B Nemotron 3.5 Decision 66 and 98 ms/task.
+- Attribute each number; the latency setups are different. Do not imply a controlled head-to-head speed test or that open weights guarantee low deployment cost.
+- Builder uses: ticket classification, worker selection, evidence ranking, escalation. Evaluate on labeled examples and failure costs from your workflow.
+- Ask: “Where are you paying a text model to make a repeated small choice?”
+- Land: probabilistic routing cannot replace a hard permission boundary. Uncertain or unfamiliar cases need an escalation route.
+- Transition: “And a perfect router cannot repair an incident report it misheard.”
 
-## 7 · s-seg-trace — Henry (4.0 min) — 4/5
-- TRACE Act (Dec 9, Gottheimer D-NJ + Moolenaar R-MI): Hugging Face/GitHub would register uploads/downloads of powerful models, agents, hacking tools from foreign adversaries incl. China; Commerce writes the rules; fines to $50K platforms / $10K users; privacy rules; Semafor exclusive detail.
-- Read Gottheimer's quote. Brad Smith alluded to a similar idea Dec 8. Industry pushback exists (Tim Sweeney: "regulatory capture").
-- MiniMax moved first: M4's advanced cryptanalysis restricted, downloadable weights delayed after tests suggested NIST-submission-breaking capability; safety head: restricted closed-source may be needed.
-- Landing: EP40 promised "weights in weeks" — this week the clock stopped. Watch whether Commerce's "size or capability" line swallows domestic open models too.
+## 7 · s-seg-transcribe — Better ears need an evidence trail · Henry · 3 minutes · 16:00–19:00
+- Cohere December 7 release: Transcribe 2 and 450M Nano; Apache-2.0; word timestamps, language detection, verbatim/clean modes.
+- Translate to the running example: audio → timestamped transcript → structured incident → proposed action.
+- Ask: “What if it hears ‘restart’ where you said ‘don’t restart’?”
+- Keep source spans for numbers, names and hostnames; confirm consequential ambiguity. Transcription is not speaker identification, correct intent or action authority.
+- Cut the unofficial Mac mini speed anecdote. No universal accuracy claim from a headline WER score.
+- Transition: “This is the same problem as generated code: which part did we actually check?”
 
-## 8 · s-seg-transcribe — Henry (3.0 min) — 5/5
-- Cohere Transcribe 2 + Nano (Dec 7): lowest WER of any open-weight ASR — 4.39% English (−1.87 vs March Cohere, −3.45 vs Whisper large-v3), 2.55% six-language, top of HF Open ASR Leaderboard.
-- Native word timestamps, auto language detection, verbatim/clean, 14 languages, Apache-2.0, tech report same day.
-- Nano: 450M params, quarter the size of original Transcribe, matches its accuracy. Community run: 1 hour of audio in 14 seconds on a Mac mini, 0.8GB memory — label UNOFFICIAL. OpenRouter from $0.00000833/sec; day-one in Superwhisper/Handy/Spokenly.
-- Landing: the week the weights got asked for ID, open shipping still took a frontier.
+## 8 · s-seg-verify — Checks pass is a scoped claim · Henry · 4 minutes · 19:00–23:00
+- OpenAI published a Lean artifact for Beal’s conjecture. MIT’s Andrew Sutherland reports successful independent kernel replays (the combined Beal/Fermat build is 925 modules / 176,218 lines), and explicitly says the Lean proof differs from the paper’s proof.
+- Keep the story on verification; do not announce an unqualified resolution or independent acceptance of every mathematical claim.
+- Ask: “What is your system’s equivalent of a kernel check — and what would it still not prove?”
+- Builder translation: write the intended behavior, independently check the artifact and inspect the integration boundary. Tests for the wrong billing rule can pass while the customer gets the wrong invoice.
+- Neither a benchmark nor a proof of one formal statement proves a deployed user workflow.
+- Transition: “What if the artifact is a tool the agent bought rather than code it wrote?”
 
-## 9 · s-sfo — Andy intro + video, Henry react (4.0 min) — SIGNAL FROM OUTSIDE
-- Andy introduces: Latent Space, Dec 8 — swyx × Jan Čurn (Apify CEO), "The State of Agentic Commerce," 24 min. Manual open: youtu.be/RgKcyG61-3Y — start at the demo beat t=681 (11:21).
-- Watch beats (cue sheet on slide): $2M/month to creators, 4x YoY (00:00); ~$80M ARR, 3x YoY (03:15); x402 $1.5M/mo vs MPP $1,500 (09:21); agent pays Luma scraper on screen (11:21); invoice-number cap (14:44); OpenRouter analogy (15:25).
-- Henry react: EP40 told the wallet story at the card networks; this is the same shift at the tool layer — agents are the shoppers. Ask on air: who holds the wallet when your agent hires a scraper, and who's liable when it overpays?
+## 9 · s-sfo — Should your agent buy the integration? · Andy → Henry · 4 minutes · 23:00–27:00
+- Discussion reference: Latent Space, swyx × Jan Čurn, “The State of Agentic Commerce,” December 8. Published show notes describe an agent paying for a Luma scraper and unknown job cost. Discuss it; do not play the video.
+- Andy setup, ~30 seconds: “We use agents to build and maintain systems. What happens when they can buy the tools and data they need instead of building every connector?”
+- Henry, ~60 seconds: the interesting boundary is build vs rent, not consumer shopping or the founder’s revenue story.
+- Andy/ Henry, ~2 minutes: the agent fixing our connector needs fresh data. Choose build, buy or ask; name the decision criterion. Consider maintenance burden, data provenance, reliability and total job cost.
+- Builder proposal, not a claimed Apify feature list: allowlisted provider, bounded results/spend, receipts, timeout/retry behavior and duplicate-charge protection. API credentials do not themselves authorize purchases.
+- Land, ~30 seconds: “Let it acquire a capability only inside a contract you can explain and revoke.”
+- Source: https://latent.space/p/apify . The original video is in the source notes; no timestamp is an on-air cue.
 
-## 10 · s-hot-take — Henry + Andy (3.0 min) — 07 / HOT TAKE
-- Henry's proposition: **models are eating harnesses** — his Dec 9 post, proven next-day. The Gemini agent shipped inside Workspace with email, calendar, identity governance; Salesforce provisioned it into CRM/Slack/Tableau; Apify pays builders because agents buy tools. When the model arrives with identity and a wallet, orchestration layers are shims.
-- Andy's counterweight: Cohere ships weights that run anywhere; open tool markets monetize exactly the layer suites want to own. Weights on your own silicon are the escape hatch.
-- Close on "What would change Henry's mind": an orchestration layer that outgrows its models, or enterprises standardizing harness-first.
+## 10 · s-hot-take — Trusted delegation is the scarce resource · Henry + Andy · 3.5 minutes · 27:00–30:30
+- Proposed Henry thesis: execution is getting easier to buy; durable value moves toward the contract around it — identity, scope, budget, evidence and recovery.
+- Andy counter: capability still sets the ceiling. A correct-looking receipt for a wrong patch is not success. Measure outcomes and controls together.
+- Disagreement to explore: how much workflow logic should live in a replaceable model, and how much must remain explicit in the system?
+- Mind changer: a representative workload where end-to-end agents deliver better verified outcomes, equal controls and lower total ownership cost than the explicit workflow. Conversely, a control layer that costs more than the failure it prevents needs pruning.
+- Do not put these new words in Henry’s mouth as a previously published opinion.
 
-## 11 · s-sponsor-herald — Andy sponsor read (1.5 min)
-- The Herald Labs, closing read. 15-second spot. heraldlab.si.
+## 11 · s-sponsor-herald — The Herald Labs · Andy · 1.5 minutes · 30:30–32:00
+- Existing sponsor spot/read; heraldlab.si. Keep media unchanged.
 
-## 12 · s-watch — Andy + Henry (2.5 min) — 08 / CLOSE
-- Watch list: (1) Minis get audited — first org revoking a mini; governance decides the rollout. (2) TRACE markup + M4's weights clock — bill text, Commerce rulemaking scope. (3) Dec 15 Muse free window — do workloads stay; Transcribe Nano in every dictation app by Christmas.
-- **RECAP — spoken exactly once, Andy-led, over this slide** (cold open → five stories → hot take → SFO → where to find us).
-- Henry close: "Agents got a badge. The weights got asked for ID." Back next Friday, December 18, 4 PM ET. QR: weeklyclaw.ai/discord.
+## 12 · s-watch — One experiment + THE recap · Andy · 2.5 minutes · 32:00–34:30
+- Experiment: choose one maintenance workflow; write its permission boundary; compare workers on completed jobs; add one independent check and an action receipt; test failure and revocation.
+- Brief watchlist, not new stories: whether restricted cyber models become usable defensive workflows; whether specialist research-model gains transfer to your own corpus.
+- Give the only recap: identity, economics, routing, speech and verification. Same running example, not another headline tour.
+- Close: “Delegate the work. Keep the receipts.” Invite builders to share the workflow they would trust next: weeklyclaw.ai/discord.
+- Do not promise a December 25 show or another unconfirmed date. The next airdate is not confirmed by this edit.
 
-## 13 · s-sources — leave-up (not spoken)
-- All receipts one click. QR block also present (canonical last-slide gate).
+## 13 · s-sources — Reading list / QR · leave-up · no extra timed segment
+- Links remain available for viewers. Release-date measurements are not current leaderboard claims. No benchmark was rerun by Weekly Claw.
 
----
-
-## Production notes
-- Sponsor videos: manual start (click play); download links on slide; 15s spots are EP41-specific h3-v2 renders. EP40 assets untouched.
-- SFO video opens externally (YouTube); no autoplay. If venue bandwidth is poor, play poster + read cue sheet.
-- Timer checkpoints: cold open ends ≤4.5 elapsed; SFO starts ≤24 elapsed; hot take starts ≤28.5; close begins ≤31.
-- Banned on air: the unverified "Claude/OpenAI inside the agent" claim; Muse retention stats (use as hedged color only); any Polymarket-lane material.
+## Producer pacing and fallback
+- Checkpoints: news begins 04:30; third story 12:30; outside discussion 23:00; hot take 27:00; closing recap 32:00.
+- If two minutes late: one question per story, trim outside discussion to 3 minutes and hot take to 2.5. Preserve both sponsors, source caveats and Andy’s close.
+- If badly late: cut decision-model numerical comparisons, keep its practical routing point; do not compensate by rushing the verification caveat.
+- Local entry points: deck.html, agenda/index.html, host-cheat-sheet/index.html. Arrows/space, dots, Home/End, touch and F fullscreen retained. No outside-source video playback.
+- Status: reviewable local revision. Not pushed, deployed, published or accepted by hosts.

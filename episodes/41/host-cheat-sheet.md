@@ -1,29 +1,41 @@
-# EP41 Host Cheat Sheet (2026-12-10 · rev1)
+# EP41 Host Cheat Sheet — December 18, 2026
 
-One line per move. Slide IDs in brackets. Keep pace: cold open ends ≤4.5 elapsed; SFO starts ≤24; hot take starts ≤28.5; close begins ≤31; hard stop 45.
+34.5 minutes. Replaces skipped 41; draft 42 is source material, not tonight’s episode number.
+External sources are discussed, never played. Existing sponsor media is separate.
 
 ## Andy
-- [s-title] Welcome. Ep 41, Dec 11. Two sponsors, five stories, one video anchor. Hand to Henry.
-- [s-sponsor-heritage] Heritage Telecom read #1 → play 15s spot → heritagetel.com one-liner.
-- [s-sfo] Introduce: Latent Space, Dec 8, swyx × Jan Čurn (Apify CEO), 24 min. Open manually: youtu.be/RgKcyG61-3Y?t=681 (agent-buys-scraper demo). You may drop SFO if the room runs hot — your call in-show.
-- [s-sponsor-herald] The Herald Labs closing read → play 15s spot → heraldlab.si.
-- [s-watch] Watch list + THE recap (once) + close.
+- 00:00 [s-title] “We skipped last week. This is 41, the strongest builder material from two weeks.” Promise practical delegation, not a catch-up marathon.
+- 03:00 [s-sponsor-heritage] Heritage first. Existing spot/read, heritagetel.com.
+- During Henry’s five stories: bring the answer back to the maintenance agent receiving an incident, fixing a connector and needing data. One concrete question per story.
+- 23:00 [s-sfo] Introduce Latent Space/Jan Čurn conversation in your own words. No playback. “Should your agent buy the integration?” Compare build, buy, ask.
+- 27:00 [s-hot-take] Counterweight: capability still sets the ceiling. Receipts alone do not make a wrong fix useful.
+- 30:30 [s-sponsor-herald] Herald closing spot/read; heraldlab.si.
+- 32:00 [s-watch] One experiment + the ONLY recap + Discord. No unconfirmed next-show date.
 
 ## Henry
-- [s-cold-open] Frame: agents got a badge, weights got asked for ID. Arc + six hooks.
-- [s-seg-agent] Gemini agent global rollout; minis = coworkers with corporate email/calendar/software access (CNBC); Cloud Identity + Entra ID governance; Geminiforce = Salesforce/Slack/Tableau. Land: employee-shaped deployment decision.
-- [s-seg-nanobanana] NB3: object isolation, layers, hex recolor, transparent stickers, SVG outputs; multi-turn holds; everywhere day one. Land: precision editing, control over novelty.
-- [s-seg-muse] AA 41 at $0.08/task, 5 pts up, 1.75x cheaper; vendor tables 42.2/54.0; free to Dec 15 then $0.07/$0.35; no open weights. Land: frontier moved in 4 weeks.
-- [s-seg-trace] TRACE Act: HF/GitHub KYC, Commerce rules, $50K/$10K fines; Gottheimer quote; Brad Smith allusion; Sweeney pushback color. MiniMax gated M4 cryptanalysis, delayed weights. Land: EP40's "weights in weeks" clock stopped.
-- [s-seg-transcribe] Transcribe 2: 4.39% WER, beats Whisper large-v3 by 3.45pp; Nano 450M, 14s/hour on a Mac mini (UNOFFICIAL label); Apache-2.0. Land: open shipping took a frontier anyway.
-- [s-sfo react] Card networks last week, tool layer now — agents are the shoppers. Who holds the wallet; who's liable when it overpays.
-- [s-hot-take] Your Dec 9 line: models are eating harnesses. Google proved it Wednesday. Mind-changer at the end.
+- 01:00 [s-cold-open] Identity → worker → router → input → evidence. Do not recap all headlines in detail.
+- 04:30 [s-seg-agent] Own account, scoped permissions, revocation. “Would you give it its own identity?”
+- 08:30 [s-seg-efficiency] Muse + DeepSeek together. Measure completed-job cost, not token price. Include Muse knowledge-eval hallucination caveat.
+- 12:30 [s-seg-decision] Route with a small specialized model; hard permissions are not classifier outputs.
+- 16:00 [s-seg-transcribe] Transcript → incident → action. Timestamps preserve evidence; they do not guarantee intent.
+- 19:00 [s-seg-verify] MIT kernel checks pass within a stated scope; formal proof differs from accompanying paper. Tie to tests/specification/integration.
+- 23:00 [s-sfo] Build vs buy for a scraper. Budget and retries belong in the contract. Our guardrails are proposals, not asserted Apify features.
+- 27:00 [s-hot-take] Proposed thesis: trusted delegation is scarce. Let Andy challenge it; do not assume these are your previously published views.
 
-## Numbers you may be quizzed on (all ledger-backed)
-0.39s→(EP40) · minis email+calendar (CNBC) · Geminiforce Dec 9 · NB3 Dec 8, 1K/2K→4K/8K · AA 41 = $0.077/task vs Ember 36.1 = $0.136 · Dec 15 free-window end · $0.07/M in, $0.35/M out (−30%) · TRACE Dec 9, $50K/$10K, Commerce rulemaker · M4 NIST-cryptanalysis claim (SCMP) · 4.39% / 2.55% WER · 450M Nano · 252x realtime claim (unofficial) · Apify $2M/mo payouts 4x, $80M ARR 3x, x402 $1.5M/mo vs MPP $1,500 · invoice cap 1,000/day · demo 11:21.
+## Numbers — use only with their qualifiers
+- Muse: AA Dec 8 release snapshot, Index 41, ~$0.08/task, ~1.75× cheaper than predecessor. Higher hallucination rate on AA knowledge evaluation. Not a universal error rate.
+- DeepSeek: vendor model card, Terminal-Bench 4.1 61.1 vs October predecessor 39.2; MIT weights. No cross-harness guarantee.
+- AA updated its Intelligence Index on Dec 18: old release scores are not current v5.1 rankings.
+- Decision: Google reports 79 / 120–170 ms; AA Dec 15 Nemotron analysis reports 66 / 98 ms. Different setups; no controlled speed comparison.
+- Speech: Nano 450M, Apache-2.0, native timestamps. No unofficial Mac mini throughput claim.
+- Verification: OpenAI Beal artifact, MIT independent replay; combined Beal/Fermat build 925 modules / 176,218 Lean lines; kernel checks pass; formal artifact differs from paper.
 
-## Do-not-say list
-- "Claude/OpenAI inside the Gemini agent" (unverified aggregator claim).
-- Muse retention percentages as fact (unofficial color only).
-- Anything from the Polymarket watcher lane.
-- "WeeklyClaw independently verified" — always "vendor-published / AA-measured / per the release."
+## If running late
+- At 23:00 outside discussion should start. Trim it to 3 min and hot take to 2.5 before cutting substance elsewhere.
+- Keep sponsors, verification caveat and close. Hard stop 45; target 34.5.
+
+## Do not say
+- “Here’s the clip,” “play at 11:21,” or any outside-video control cue.
+- “Last week on 41,” “tonight is 42,” “free Muse until December 15” as a live offer, or “back December 25.”
+- “Beal is settled because the tests passed,” “these latency numbers are directly comparable,” or “Weekly Claw independently benchmarked this.”
+- “Identity is authorization,” “a router is a security policy,” or “transcription verifies intent.”

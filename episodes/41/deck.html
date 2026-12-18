@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Weekly Claw #41 &mdash; December 11, 2026</title>
+<title>Weekly Claw #41 &mdash; December 18, 2026</title>
 <style>
 @import url('https://fonts.googleapis.com/css2?family=Anton&family=Barlow+Condensed:wght@400;500;600;700;800&family=IBM+Plex+Mono:wght@400;500;600;700&family=IBM+Plex+Sans:wght@400;500;600;700&display=swap');
 :root{
@@ -128,6 +128,13 @@ h3{font-size:1.35rem;line-height:1;margin-bottom:8px;}
 .src-links a:hover{color:var(--site-ink);border-bottom-style:solid;}
 .src-note{font-family:var(--mono);font-size:0.64rem;color:#74695f;margin-top:6px;}
 @media(max-width:900px){.slide{padding:44px 40px 58px;}h1{font-size:3rem;}h2{font-size:2rem;}.two-col,.three-col,.split{grid-template-columns:1fr;}}
+
+/* Rebuilt EP41: readable discussion cards, intentionally sparse compared with source drafts. */
+.builder-question{font-size:1.45rem;line-height:1.25;text-align:center;max-width:1050px;font-weight:700;color:#225e6a;}
+.card h3{font-size:1.55rem;line-height:1.1}.card p{font-size:1.2rem;line-height:1.4}.card a{color:#225e6a;}
+.three-col .card{padding:14px 16px}.three-col .card h3{font-size:1.15rem}.three-col .card p{font-size:1rem}
+#s-title h2{font-size:4rem}#s-sources .discord-qr img{width:75px;height:75px}
+@media(max-height:760px){.slide{padding:48px 64px}.card{padding:16px 20px}.card p{font-size:1.05rem}.card h3{font-size:1.35rem}.builder-question{font-size:1.2rem}.mt-3{margin-top:14px}}
 </style>
 
 <style>
@@ -172,6 +179,13 @@ h3{font-size:1.35rem;line-height:1;margin-bottom:8px;}
 .slide.sponsor-video .part-label{position:absolute;top:64px;left:0;right:0;z-index:3;color:#fff;text-align:center;background:rgba(15,13,11,.62);border-radius:999px;padding:8px 18px;width:max-content;margin:0 auto;text-shadow:none;}
 .slide.sponsor-video .sponsor-footer{position:relative;z-index:3;padding:10px 18px;margin-bottom:64px;background:rgba(15,13,11,.55);border-radius:999px;backdrop-filter:blur(4px);}
 .slide.sponsor-video .sponsor-footer a{color:#fff;}
+
+/* Rebuilt EP41: readable discussion cards, intentionally sparse compared with source drafts. */
+.builder-question{font-size:1.45rem;line-height:1.25;text-align:center;max-width:1050px;font-weight:700;color:#225e6a;}
+.card h3{font-size:1.55rem;line-height:1.1}.card p{font-size:1.2rem;line-height:1.4}.card a{color:#225e6a;}
+.three-col .card{padding:14px 16px}.three-col .card h3{font-size:1.15rem}.three-col .card p{font-size:1rem}
+#s-title h2{font-size:4rem}#s-sources .discord-qr img{width:75px;height:75px}
+@media(max-height:760px){.slide{padding:48px 64px}.card{padding:16px 20px}.card p{font-size:1.05rem}.card h3{font-size:1.35rem}.builder-question{font-size:1.2rem}.mt-3{margin-top:14px}}
 </style>
 <script defer src="https://analytics.henrymascot.com/script.js" data-website-id="d3a6d170-e9f1-4301-a801-50ce6aadcaf1" data-tag="WeeklyClaw"></script></head>
 
@@ -192,55 +206,8 @@ h3{font-size:1.35rem;line-height:1;margin-bottom:8px;}
 <div class="kb-hint"><kbd>&larr;</kbd> <kbd>&rarr;</kbd> navigate &middot; scroll / swipe &middot; <kbd>F</kbd> fullscreen</div>
 <div class="slide-container">
 
-<div class="slide active" id="s-title">
-  <svg class="claw-bg" style="top:2%;right:-4%;"><use href="#weeklyclaw-logo"/></svg>
-  <div class="glow-orb orb-red" style="width:520px;height:520px;top:-160px;left:-140px;"></div>
-  <div class="glow-orb orb-orange" style="width:420px;height:420px;bottom:-140px;right:-100px;"></div>
-  <div class="content">
-    <svg aria-label="Weekly Claw logo" style="width:92px;height:92px;margin-bottom:14px;filter:drop-shadow(0 12px 24px rgba(42,126,107,.22));"><use href="#weeklyclaw-logo"/></svg>
-    <div class="part-label">Episode 41 &middot; Friday, December 11, 2026 &middot; 4:00 PM ET</div>
-    <h1 style="font-size:4.7rem;text-align:center;margin-bottom:6px;"><span class="gradient-text">Weekly Claw</span></h1>
-    <div class="gradient-line wide"></div>
-    <p class="subtitle text-center mt-2" style="max-width:980px;">
-      The agent clocked in: Google rolled its Gemini agent into Workspace worldwide &mdash; &ldquo;minis&rdquo; are virtual coworkers with their own corporate email and calendar &mdash; and Salesforce wired it into Slack and Tableau. Nano Banana 3 turned image generation into precision editing, Meta cut Muse&rsquo;s cost per task nearly in half, Washington answered the open-weights week with a KYC bill while MiniMax gated M4&rsquo;s cryptanalysis &mdash; and Cohere answered back with Apache-2.0 speech models.
-    </p>
-    <div class="mt-3" style="display:flex;gap:12px;flex-wrap:wrap;justify-content:center;">
-      <span class="pill blue">Hosts: @AndyML &middot; @HiM</span>
-      <span class="pill green">~34 min &middot; 5 stories &middot; one video anchor</span>
-    </div>
-    <div class="mt-3 logo-row">
-      <span class="pill">Sponsored by</span>
-      <span class="channel-chip"><img class="sponsor-logo sponsor-logo-chip heritage" src="assets/sponsors/heritage-telecom-mark-256.png" alt="Heritage Telecom logo"> Heritage Telecom</span>
-      <span class="channel-chip"><img class="sponsor-logo sponsor-logo-chip herald" src="assets/sponsors/herald-labs-icon.svg" alt="Herald Labs logo"> The Herald Labs</span>
-    </div>
-    <div class="mt-3 mono muted" style="font-size:0.8rem;letter-spacing:0.16em;text-transform:uppercase;">&ldquo;Agents got a badge. The weights got asked for ID.&rdquo;</div>
-  </div>
-</div>
-<div class="slide" id="s-cold-open">
-  <div class="slide-brand"><svg><use href="#weeklyclaw-logo"/></svg> Weekly Claw #41</div><div class="slide-tag">01 / COLD OPEN</div>
-  <div class="glow-orb orb-red" style="width:460px;height:460px;top:-150px;right:-120px;"></div>
-  <div class="content">
-    <div class="part-label">Cold open &middot; the frame</div>
-    <h2 class="text-center">Agents got a badge. <span class="gradient-text">The weights got asked for ID.</span></h2>
-    <div class="gradient-line"></div>
-    <p class="subtitle text-center mt-1" style="max-width:980px;">The work-agent left the demo stage and took a desk: Google&rsquo;s Gemini agent is rolling into Workspace globally, minis get their own email and calendar, and Salesforce plugs the same agent into Slack and Tableau. Meanwhile the open-weights wave met its counterweight &mdash; a bipartisan KYC bill on the very platforms that distribute models, and MiniMax gating its own cryptanalysis &mdash; while open shipping answered back with speech recognition.</p>
-    <div class="mt-2 arc-wrap">
-      <div class="arc-step now"><div class="arc-num">1</div><div class="arc-label">The agent at work</div></div>
-      <div class="arc-step"><div class="arc-num">2</div><div class="arc-label">Image editing, precisely</div></div>
-      <div class="arc-step"><div class="arc-num">3</div><div class="arc-label">The efficiency frontier</div></div>
-      <div class="arc-step"><div class="arc-num">4</div><div class="arc-label">The ID checks</div></div>
-      <div class="arc-step"><div class="arc-num">5</div><div class="arc-label">Open answers back</div></div>
-    </div>
-    <div class="mt-2" style="width:100%;display:flex;flex-direction:column;align-items:center;">
-      <div class="hook"><span class="hook-num gradient-text">&#128188;</span><span class="hook-text">Google began the <span class="orange">global rollout of the Gemini agent for business</span> &mdash; <span class="orange">minis</span> are virtual coworkers with their own corporate email addresses, calendars, and access to company software.</span></div>
-      <div class="hook"><span class="hook-num gradient-text">&#129309;</span><span class="hook-text">Salesforce and Google Cloud announced <span class="orange">Geminiforce</span> &mdash; the Gemini agent connected to <span class="orange">Salesforce, Slack and Tableau</span>.</span></div>
-      <div class="hook"><span class="hook-num gradient-text">&#127811;</span><span class="hook-text"><span class="orange">Nano Banana 3</span>: tap to isolate any object, split an image into layers, export transparent stickers and <span class="orange">live-editable SVG</span> &mdash; edits that hold up over many turns.</span></div>
-      <div class="hook"><span class="hook-num gradient-text">&#9889;</span><span class="hook-text">Meta&rsquo;s <span class="orange">Muse Ember 1.1</span>: <span class="orange">41 on the AA Intelligence Index at ~$0.08 per task</span> &mdash; five points up and ~1.75x cheaper per task than Ember 1.0.</span></div>
-      <div class="hook"><span class="hook-num gradient-text">&#129702;</span><span class="hook-text">The <span class="orange">TRACE Act</span> would make Hugging Face and GitHub verify who uploads or downloads powerful models &mdash; and <span class="orange">MiniMax already gated M4&rsquo;s cryptanalysis</span> and held back its weights.</span></div>
-      <div class="hook"><span class="hook-num gradient-text">&#127908;</span><span class="hook-text">Cohere shipped <span class="orange">Transcribe 2 + Nano</span>, Apache-2.0: the lowest word-error rate of any open-weight speech model &mdash; and a <span class="orange">450M model that runs at the edge</span>. Video anchor: Apify&rsquo;s CEO on agents that buy API calls.</span></div>
-    </div>
-  </div>
-</div>
+<div class="slide active" id="s-title"><div class="slide-brand"><svg><use href="#weeklyclaw-logo"/></svg> Weekly Claw #41</div><div class="slide-tag"></div><div class="content"><div class="part-label">Episode 41 · December 18, 2026 · 4:00 PM ET</div><h2 class="text-center">Delegate the work. Keep the receipts.</h2><div class="gradient-line"></div><p class="subtitle text-center">Agents are getting identities, cheaper workers, faster routers and better ears. The builder’s job is deciding what they may do — and proving what actually happened.</p><div class="mt-3"><span class="pill green">Andy @AndyML + Henry @HiM</span> <span class="pill blue">34½ minutes · five stories · one outside discussion</span></div><div class="two-col mt-3"><div class="card"><span class="tag tag-green">Tonight’s audience</span><h3 class="mt-2">Build and maintain real systems</h3><p>For people using agents to build software, operate services and maintain systems — whether those systems contain AI or not.</p></div><div class="card"><span class="tag tag-green">The reset</span><h3 class="mt-2">Two weeks. One useful show.</h3><p>We skipped last week. This is episode 41: the strongest builder material from December 7–18, not two episodes played back to back.</p></div></div><p class="src-note mt-3">Sponsored by Heritage Telecom · The Herald Labs</p></div></div>
+<div class="slide" id="s-cold-open"><div class="slide-brand"><svg><use href="#weeklyclaw-logo"/></svg> Weekly Claw #41</div><div class="slide-tag">01 / COLD OPEN</div><div class="content"><div class="part-label">Henry · the frame</div><h2 class="text-center">What would you delegate on Monday?</h2><div class="gradient-line"></div><div class="two-col mt-3"><div class="card"><span class="tag tag-green">Five moves</span><h3 class="mt-2">The new stack</h3><p><strong>Identity → worker → router → input → evidence.</strong><br>Who acts? What does it cost? Which path should it take? What did it hear? Can we check the result?</p></div><div class="card"><span class="tag tag-green">Keep it concrete</span><h3 class="mt-2">One running example</h3><p>A maintenance agent receives a spoken incident report, inspects a failing integration, proposes a patch and needs fresh external data. Which steps can it own — and where does authority stop?</p></div></div><p class="builder-question mt-3">Capability gets you a demo. Authority and evidence get you a dependable system.</p></div></div>
 <div class="slide sponsor-video" id="s-sponsor-heritage">
   <div class="slide-brand"><svg><use href="#weeklyclaw-logo"/></svg> Weekly Claw #41</div><div class="slide-tag">SPONSOR</div>
   <div class="content">
@@ -252,204 +219,13 @@ h3{font-size:1.35rem;line-height:1;margin-bottom:8px;}
     <div class="sponsor-footer"><a href="https://heritagetel.com/" target="_blank" rel="noopener">heritagetel.com</a><a href="assets/videos/heritage-telecom-ad-h3-v2.mp4" download>Download video</a></div>
   </div>
 </div>
-<div class="slide news" id="s-seg-agent">
-  <div class="slide-brand"><svg><use href="#weeklyclaw-logo"/></svg> Weekly Claw #41</div><div class="slide-tag">WHAT HAPPENED THIS WEEK &middot; 1 / 5</div>
-  <div class="glow-orb orb-green" style="width:380px;height:380px;top:-100px;right:-90px;"></div>
-  <div class="content">
-    <div class="news-head">
-      <div class="part-label">What happened this week &middot; the agent at work</div>
-      <h2>The agent takes a desk. <span class="gradient-text">Minis get a badge.</span></h2>
-    </div>
-    <div class="pair">
-      <div class="story">
-        <a class="media" href="https://workspace.google.com/blog/product-announcements/introducing-the-gemini-agent-and-minis-in-google-workspace/" target="_blank" rel="noopener"><img src="assets/images/s1-agent-workspace.png" alt="Google Workspace announcement capture, Dec 9: Welcome to the agentic workspace — introducing the Gemini agent and minis in Google Workspace"><span class="kind">Launch capture &middot; Dec 9</span></a>
-        <div class="meta">
-          <h3>Google&rsquo;s agent rolls into Workspace &mdash; worldwide.</h3>
-          <p>Global rollout began Wednesday: the Gemini agent, <strong>optimized for Gemini 4 Neon</strong>, built into Workspace and &ldquo;simple to start for teams and small businesses,&rdquo; governed natively with <strong>Google Cloud Identity and Microsoft Entra ID</strong>. The headline feature is <strong>minis</strong> &mdash; CNBC&rsquo;s word: virtual co-workers with <strong>their own corporate email addresses, calendars, and access to company software</strong>. An agent with org-chart identity is an employee-shaped deployment decision, not a browser extension.</p>
-          <a class="src-link" href="https://workspace.google.com/blog/product-announcements/introducing-the-gemini-agent-and-minis-in-google-workspace/" target="_blank" rel="noopener">&#9654; LIVE &middot; workspace.google.com &middot; announcement</a>
-        </div>
-      </div>
-      <div class="story">
-        <a class="media" href="https://www.salesforce.com/news/stories/geminiforce-announcement/" target="_blank" rel="noopener"><img src="assets/images/s1-geminiforce.png" alt="Salesforce Time news capture, Dec 9: Salesforce and Google Cloud Announce Geminiforce"><span class="kind">News capture &middot; Dec 9</span></a>
-        <div class="meta">
-          <h3>Geminiforce: Slack, Tableau, Salesforce meet the agent.</h3>
-          <p>Same day, Salesforce and Google Cloud announced <strong>Geminiforce</strong> &mdash; connecting <strong>Salesforce, Slack and Tableau</strong> with Google&rsquo;s Gemini agent, on the heels of Salesforce&rsquo;s Agentforce platform. Read the two announcements together and the week&rsquo;s shape appears: the agent isn&rsquo;t a product you adopt, it&rsquo;s a coworker your vendors agree to provision. Distribution, not benchmarks, is the battleground.</p>
-          <a class="src-link" href="https://www.salesforce.com/news/stories/geminiforce-announcement/" target="_blank" rel="noopener">&#9654; LIVE &middot; salesforce.com &middot; Geminiforce announcement</a>
-        </div>
-      </div>
-    </div>
-  </div>
-</div>
-<div class="slide news" id="s-seg-nanobanana">
-  <div class="slide-brand"><svg><use href="#weeklyclaw-logo"/></svg> Weekly Claw #41</div><div class="slide-tag">WHAT HAPPENED THIS WEEK &middot; 2 / 5</div>
-  <div class="glow-orb orb-purple" style="width:380px;height:380px;top:-100px;left:-90px;"></div>
-  <div class="content">
-    <div class="news-head">
-      <div class="part-label">What happened this week &middot; precision editing</div>
-      <h2>Nano Banana 3: <span class="gradient-text">tap the object, keep the scene.</span></h2>
-    </div>
-    <div class="pair">
-      <div class="story">
-        <a class="media" href="https://blog.google/innovation-and-ai/models-and-research/gemini-models/nano-banana-3/" target="_blank" rel="noopener"><img src="assets/images/nb3-transparent-stickers.webp" alt="Google's own Nano Banana 3 demo asset: sticker set with transparent backgrounds generated by the model — official launch-post image, December 8"><span class="kind">Vendor demo asset &middot; Dec 8</span></a>
-        <div class="meta">
-          <h3>Object-level editing with spatial understanding.</h3>
-          <p>Nano Banana 3 <strong>separates an image into objects</strong> &mdash; isolate anything with a tap, doodle, or prompt, and edit one piece while the rest stays untouched. It <strong>splits any image into layers</strong> (background, objects, text) and fills in what was hidden behind each. Recolor with exact hex codes, restyle text by naming a font, export <strong>transparent-background stickers and icons</strong>. Google says it&rsquo;s built from a year of top user feedback &mdash; the pitch is control, not novelty.</p>
-          <a class="src-link" href="https://blog.google/innovation-and-ai/models-and-research/gemini-models/nano-banana-3/" target="_blank" rel="noopener">&#9654; LIVE &middot; blog.google &middot; launch post</a>
-        </div>
-      </div>
-      <div class="story">
-        <a class="media" href="https://deepmind.google/models/nano-banana/nano-banana-3/" target="_blank" rel="noopener"><img src="assets/images/nb3-blog-header.webp" alt="Nano Banana 3 launch-post header, December 8: precise creative control — pick any object in an image and edit it while the rest of the scene stays intact"><span class="kind">Launch capture &middot; Dec 8</span></a>
-        <div class="meta">
-          <h3>From flat pixels to editable files.</h3>
-          <p>The bigger shift is the output: in the API and Google Flow, Nano Banana 3 returns <strong>SVG &mdash; live editable text and scene-aware effects</strong>, with shadows that shift dynamically, labels that conform to curved surfaces, reflections that react to the scene. <strong>Multi-turn edits hold composition</strong>, characters stay consistent across scenes, and native 1K/2K outputs upscale to 4K/8K. It&rsquo;s everywhere on day one: Gemini app, AI Studio, Workspace&rsquo;s Docs, Slides and Drive for business tiers, Google Ads, Flow, Antigravity &mdash; plus Adobe, Figma Weave and Comfy.</p>
-          <a class="src-link" href="https://deepmind.google/models/nano-banana/nano-banana-3/" target="_blank" rel="noopener">&#9654; LIVE &middot; deepmind.google &middot; model page</a>
-        </div>
-      </div>
-    </div>
-  </div>
-</div>
-<div class="slide news" id="s-seg-muse">
-  <div class="slide-brand"><svg><use href="#weeklyclaw-logo"/></svg> Weekly Claw #41</div><div class="slide-tag">WHAT HAPPENED THIS WEEK &middot; 3 / 5</div>
-  <div class="glow-orb orb-orange" style="width:380px;height:380px;bottom:-110px;right:-90px;"></div>
-  <div class="content">
-    <div class="news-head">
-      <div class="part-label">What happened this week &middot; the efficiency frontier moves</div>
-      <h2>Muse Ember 1.1: <span class="gradient-text">five points up, half the price.</span></h2>
-    </div>
-    <div class="pair">
-      <div class="story">
-        <a class="media" href="https://artificialanalysis.ai/articles/muse-ember-1-1" target="_blank" rel="noopener"><img src="assets/images/s3-muse-aa.png" alt="Artificial Analysis article capture, Dec 8: Muse Ember 1.1 scores 41 on the Intelligence Index, up 5 points and about 1.75x cheaper per task — cheapest model scoring 30 or higher, at $0.08 per task"><span class="kind">Independent receipt &middot; Dec 8</span></a>
-        <div class="meta">
-          <h3>The independent check: 41 at ~$0.08 a task.</h3>
-          <p>Artificial Analysis: <strong>Intelligence Index 41, up five points</strong> from Ember 1.0, at <strong>about 1.75x lower cost per task</strong> &mdash; the <strong>cheapest model scoring 30 or higher</strong> on their index, at roughly <strong>$0.08 per task</strong>. A month ago Ember 1.0 defined the efficiency tier; 1.1 replaces it. The frontier that used to move in quarters now moves in four weeks.</p>
-          <a class="src-link" href="https://artificialanalysis.ai/articles/muse-ember-1-1" target="_blank" rel="noopener">&#9654; LIVE &middot; artificialanalysis.ai &middot; measurement</a>
-        </div>
-      </div>
-      <div class="story">
-        <a class="media" href="https://research.meta.ai/blog/muse-ember-1-1" target="_blank" rel="noopener"><img src="assets/images/s3-muse-blog-top.png" alt="Meta AI research launch-post capture, Dec 8: Muse Ember 1.1 — Pushing the Intelligence-Efficiency Frontier"><span class="kind">Launch capture &middot; Dec 8</span></a>
-        <div class="meta">
-          <h3>Efficiency is the pitch &mdash; and it&rsquo;s priced in.</h3>
-          <p>Meta&rsquo;s own tables: <strong>AutomationBench-AA 42.2 vs 37.8</strong> and <strong>Terminal-Bench 4.1-AA 54.0 vs 41.9</strong> over Ember 1.0, with 256K-token contexts costing about what 48K did before. From Dec 16 it&rsquo;s <strong>$0.07 per million input / $0.35 per million output tokens &mdash; 30% below 1.0</strong>, no long-context premium, half-price cached reads. Free until Dec 15. Positioned as the subagent: <strong>Muse Wonder plans, Ember handles the volume</strong>. API-first &mdash; no open weights this time.</p>
-          <a class="src-link" href="https://research.meta.ai/blog/muse-ember-1-1" target="_blank" rel="noopener">&#9654; LIVE &middot; research.meta.ai &middot; launch post</a>
-        </div>
-      </div>
-    </div>
-  </div>
-</div>
-<div class="slide news" id="s-seg-trace">
-  <div class="slide-brand"><svg><use href="#weeklyclaw-logo"/></svg> Weekly Claw #41</div><div class="slide-tag">WHAT HAPPENED THIS WEEK &middot; 4 / 5</div>
-  <div class="glow-orb orb-red" style="width:380px;height:380px;bottom:-110px;left:-90px;"></div>
-  <div class="content">
-    <div class="news-head">
-      <div class="part-label">What happened this week &middot; the ID checks</div>
-      <h2>Open weights meet <span class="gradient-text">the paperwork.</span></h2>
-    </div>
-    <div class="pair">
-      <div class="story">
-        <a class="media contain" href="https://gottheimer.house.gov/posts/release-gottheimer-moolenaar-introduce-bipartisan-legislation-to-stop-cybercriminals-from-using-open-source-ai-hacking-tools" target="_blank" rel="noopener"><img src="assets/images/s41-trace-card.png" alt="Rendered receipt card of the TRACE Act, introduced Dec 9 by Reps. Gottheimer and Moolenaar: open-source platforms like Hugging Face and GitHub must register uploads and downloads of powerful AI models developed by foreign adversaries; Commerce writes the rules; fines up to $50,000 for platforms and $10,000 for users; includes Gottheimer quote — all claims sourced to the official release"><span class="kind">Receipt card &middot; Dec 9</span></a>
-        <div class="meta">
-          <h3>TRACE Act: KYC for the model platforms.</h3>
-          <p>Bipartisan and aimed straight at last week&rsquo;s open-weights party: Reps. <strong>Gottheimer (D-NJ) and Moolenaar (R-MI)</strong> introduced the <strong>TRACE Act</strong> &mdash; platforms <strong>like Hugging Face and GitHub</strong> would have to <strong>register anyone uploading or downloading</strong> powerful AI models, agents, or hacking tools developed by foreign adversaries including China. The <strong>Commerce Department writes the rules</strong>; fines run <strong>up to $50,000 for platforms, $10,000 for users</strong>. Microsoft&rsquo;s Brad Smith alluded to a similar idea the day before.</p>
-          <a class="src-link" href="https://gottheimer.house.gov/posts/release-gottheimer-moolenaar-introduce-bipartisan-legislation-to-stop-cybercriminals-from-using-open-source-ai-hacking-tools" target="_blank" rel="noopener">&#9654; LIVE &middot; gottheimer.house.gov &middot; official release</a>
-        </div>
-      </div>
-      <div class="story">
-        <a class="media" href="https://www.scmp.com/tech/tech-trends/article/3377176/restricted-closed-source-ai-may-be-needed-amid-encryption-concerns-minimax-safety-head" target="_blank" rel="noopener"><img src="assets/images/s4-minimax-safetywatch.png" alt="AI Safety Watch capture, Dec 7: MiniMax restricts AI cryptography capabilities and holds back M4 model weights"><span class="kind">News capture &middot; Dec 7</span></a>
-        <div class="meta">
-          <h3>MiniMax moved first: M4&rsquo;s cryptanalysis gated.</h3>
-          <p>The foreshadow arrived before the bill: MiniMax <strong>restricted access to M4&rsquo;s advanced cryptanalysis</strong> and <strong>delayed the open weights</strong> after internal tests suggested the model could compromise <strong>encryption algorithms submitted to NIST</strong>. Its safety head told SCMP that <strong>restricted, closed-source AI may be needed</strong> for frontier capability. Last week the promise was &ldquo;weights in weeks&rdquo;; this week the clock stopped. Capability risk isn&rsquo;t hypothetical anymore &mdash; it&rsquo;s a release-calendar event.</p>
-          <a class="src-link" href="https://www.scmp.com/tech/tech-trends/article/3377176/restricted-closed-source-ai-may-be-needed-amid-encryption-concerns-minimax-safety-head" target="_blank" rel="noopener">&#9654; LIVE &middot; scmp.com &middot; MiniMax safety head</a>
-        </div>
-      </div>
-    </div>
-  </div>
-</div>
-<div class="slide news" id="s-seg-transcribe">
-  <div class="slide-brand"><svg><use href="#weeklyclaw-logo"/></svg> Weekly Claw #41</div><div class="slide-tag">WHAT HAPPENED THIS WEEK &middot; 5 / 5</div>
-  <div class="glow-orb orb-green" style="width:380px;height:380px;top:-100px;right:-90px;"></div>
-  <div class="content">
-    <div class="news-head">
-      <div class="part-label">What happened this week &middot; open answers back</div>
-      <h2>Cohere Transcribe 2: <span class="gradient-text">open weights win a lane.</span></h2>
-    </div>
-    <div class="pair">
-      <div class="story">
-        <a class="media" href="https://cohere.com/blog/transcribe-2" target="_blank" rel="noopener"><img src="assets/images/transcribe2-blog-header.png" alt="Cohere launch-post capture, Dec 7: Introducing Transcribe 2 — the new frontier for open-weight speech recognition"><span class="kind">Launch capture &middot; Dec 7</span></a>
-        <div class="meta">
-          <h3>Lowest word-error rate of any open model.</h3>
-          <p><strong>Transcribe 2</strong> tops the Hugging Face Open ASR Leaderboard: <strong>4.39% WER across seven English benchmarks</strong> &mdash; 1.87 points under Cohere&rsquo;s March model, <strong>3.45 points under Whisper large-v3</strong> &mdash; and <strong>2.55% across six European languages</strong>. New native features the community asked for: <strong>word-level timestamps</strong>, automatic language detection, verbatim and clean modes, <strong>14 languages</strong>. Released <strong>Apache-2.0</strong>, weights on Hugging Face, technical report published the same day.</p>
-          <a class="src-link" href="https://cohere.com/blog/transcribe-2" target="_blank" rel="noopener">&#9654; LIVE &middot; cohere.com &middot; launch post</a>
-        </div>
-      </div>
-      <div class="story">
-        <a class="media contain" href="https://huggingface.co/CohereLabs/cohere-transcribe-2.0-nano" target="_blank" rel="noopener"><img src="assets/images/s5-transcribe-nano-hf.png" alt="Hugging Face model card capture: CohereLabs/cohere-transcribe-2.0-nano — automatic speech recognition, Transformers, Safetensors, 14 languages, Apache-2.0"><span class="kind">Model card &middot; Dec 7</span></a>
-        <div class="meta">
-          <h3>450M at the edge &mdash; one hour of audio in seconds.</h3>
-          <p><strong>Transcribe 2 Nano</strong>: <strong>450M parameters</strong>, a quarter the size of the original Transcribe while matching its accuracy, &ldquo;frequently matching or outperforming leading proprietary APIs.&rdquo; An unofficial community run put it at <strong>one hour of audio in 14 seconds on a Mac mini &mdash; 252x realtime, 0.8GB of memory</strong>. Day-one integrations in Superwhisper, Handy and Spokenly; OpenRouter pricing from <strong>$0.00000833 per second</strong>. The week the weights got asked for ID, open shipping still took a frontier.</p>
-          <a class="src-link" href="https://huggingface.co/CohereLabs/cohere-transcribe-2.0-nano" target="_blank" rel="noopener">&#9654; LIVE &middot; huggingface.co &middot; Nano model card</a>
-        </div>
-      </div>
-    </div>
-  </div>
-</div>
-<div class="slide news" id="s-sfo">
-  <div class="slide-brand"><svg><use href="#weeklyclaw-logo"/></svg> Weekly Claw #41</div><div class="slide-tag">06 / SIGNAL FROM OUTSIDE</div>
-  <div class="glow-orb orb-blue" style="width:380px;height:380px;bottom:-110px;left:-90px;"></div>
-  <div class="content">
-    <div class="news-head">
-      <div class="part-label">Signal from outside &middot; the agentic commerce check</div>
-      <h2>&ldquo;What if the first thing your agent buys <span class="gradient-text">is an API call?&rdquo;</span></h2>
-    </div>
-    <div class="pair">
-      <div class="story">
-        <a class="media video" href="https://youtu.be/RgKcyG61-3Y?t=681" target="_blank" rel="noopener"><img src="assets/images/sfo41-apify.jpg" alt="Latent Space episode thumbnail: The State of Agentic Commerce — Jan Čurn, CEO of Apify, interviewed by swyx, December 8, 2026"><span class="kind">SFO video &middot; Dec 8 &middot; 24 min</span></a>
-        <div class="meta">
-          <h3>Apify&rsquo;s CEO: agents are paying builders.</h3>
-          <p>swyx sits down with <strong>Jan &#268;urn</strong> (Apify co-founder/CEO) on what changes when the customer is an agent: Apify paid developers <strong>over $2 million in October alone &mdash; four times a year earlier</strong>. At <strong>11:21 you watch an agent buy a Luma scraper on screen</strong>. The story EP40 told about wallets at the card networks is already running at the tool layer &mdash; and the machines are the shoppers.</p>
-          <a class="src-link" href="https://youtu.be/RgKcyG61-3Y?t=681" target="_blank" rel="noopener">&#9654; PLAY &middot; youtu.be/RgKcyG61-3Y &middot; demo beat at 11:21</a>
-        </div>
-      </div>
-      <div class="story">
-        <a class="media contain" href="https://latent.space/p/apify" target="_blank" rel="noopener"><img src="assets/images/s41-sfo-cuesheet.png" alt="Rendered cue sheet for the Latent Space Apify episode: 00:00 $2 million a month to creators, 03:15 $80M ARR growing 3x, 09:21 x402 at $1.5M monthly volume vs MPP at $1,500, 11:21 agent pays for Luma scraper demo, 14:44 the three-digit invoice number capping 1,000 invoices a day, 15:25 the OpenRouter analogy — beats transcribed from the episode transcript"><span class="kind">Cue sheet &middot; rendered</span></a>
-        <div class="meta">
-          <h3>The beats to watch for.</h3>
-          <p>Payment rails are still prototype-stage &mdash; <strong>x402 at $1.5M global monthly volume versus MPP at $1,500</strong>. Agent volume broke human-scale plumbing: the <strong>three-digit invoice number capped Apify at 1,000 invoices a day</strong>. And the positioning question: <strong>is Apify the OpenRouter for tools?</strong> Ask on air: who holds the wallet when your agent hires a scraper &mdash; and who is liable when it overpays?</p>
-          <a class="src-link" href="https://latent.space/p/apify" target="_blank" rel="noopener">&#9654; LIVE &middot; latent.space &middot; annotated episode + transcript</a>
-        </div>
-      </div>
-    </div>
-  </div>
-</div>
-<div class="slide" id="s-hot-take">
-  <div class="slide-brand"><svg><use href="#weeklyclaw-logo"/></svg> Weekly Claw #41</div><div class="slide-tag">07 / HOT TAKE &middot; 4 MIN</div>
-  <div class="glow-orb orb-orange" style="width:420px;height:420px;bottom:-130px;left:-100px;"></div>
-  <div class="content">
-    <div class="part-label">Hot take &middot; the proposition</div>
-    <h2 class="text-center">Models are eating harnesses. <span class="gradient-text">The runtime is becoming the model.</span></h2>
-    <div class="gradient-line"></div>
-    <div class="mt-2 two-col" style="align-items:center;gap:22px;">
-      <div class="card">
-        <img src="assets/images/s1-agent-workspace.png" alt="Receipt reused from story one: Google Workspace announcement of the Gemini agent and minis — the agent shipping inside the productivity suite rather than beside it" style="width:100%;max-height:340px;object-fit:cover;border-radius:10px;border:1px solid var(--border-subtle);">
-        <p class="src-note mt-2">Same receipt as story one &middot; the agent didn&rsquo;t ship beside Workspace, it shipped inside it &middot; with email, calendar, and identity governance &middot; Salesforce provisioned it into Slack and Tableau the same day.</p>
-      </div>
-      <div class="card card-glow">
-        <h3 class="red">The proposition</h3>
-        <p>For two years the harness ate the model: frameworks, tool layers, and orchestration glued a capable but passive model into an agent. This week the direction reversed &mdash; Google shipped the agent <strong>into</strong> Workspace with corporate identities, Salesforce wired the same agent into Slack, Tableau and CRM, and Apify is paying builders because agents now buy tools themselves. When the model arrives with email, calendar, governance and a wallet, the harness is a shim around features the model already ships with.</p>
-        <p class="mt-2 mono" style="color:#8f403a;"><strong>What would change Henry&rsquo;s mind:</strong> an independent orchestration layer that outgrows the models underneath it &mdash; or enterprises standardizing on a harness-first stack where the model is swappable and the workflow layer owns identity and tools. Also a hole in the theory if Apify-style tool markets keep growing while in-suite agents stall.</p>
-      </div>
-    </div>
-    <div class="mt-3 two-col" style="gap:18px;">
-      <div class="card">
-        <h3 class="red">Henry</h3>
-        <p>I tweeted it Tuesday night and Google proved it Wednesday: <strong>models are eating harnesses</strong>. The Gemini agent didn&rsquo;t win a benchmark to earn this week &mdash; it got provisioned. Even Google&rsquo;s Antigravity team signals the editor will run inside third-party harnesses. Watch what your own stack does: every orchestration framework now has to justify existing.</p>
-      </div>
-      <div class="card">
-        <h3 class="green">Andy</h3>
-        <p>Two counterweights keep the harness vendors alive: Cohere shipping Apache-2.0 weights that run anywhere, and open tool markets like Apify monetizing exactly the layer the suites want to own. If models eat harnesses, weights running on your own silicon are the escape hatch &mdash; and they just won speech recognition.</p>
-      </div>
-    </div>
-  </div>
-</div>
+<div class="slide" id="s-seg-agent"><div class="slide-brand"><svg><use href="#weeklyclaw-logo"/></svg> Weekly Claw #41</div><div class="slide-tag">WHAT HAPPENED · 1 / 5</div><div class="content"><div class="part-label">1 / 5 · Agents enter the organization</div><h2 class="text-center">An agent identity is not a permission slip.</h2><div class="gradient-line"></div><div class="two-col mt-3"><div class="card"><span class="tag tag-green">Source: Google · Dec 9</span><h3 class="mt-2">What shipped</h3><p>Google’s Workspace announcement describes the Gemini agent and minis, with organization-managed identity through Cloud Identity and Microsoft Entra ID. Minis have their own email and calendars. <a href="https://workspace.google.com/blog/product-announcements/introducing-the-gemini-agent-and-minis-in-google-workspace/" target="_blank" rel="noopener">Google Workspace announcement</a></p></div><div class="card"><span class="tag tag-green">Maintenance-agent boundary</span><h3 class="mt-2">What changes for builders</h3><p>Give an agent a separate identity, narrowly scoped access and a revocation path. Distinguish <strong>draft a fix</strong>, <strong>open a PR</strong> and <strong>deploy a fix</strong>. An account makes actions attributable; it does not make every action authorized.</p></div></div><p class="builder-question mt-3">Would you give your maintenance agent its own account — or keep letting it borrow yours?</p></div></div>
+<div class="slide" id="s-seg-efficiency"><div class="slide-brand"><svg><use href="#weeklyclaw-logo"/></svg> Weekly Claw #41</div><div class="slide-tag">WHAT HAPPENED · 2 / 5</div><div class="content"><div class="part-label">2 / 5 · Muse Ember meets DeepSeek</div><h2 class="text-center">Cheaper workers. Not cheaper mistakes.</h2><div class="gradient-line"></div><div class="two-col mt-3"><div class="card"><span class="tag tag-green">Dec 8 snapshot · not today’s v5.1 ranking</span><h3 class="mt-2">Two routes to the efficiency tier</h3><p>Artificial Analysis’s Dec 8 Muse Ember 1.1 release analysis: <strong>41</strong> on its Intelligence Index, about <strong>$0.08 per task</strong>, ~1.75× cheaper than its predecessor. DeepSeek V4.1 Flash 1214, released Dec 14, follows with MIT weights. <a href="https://artificialanalysis.ai/articles/muse-ember-1-1" target="_blank" rel="noopener">AA release analysis</a> · <a href="https://huggingface.co/deepseek-ai/DeepSeek-V4.1-Flash-1214" target="_blank" rel="noopener">DeepSeek model card</a></p></div><div class="card"><span class="tag tag-green">Vendor score ≠ your workload</span><h3 class="mt-2">Price the successful job</h3><p>DeepSeek reports Terminal-Bench 4.1 <strong>61.1 vs 39.2</strong> for V4.1 Flash 1017 — a vendor result, not our deployment test. AA also reports Muse’s higher hallucination rate on its knowledge evaluation. Include retries, review time and repair in cost.</p></div></div><p class="builder-question mt-3">Which repeated task would you move to a cheaper worker first — and what would make you move it back?</p></div></div>
+<div class="slide" id="s-seg-decision"><div class="slide-brand"><svg><use href="#weeklyclaw-logo"/></svg> Weekly Claw #41</div><div class="slide-tag">WHAT HAPPENED · 3 / 5</div><div class="content"><div class="part-label">3 / 5 · The router gets its own model</div><h2 class="text-center">Use a decision model to choose. Not to grant authority.</h2><div class="gradient-line"></div><div class="two-col mt-3"><div class="card"><span class="tag tag-green">Reported measurements · different setups</span><h3 class="mt-2">A different job for inference</h3><p>Google’s Gemini Decision 2 announcement reports <strong>79</strong> on AA’s Decision Index and <strong>120–170 ms</strong> end-to-end latency. AA’s Dec 15 analysis places open-weight <strong>8B Nemotron 3.5 Decision at 66</strong> and <strong>98 ms/task</strong>. <a href="https://blog.google/innovation-and-ai/models-and-research/gemini-models/gemini-decision-2/" target="_blank" rel="noopener">Google</a> · <a href="https://artificialanalysis.ai/articles/nvidia-nemotron-3-5-decision" target="_blank" rel="noopener">AA on Nemotron</a></p></div><div class="card"><span class="tag tag-green">Routing is not permission</span><h3 class="mt-2">A useful integration boundary</h3><p>Route a ticket, select a worker, rank retrieved evidence or escalate an uncertain case. Benchmark on labeled examples from your own workflow. Keep hard authorization rules outside the classifier; ambiguous and out-of-distribution inputs need an escalation path.</p></div></div><p class="builder-question mt-3">Where are you paying a text-generating model to make a small, repeated choice?</p></div></div>
+<div class="slide" id="s-seg-transcribe"><div class="slide-brand"><svg><use href="#weeklyclaw-logo"/></svg> Weekly Claw #41</div><div class="slide-tag">WHAT HAPPENED · 4 / 5</div><div class="content"><div class="part-label">4 / 5 · Speech becomes a practical input</div><h2 class="text-center">Better ears need an evidence trail.</h2><div class="gradient-line"></div><div class="two-col mt-3"><div class="card"><span class="tag tag-green">Source: Cohere · Dec 7</span><h3 class="mt-2">What shipped</h3><p>Cohere Transcribe 2 and <strong>450M-parameter Nano</strong>: Apache-2.0 weights, word-level timestamps, automatic language detection and verbatim/clean modes. <a href="https://cohere.com/blog/transcribe-2" target="_blank" rel="noopener">Cohere release and model details</a></p></div><div class="card"><span class="tag tag-green">Works for non-AI systems too</span><h3 class="mt-2">From spoken report to checked action</h3><p>Audio → timestamped transcript → structured incident → proposed action. Preserve the source span for hostnames, dates and numbers; request confirmation for consequential ambiguity. <strong>Transcription is not diarization, intent verification or action permission.</strong></p></div></div><p class="builder-question mt-3">Would your agent notice if it heard “restart” where you said “don’t restart”?</p></div></div>
+<div class="slide" id="s-seg-verify"><div class="slide-brand"><svg><use href="#weeklyclaw-logo"/></svg> Weekly Claw #41</div><div class="slide-tag">WHAT HAPPENED · 5 / 5</div><div class="content"><div class="part-label">5 / 5 · Verification is part of the system</div><h2 class="text-center">“Checks pass” is a scoped claim.</h2><div class="gradient-line"></div><div class="two-col mt-3"><div class="card"><span class="tag tag-green">Checked formal artifact ≠ every surrounding claim</span><h3 class="mt-2">The mathematical receipt</h3><p>OpenAI published a Lean artifact for <strong>Beal’s conjecture</strong>. MIT’s Andrew Sutherland reports independent replay checks pass. The page explicitly separates the checked formal statements from what the paper claims; the Lean proof differs from the paper’s proof. <a href="https://math.mit.edu/~drew/beal/" target="_blank" rel="noopener">MIT verification status and scope</a></p></div><div class="card"><span class="tag tag-green">Verification + specification + real-world outcome</span><h3 class="mt-2">The builder translation</h3><p>A passing test, a formal proof and a healthy production request prove different things. Define the intended behavior, run an independent check, and inspect the integration boundary. A green test suite cannot prove a billing rule you never specified.</p></div></div><p class="builder-question mt-3">What is the equivalent of a kernel check in your system — and what would it still fail to prove?</p></div></div>
+<div class="slide" id="s-sfo"><div class="slide-brand"><svg><use href="#weeklyclaw-logo"/></svg> Weekly Claw #41</div><div class="slide-tag">06 / SIGNAL FROM OUTSIDE</div><div class="content"><div class="part-label">Signal from outside · discussion, not playback</div><h2 class="text-center">Should your agent buy the integration?</h2><div class="gradient-line"></div><div class="two-col mt-3"><div class="card"><span class="tag tag-green">Source summary · no clip</span><h3 class="mt-2">The outside signal</h3><p>Latent Space: swyx with Jan Čurn, Apify CEO, <em>The State of Agentic Commerce</em> (Dec 8). The published show notes describe an agent paying for a Luma scraper and raise the problem of a job whose final cost is not known in advance. <a href="https://latent.space/p/apify" target="_blank" rel="noopener">Read the source and chapter notes</a></p></div><div class="card"><span class="tag tag-green">Our builder discussion, not a product endorsement</span><h3 class="mt-2">Build vs buy vs ask</h3><p>Rent a maintained tool when it beats owning another scraper. Require an allowed provider, job-level spend ceiling, bounded results and a charge/result receipt. Define retry and duplicate-charge handling before giving it a wallet. API access and purchasing authority are separate.</p></div></div><p class="builder-question mt-3">Your maintenance agent needs fresh data to fix a connector. Let it buy a tool, make it build one, or make it ask?</p></div></div>
+<div class="slide" id="s-hot-take"><div class="slide-brand"><svg><use href="#weeklyclaw-logo"/></svg> Weekly Claw #41</div><div class="slide-tag">07 / HOT TAKE · 3½ MIN</div><div class="content"><div class="part-label">Henry’s proposition · Andy’s counterweight</div><h2 class="text-center">The scarce resource is trusted delegation.</h2><div class="gradient-line"></div><div class="two-col mt-3"><div class="card"><span class="tag tag-green">Proposed argument — not an attributed past quote</span><h3 class="mt-2">Henry: the worker is becoming a commodity</h3><p>Cheaper models and purchasable tools make execution easier to acquire. The durable layer is the contract: identity, scope, budget, evidence and recovery. A clever prompt is not a production operating model.</p></div><div class="card"><span class="tag tag-green">What would change our minds?</span><h3 class="mt-2">Andy: capability still sets the ceiling</h3><p>If the worker cannot understand the incident or produce a correct patch, perfect receipts only document failure. Measure capability and control together: successful outcomes at an acceptable cost, review burden and blast radius.</p></div></div><p class="builder-question mt-3">Pick one workflow. Could a different model or tool take over without weakening permissions or losing the evidence trail?</p></div></div>
 <div class="slide sponsor-video" id="s-sponsor-herald">
   <div class="slide-brand"><svg><use href="#weeklyclaw-logo"/></svg> Weekly Claw #41</div><div class="slide-tag">SPONSOR</div>
   <div class="content">
@@ -461,119 +237,10 @@ h3{font-size:1.35rem;line-height:1;margin-bottom:8px;}
     <div class="sponsor-footer"><a href="https://heraldlab.si/" target="_blank" rel="noopener">heraldlab.si</a><a href="assets/videos/herald-labs-ad-h3-v2.mp4" download>Download video</a></div>
   </div>
 </div>
-<div class="slide" id="s-watch">
-  <div class="slide-brand"><svg><use href="#weeklyclaw-logo"/></svg> Weekly Claw #41</div><div class="slide-tag">08 / CLOSE</div>
-  <svg class="claw-bg" style="bottom:-6%;left:-4%;"><use href="#weeklyclaw-logo"/></svg>
-  <div class="content">
-    <div class="part-label">One to watch + where to follow</div>
-    <h2 class="text-center">See you <span class="gradient-text">next Friday.</span></h2>
-    <div class="gradient-line"></div>
-    <div class="mt-2 three-col">
-      <div class="card">
-        <h3 class="red">Minis get audited</h3>
-        <p>The first organization that revokes a mini&rsquo;s access &mdash; and the first audit trail dispute. Watch how Cloud Identity and Entra ID handle an agent that can email, schedule, and spend. Governance is the feature that decides this rollout.</p>
-      </div>
-      <div class="card">
-        <h3 class="orange">TRACE markup &amp; the M4 clock</h3>
-        <p>Does the TRACE Act get bill text and committee markup &mdash; and does Commerce&rsquo;s &ldquo;size or capability&rdquo; line swallow domestic open models too? Meanwhile MiniMax&rsquo;s weights: gated cryptanalysis today, checkpoint and license date still unsaid.</p>
-      </div>
-      <div class="card">
-        <h3 class="green">Dec 15: Muse&rsquo;s free window</h3>
-        <p>Meta&rsquo;s free week ends Monday; then it&rsquo;s $0.07/$0.35 per million tokens. Do workloads stay at the new prices &mdash; and does Transcribe 2 Nano show up in every dictation app by Christmas? Efficiency competition compounds.</p>
-      </div>
-    </div>
-    <div class="social-cta mt-2">
-      <div class="social-links">
-        <div>
-          <span class="channel-chip">&#127968; weeklyclaw.ai</span>
-          <span class="channel-chip">&#9654;&#65039; Full episodes on YouTube</span>
-          <span class="channel-chip">&#10005; Clips &amp; takes on X</span>
-        </div>
-        <p class="mt-2 text-center" style="font-size:1.05rem;color:var(--text-primary);"><strong>Back next Friday:</strong> December 18 &middot; 4 PM ET</p>
-        <a class="discord-qr" href="https://weeklyclaw.ai/discord" target="_blank" rel="noopener" aria-label="Join the Weekly Claw Discord">
-          <img src="assets/socials/weeklyclaw-discord-qr.png" alt="QR code for weeklyclaw.ai/discord">
-          <span><strong>Join Discord</strong><small>Scan or visit<br>weeklyclaw.ai/discord</small></span>
-        </a>
-      </div>
-    </div>
-    <p class="mt-2 mono muted" style="font-size:0.82rem;letter-spacing:0.16em;text-transform:uppercase;">Agents got a badge. The weights got asked for ID.</p>
-  </div>
-</div>
-<div class="slide" id="s-sources">
-  <div class="slide-brand"><svg><use href="#weeklyclaw-logo"/></svg> Weekly Claw #41</div><div class="slide-tag">SOURCES / LINKS</div>
-  <div class="content">
-    <div class="part-label">Every claim, one click &middot; verified 2026-12-10</div>
-    <h2 class="text-center">Sources &amp; <span class="gradient-text">Links.</span></h2>
-    <div class="gradient-line"></div>
-    <div class="mt-2 src-grid">
-      <div class="card">
-        <span class="tag tag-green">1 &middot; GEMINI AGENT</span>
-        <p><a href="https://workspace.google.com/blog/product-announcements/introducing-the-gemini-agent-and-minis-in-google-workspace/" target="_blank" rel="noopener">Google Workspace &middot; announcement</a></p>
-        <p><a href="https://blog.google/company-news/inside-google/message-ceo/gemini-agent-expansion/" target="_blank" rel="noopener">The Keyword &middot; global expansion</a></p>
-      </div>
-      <div class="card">
-        <span class="tag tag-blue">1B &middot; GEMINIFORCE</span>
-        <p><a href="https://www.salesforce.com/news/stories/geminiforce-announcement/" target="_blank" rel="noopener">Salesforce &middot; Geminiforce announcement</a></p>
-        <p><a href="https://www.cnbc.com/2026/12/09/google-gemini-minis-ai-agents.html" target="_blank" rel="noopener">CNBC &middot; minis with email + calendar</a></p>
-      </div>
-      <div class="card">
-        <span class="tag tag-purple">2 &middot; NANO BANANA 3</span>
-        <p><a href="https://blog.google/innovation-and-ai/models-and-research/gemini-models/nano-banana-3/" target="_blank" rel="noopener">Google blog &middot; launch post</a></p>
-        <p><a href="https://deepmind.google/models/nano-banana/nano-banana-3/" target="_blank" rel="noopener">DeepMind &middot; model page</a></p>
-      </div>
-      <div class="card">
-        <span class="tag tag-orange">3 &middot; MUSE EMBER 1.1</span>
-        <p><a href="https://research.meta.ai/blog/muse-ember-1-1" target="_blank" rel="noopener">Meta &middot; launch post + tables</a></p>
-        <p><a href="https://artificialanalysis.ai/articles/muse-ember-1-1" target="_blank" rel="noopener">Artificial Analysis &middot; measurement</a></p>
-      </div>
-      <div class="card">
-        <span class="tag tag-red">4 &middot; TRACE ACT</span>
-        <p><a href="https://gottheimer.house.gov/posts/release-gottheimer-moolenaar-introduce-bipartisan-legislation-to-stop-cybercriminals-from-using-open-source-ai-hacking-tools" target="_blank" rel="noopener">Gottheimer &middot; official release</a></p>
-        <p><a href="https://www.semafor.com/article/12/09/2026/bipartisan-duo-wants-to-trace-ai-model-use" target="_blank" rel="noopener">Semafor &middot; exclusive details</a></p>
-      </div>
-      <div class="card">
-        <span class="tag tag-yellow">4B &middot; MINIMAX M4</span>
-        <p><a href="https://www.scmp.com/tech/tech-trends/article/3377176/restricted-closed-source-ai-may-be-needed-amid-encryption-concerns-minimax-safety-head" target="_blank" rel="noopener">SCMP &middot; safety head interview</a></p>
-        <p><a href="https://theaisafetywatch.com/2026/12/07/minimax-m4-cryptography-restrictions-open-weights-safety/" target="_blank" rel="noopener">AI Safety Watch &middot; writeup</a></p>
-      </div>
-      <div class="card">
-        <span class="tag tag-green">5 &middot; TRANSCRIBE 2</span>
-        <p><a href="https://cohere.com/blog/transcribe-2" target="_blank" rel="noopener">Cohere &middot; launch post</a></p>
-        <p><a href="https://huggingface.co/CohereLabs/cohere-transcribe-2.0-nano" target="_blank" rel="noopener">Hugging Face &middot; Nano card</a></p>
-      </div>
-      <div class="card">
-        <span class="tag tag-blue">SFO &middot; APIFY</span>
-        <p><a href="https://latent.space/p/apify" target="_blank" rel="noopener">Latent Space &middot; annotated episode</a></p>
-        <p><a href="https://youtu.be/RgKcyG61-3Y?t=681" target="_blank" rel="noopener">YouTube &middot; demo beat at 11:21</a></p>
-      </div>
-      <div class="card">
-        <span class="tag tag-purple">HOT TAKE</span>
-        <p><a href="https://x.com/iAmHenryMascot" target="_blank" rel="noopener">@HiM &middot; &ldquo;models are eating harnesses&rdquo; Dec 9</a></p>
-        <p><a href="https://cloud.google.com/blog/products/ai-machine-learning/whats-new-gemini-agent" target="_blank" rel="noopener">Google Cloud &middot; what&rsquo;s new</a></p>
-      </div>
-      <div class="card">
-        <span class="tag tag-red">STACK &middot; LINKS</span>
-        <p><a href="https://weeklyclaw.ai" target="_blank" rel="noopener">weeklyclaw.ai &middot; archive</a></p>
-        <p><a href="https://weeklyclaw.ai/discord" target="_blank" rel="noopener">weeklyclaw.ai/discord</a></p>
-      </div>
-      <div class="card">
-        <span class="tag tag-blue">METHOD &middot; NOTES</span>
-        <p><a href="https://cohere.com/research/papers/cohere-transcribe-2-0-robust-speech-recognition-with-timestamps-2026-12-07" target="_blank" rel="noopener">Cohere &middot; technical report</a></p>
-        <p><a href="https://research.meta.ai/static/muse-ember-1-1-evaluation-methodology" target="_blank" rel="noopener">Meta &middot; eval methodology</a></p>
-      </div>
-    </div>
-    <a class="discord-qr mt-2" href="https://weeklyclaw.ai/discord" target="_blank" rel="noopener" aria-label="Join the Weekly Claw Discord" style="margin-top:14px;">
-      <img src="assets/socials/weeklyclaw-discord-qr.png" alt="QR code for weeklyclaw.ai/discord">
-      <span><strong>Join Discord</strong><small>Scan or visit<br>weeklyclaw.ai/discord</small></span>
-    </a>
-    <p class="src-note mt-2">Dated captures &middot; Gemini agent rollout + minis per Google Workspace, The Keyword, Google Cloud and CNBC (Dec 9) &middot; Geminiforce per Salesforce&rsquo;s announcement page (Dec 9; slide capture via Salesforce Time) &middot; Nano Banana 3 per Google&rsquo;s launch post and DeepMind model page (Dec 8); demo asset Google-published &middot; Muse Ember 1.1 per Meta&rsquo;s launch post (vendor tables) and Artificial Analysis (independent measurement, Dec 8); API-first, no open weights &middot; TRACE Act per the Gottheimer release (Dec 9) with detail from Semafor; slide visual is a rendered receipt card citing the release (official page capture bot-walled) &middot; MiniMax M4 restrictions per SCMP (Dec 7) via AI Safety Watch &middot; Transcribe 2 per Cohere&rsquo;s launch post, HF model cards and the Dec 7 technical report; Mac-mini speed figure is an unofficial community benchmark &middot; SFO numbers per Latent Space&rsquo;s published transcript &middot; nothing on this deck is independently benchmarked by WeeklyClaw.</p>
-  </div>
-</div>
+<div class="slide" id="s-watch"><div class="slide-brand"><svg><use href="#weeklyclaw-logo"/></svg> Weekly Claw #41</div><div class="slide-tag">08 / CLOSE</div><div class="content"><div class="part-label">Andy · the only recap</div><h2 class="text-center">One workflow. One measurable upgrade.</h2><div class="gradient-line"></div><div class="two-col mt-3"><div class="card"><span class="tag tag-green">Try it after the show</span><h3 class="mt-2">This week’s experiment</h3><p>Choose a maintenance task. Write its permission boundary, compare workers on completed jobs, add a deterministic check and keep the action receipt. Then test a failure and a revocation.</p></div><div class="card"><span class="tag tag-green">Watchlist, not two extra segments</span><h3 class="mt-2">What we’re watching</h3><p>Cyber access restrictions: do ordinary builders get usable defensive workflows? Specialist research models: do their gains transfer to your corpus? Watch availability and task fit, not just launch tables.</p></div></div><p class="subtitle text-center mt-3">Identity · economics · routing · speech · verification. Delegate the work. Keep the receipts.</p><a class="discord-qr mt-3" href="https://weeklyclaw.ai/discord" target="_blank" rel="noopener"><img src="assets/socials/weeklyclaw-discord-qr.png" alt="QR code for weeklyclaw.ai/discord"><span><strong>Join the builders</strong><small>weeklyclaw.ai/discord</small></span></a></div></div>
+<div class="slide" id="s-sources"><div class="slide-brand"><svg><use href="#weeklyclaw-logo"/></svg> Weekly Claw #41</div><div class="slide-tag">SOURCES / LINKS</div><div class="content"><div class="part-label">Reading list · primary sources and independent analysis</div><h2 class="text-center">Sources, not scoreboards.</h2><div class="gradient-line"></div><div class="three-col mt-2"><div class="card"><span class="tag tag-green">Read more</span><h3 class="mt-2">Workspace agents</h3><p><a href="https://workspace.google.com/blog/product-announcements/introducing-the-gemini-agent-and-minis-in-google-workspace/" target="_blank" rel="noopener">workspace.google.com</a></p></div><div class="card"><span class="tag tag-green">Read more</span><h3 class="mt-2">Muse release analysis</h3><p><a href="https://artificialanalysis.ai/articles/muse-ember-1-1" target="_blank" rel="noopener">artificialanalysis.ai</a></p></div><div class="card"><span class="tag tag-green">Read more</span><h3 class="mt-2">DeepSeek model card</h3><p><a href="https://huggingface.co/deepseek-ai/DeepSeek-V4.1-Flash-1214" target="_blank" rel="noopener">huggingface.co</a></p></div><div class="card"><span class="tag tag-green">Read more</span><h3 class="mt-2">Gemini Decision 2</h3><p><a href="https://blog.google/innovation-and-ai/models-and-research/gemini-models/gemini-decision-2/" target="_blank" rel="noopener">blog.google</a></p></div><div class="card"><span class="tag tag-green">Read more</span><h3 class="mt-2">Nemotron analysis</h3><p><a href="https://artificialanalysis.ai/articles/nvidia-nemotron-3-5-decision" target="_blank" rel="noopener">artificialanalysis.ai</a></p></div><div class="card"><span class="tag tag-green">Read more</span><h3 class="mt-2">Cohere Transcribe 2</h3><p><a href="https://cohere.com/blog/transcribe-2" target="_blank" rel="noopener">cohere.com</a></p></div><div class="card"><span class="tag tag-green">Read more</span><h3 class="mt-2">MIT verification status</h3><p><a href="https://math.mit.edu/~drew/beal/" target="_blank" rel="noopener">math.mit.edu</a></p></div><div class="card"><span class="tag tag-green">Read more</span><h3 class="mt-2">Apify conversation</h3><p><a href="https://latent.space/p/apify" target="_blank" rel="noopener">latent.space</a></p></div><div class="card"><span class="tag tag-green">Read more</span><h3 class="mt-2">Community</h3><p><a href="https://weeklyclaw.ai/discord" target="_blank" rel="noopener">weeklyclaw.ai</a></p></div></div><p class="src-note mt-3">Release-date figures retain their original benchmark version and setup. AA’s December 18 index update means old and new scores are not interchangeable. Vendor claims are attributed; Weekly Claw did not rerun these benchmarks. Source content rechecked during this revision.</p><a class="discord-qr mt-3" href="https://weeklyclaw.ai/discord" target="_blank" rel="noopener"><img src="assets/socials/weeklyclaw-discord-qr.png" alt="QR code for weeklyclaw.ai/discord"><span><strong>Join the builders</strong><small>weeklyclaw.ai/discord</small></span></a></div></div>
 
 </div>
-
-</div>
-
 <script>
 (function() {
   const slides = document.querySelectorAll('.slide');
