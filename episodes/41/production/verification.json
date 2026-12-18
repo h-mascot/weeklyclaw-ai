@@ -7,9 +7,9 @@
         1080
       ],
       "id": "s-title",
-      "top": 313.75,
-      "bottom": 754.25,
-      "width": 1184,
+      "top": 224.203125,
+      "bottom": 849.796875,
+      "width": 1641.59375,
       "viewport": 1080,
       "overflow": false,
       "broken": []
@@ -20,9 +20,9 @@
         1080
       ],
       "id": "s-cold-open",
-      "top": 350.6875,
-      "bottom": 717.296875,
-      "width": 1184,
+      "top": 116.078125,
+      "bottom": 957.90625,
+      "width": 1641.59375,
       "viewport": 1080,
       "overflow": false,
       "broken": []
@@ -46,9 +46,9 @@
         1080
       ],
       "id": "s-seg-agent",
-      "top": 350.6875,
-      "bottom": 717.296875,
-      "width": 1184,
+      "top": 154.921875,
+      "bottom": 919.0625,
+      "width": 1641.59375,
       "viewport": 1080,
       "overflow": false,
       "broken": []
@@ -59,9 +59,9 @@
         1080
       ],
       "id": "s-seg-efficiency",
-      "top": 337.25,
-      "bottom": 730.734375,
-      "width": 1184,
+      "top": 154.921875,
+      "bottom": 919.0625,
+      "width": 1641.59375,
       "viewport": 1080,
       "overflow": false,
       "broken": []
@@ -72,9 +72,9 @@
         1080
       ],
       "id": "s-seg-decision",
-      "top": 337.25,
-      "bottom": 730.734375,
-      "width": 1184,
+      "top": 116.078125,
+      "bottom": 957.90625,
+      "width": 1641.59375,
       "viewport": 1080,
       "overflow": false,
       "broken": []
@@ -85,9 +85,9 @@
         1080
       ],
       "id": "s-seg-transcribe",
-      "top": 337.25,
-      "bottom": 730.734375,
-      "width": 1184,
+      "top": 154.796875,
+      "bottom": 919.1875,
+      "width": 1641.59375,
       "viewport": 1080,
       "overflow": false,
       "broken": []
@@ -98,9 +98,9 @@
         1080
       ],
       "id": "s-seg-verify",
-      "top": 337.25,
-      "bottom": 730.734375,
-      "width": 1184,
+      "top": 116.078125,
+      "bottom": 957.90625,
+      "width": 1641.59375,
       "viewport": 1080,
       "overflow": false,
       "broken": []
@@ -111,9 +111,9 @@
         1080
       ],
       "id": "s-sfo",
-      "top": 337.25,
-      "bottom": 730.734375,
-      "width": 1184,
+      "top": 154.921875,
+      "bottom": 919.0625,
+      "width": 1641.59375,
       "viewport": 1080,
       "overflow": false,
       "broken": []
@@ -124,9 +124,9 @@
         1080
       ],
       "id": "s-hot-take",
-      "top": 337.25,
-      "bottom": 730.734375,
-      "width": 1184,
+      "top": 206.609375,
+      "bottom": 867.390625,
+      "width": 1641.59375,
       "viewport": 1080,
       "overflow": false,
       "broken": []
@@ -150,9 +150,9 @@
         1080
       ],
       "id": "s-watch",
-      "top": 273.390625,
-      "bottom": 794.609375,
-      "width": 1184,
+      "top": 181.46875,
+      "bottom": 892.515625,
+      "width": 1641.59375,
       "viewport": 1080,
       "overflow": false,
       "broken": []
@@ -163,9 +163,9 @@
         1080
       ],
       "id": "s-sources",
-      "top": 230.96875,
-      "bottom": 837.03125,
-      "width": 1440,
+      "top": 132.21875,
+      "bottom": 941.765625,
+      "width": 1641.59375,
       "viewport": 1080,
       "overflow": false,
       "broken": []
@@ -176,9 +176,9 @@
         720
       ],
       "id": "s-title",
-      "top": 150.859375,
-      "bottom": 569.125,
-      "width": 1152,
+      "top": 148.234375,
+      "bottom": 565.75,
+      "width": 1094.390625,
       "viewport": 720,
       "overflow": false,
       "broken": []
@@ -189,9 +189,9 @@
         720
       ],
       "id": "s-cold-open",
-      "top": 195.984375,
-      "bottom": 524,
-      "width": 1152,
+      "top": 75.5,
+      "bottom": 638.484375,
+      "width": 1094.390625,
       "viewport": 720,
       "overflow": false,
       "broken": []
@@ -215,9 +215,9 @@
         720
       ],
       "id": "s-seg-agent",
-      "top": 195.984375,
-      "bottom": 524,
-      "width": 1152,
+      "top": 101.328125,
+      "bottom": 612.65625,
+      "width": 1094.390625,
       "viewport": 720,
       "overflow": false,
       "broken": []
@@ -228,9 +228,9 @@
         720
       ],
       "id": "s-seg-efficiency",
-      "top": 195.984375,
-      "bottom": 524,
-      "width": 1152,
+      "top": 101.328125,
+      "bottom": 612.65625,
+      "width": 1094.390625,
       "viewport": 720,
       "overflow": false,
       "broken": []
@@ -241,9 +241,9 @@
         720
       ],
       "id": "s-seg-decision",
-      "top": 195.984375,
-      "bottom": 524,
-      "width": 1152,
+      "top": 75.5,
+      "bottom": 638.484375,
+      "width": 1094.390625,
       "viewport": 720,
       "overflow": false,
       "broken": []
@@ -254,9 +254,9 @@
         720
       ],
       "id": "s-seg-transcribe",
-      "top": 184.234375,
-      "bottom": 535.765625,
-      "width": 1152,
+      "top": 101.25,
+      "bottom": 612.75,
+      "width": 1094.390625,
       "viewport": 720,
       "overflow": false,
       "broken": []
@@ -267,9 +267,9 @@
         720
       ],
       "id": "s-seg-verify",
-      "top": 184.234375,
-      "bottom": 535.765625,
-      "width": 1152,
+      "top": 75.5,
+      "bottom": 638.484375,
+      "width": 1094.390625,
       "viewport": 720,
       "overflow": false,
       "broken": []
@@ -280,9 +280,9 @@
         720
       ],
       "id": "s-sfo",
-      "top": 184.234375,
-      "bottom": 535.765625,
-      "width": 1152,
+      "top": 101.328125,
+      "bottom": 612.65625,
+      "width": 1094.390625,
       "viewport": 720,
       "overflow": false,
       "broken": []
@@ -293,9 +293,9 @@
         720
       ],
       "id": "s-hot-take",
-      "top": 195.984375,
-      "bottom": 524,
-      "width": 1152,
+      "top": 135.71875,
+      "bottom": 578.265625,
+      "width": 1094.390625,
       "viewport": 720,
       "overflow": false,
       "broken": []
@@ -319,9 +319,9 @@
         720
       ],
       "id": "s-watch",
-      "top": 119.1875,
-      "bottom": 600.8125,
-      "width": 1152,
+      "top": 114.6875,
+      "bottom": 599.3125,
+      "width": 1094.390625,
       "viewport": 720,
       "overflow": false,
       "broken": []
@@ -332,9 +332,9 @@
         720
       ],
       "id": "s-sources",
-      "top": 55.96875,
-      "bottom": 664.03125,
-      "width": 1152,
+      "top": 82.015625,
+      "bottom": 631.984375,
+      "width": 1094.390625,
       "viewport": 720,
       "overflow": false,
       "broken": []
@@ -348,7 +348,7 @@
   },
   "media": [
     {
-      "src": "assets/videos/heritage-telecom-ad-h3-v2.mp4",
+      "src": "assets/videos/heritage-telecom-41.mp4",
       "exists": true
     },
     {

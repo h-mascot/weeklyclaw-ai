@@ -7,7 +7,7 @@ Replaces the skipped December 11 episode 41. Draws selectively from the original
 - Audience: builders using AI agents to build and maintain systems, agentic or otherwise.
 - Andy welcomes, reads sponsors, introduces the outside discussion, counters the hot take and gives the only recap.
 - Henry frames the show and leads all five news discussions. New argument wording is proposed host copy, not a quotation attributed to Henry.
-- External videos are reading/discussion references. No playback, clip cue, screen-share detour or video handoff. Sponsor spots remain separate, manually controlled and unchanged.
+- External videos are reading/discussion references. No playback, clip cue, screen-share detour or video handoff. Play each sponsor spot manually on its own slide.
 - Sponsor order follows the actual episode number: Heritage Telecom first; The Herald Labs last. No skipped-week rotation.
 
 ## 1 · s-title — Welcome · Andy · 1 minute · 00:00–01:00
@@ -18,12 +18,12 @@ Replaces the skipped December 11 episode 41. Draws selectively from the original
 
 ## 2 · s-cold-open — The delegation stack · Henry · 2 minutes · 01:00–03:00
 - Open: “An agent can have an email address, a cheap worker model and a tool budget. None of that tells you whether it fixed the right problem.”
-- Use one running example: a spoken incident report leads a maintenance agent to a failing connector, a proposed patch and a need for fresh external data.
+- Use one running example: a spoken report about stalled invoices leads a maintenance agent to a failing billing connector, a proposed patch and a need for fresh external data.
 - Map tonight’s arc: identity → worker economics → routing → speech input → evidence.
 - Do not read out five detailed headline summaries here. Reserve the single recap for Andy at the close.
 
 ## 3 · s-sponsor-heritage — Heritage Telecom · Andy · 1.5 minutes · 03:00–04:30
-- Existing sponsor spot/read; heritagetel.com. Do not invent claims or alter sponsor media.
+- Play the 15-second Heritage Telecom spot about backup connectivity. Direct viewers to heritagetel.com.
 
 ## 4 · s-seg-agent — An identity is not a permission slip · Henry · 4 minutes · 04:30–08:30
 - What happened: Google’s December 9 Workspace agent/minis announcement includes managed identities, email/calendars and Cloud Identity/Microsoft Entra ID governance.

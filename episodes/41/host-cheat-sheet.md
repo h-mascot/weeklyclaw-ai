@@ -5,8 +5,8 @@ External sources are discussed, never played. Existing sponsor media is separate
 
 ## Andy
 - 00:00 [s-title] “We skipped last week. This is 41, the strongest builder material from two weeks.” Promise practical delegation, not a catch-up marathon.
-- 03:00 [s-sponsor-heritage] Heritage first. Existing spot/read, heritagetel.com.
-- During Henry’s five stories: bring the answer back to the maintenance agent receiving an incident, fixing a connector and needing data. One concrete question per story.
+- 03:00 [s-sponsor-heritage] Play the 15-second Heritage spot on backup connectivity, then mention heritagetel.com.
+- During Henry’s five stories: bring the answer back to the maintenance agent investigating stalled invoices, fixing a connector and needing data. One concrete question per story.
 - 23:00 [s-sfo] Introduce Latent Space/Jan Čurn conversation in your own words. No playback. “Should your agent buy the integration?” Compare build, buy, ask.
 - 27:00 [s-hot-take] Counterweight: capability still sets the ceiling. Receipts alone do not make a wrong fix useful.
 - 30:30 [s-sponsor-herald] Herald closing spot/read; heraldlab.si.

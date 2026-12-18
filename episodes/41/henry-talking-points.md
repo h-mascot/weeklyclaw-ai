@@ -5,7 +5,7 @@ Goal: builders leave with a better delegation decision, not a longer model shopp
 
 ## s-cold-open · 2 min
 “An agent can have a badge, a budget and a model score. None of those tells you whether it fixed the right problem.”
-Our running example: a spoken incident report, a broken connector, a proposed patch and a need for fresh data. Follow identity, worker economics, routing, input quality and evidence. Keep the cold open short; Andy recaps once at the end.
+Our running example: a spoken report about stalled invoices, a broken billing connector, a proposed patch and a need for fresh data. Follow identity, worker economics, routing, input quality and evidence. Keep the cold open short; Andy recaps once at the end.
 
 ## s-seg-agent · 4 min
 Google is shipping organization-shaped agents: email, calendars and identity governance. The builder’s question is not whether to call one a coworker. It is what the account is allowed to do and how to turn it off.
