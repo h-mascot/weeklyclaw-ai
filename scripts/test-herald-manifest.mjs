@@ -1,6 +1,6 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import { cpSync, mkdtempSync, mkdirSync, readFileSync, rmSync, writeFileSync } from 'node:fs';
+import { cpSync, mkdirSync, mkdtempSync, readFileSync, rmSync, writeFileSync } from 'node:fs';
 import { tmpdir } from 'node:os';
 import { dirname, join, resolve } from 'node:path';
 import { fileURLToPath } from 'node:url';
@@ -10,11 +10,78 @@ import {
   YOUTUBE_CHANNEL_FEED_URL,
   buildHeraldSiteManifest,
   canonicalJson,
+  isPublishedPublicEpisode,
   sha256Hex,
   writeHeraldSiteManifest,
 } from './build-herald-manifest.mjs';
+import { excludedWeeksFromSupplement } from './public-episode-policy.mjs';
 
 const REPO_ROOT = resolve(dirname(fileURLToPath(import.meta.url)), '..');
+const MAX_HIGHLIGHTS = 6;
+
+// Every brand asset computeVisualRevision requires, relative to the repo root.
+const BRAND_ASSETS = [
+  'favicon.svg',
+  'assets/og-image.jpg',
+  'assets/weeklyclaw-hosts-source.png',
+  'assets/andy-cutout-20261101.png',
+  'assets/henry-cutout-20261101.png',
+  'assets/host-avatars/andy.png',
+  'assets/host-avatars/henry.png',
+  'assets/agents/ada-avatar.jpg',
+  'assets/agents/max-avatar.png',
+  'assets/sponsors/herald.jpg',
+  'assets/sponsors/heritage-logo.png',
+  'assets/sponsors/openclaw.svg',
+];
+
+/** Temporary site root with the real brand assets plus a synthetic catalogue. */
+function createFixtureRoot({ episodes, podcast = { description: 'Fixture public show description.' }, supplement = null }) {
+  const tempRoot = mkdtempSync(join(tmpdir(), 'weeklyclaw-herald-manifest-'));
+  for (const rel of [...BRAND_ASSETS, 'assets/episode-art-v2']) {
+    const dest = join(tempRoot, rel);
+    mkdirSync(dirname(dest), { recursive: true });
+    cpSync(join(REPO_ROOT, rel), dest, { recursive: true });
+  }
+  writeFileSync(join(tempRoot, 'episodes.json'), JSON.stringify({ podcast, episodes }, null, 2));
+  if (supplement) {
+    mkdirSync(join(tempRoot, 'data'), { recursive: true });
+    writeFileSync(join(tempRoot, 'data', 'public-episode-supplements.json'), JSON.stringify(supplement, null, 2));
+  }
+  return tempRoot;
+}
+
+function youtubeEpisode(week, extra = {}) {
+  const videoId = `vid${String(week).padStart(8, '0')}`.slice(0, 11);
+  return {
+    week,
+    title: `Episode ${week} | Weekly Claw ${week}`,
+    date: `2026-${String(((week - 1) % 12) + 1).padStart(2, '0')}-${String(((week - 1) % 28) + 1).padStart(2, '0')}`,
+    url: `https://www.youtube.com/watch?v=${videoId}`,
+    videoId,
+    status: 'published',
+    visibility: 'public',
+    ...extra,
+  };
+}
+
+/**
+ * The weeks a public surface may highlight, derived from the canonical catalogue
+ * plus the supplements file rather than hardcoded. Returns week labels newest first.
+ */
+function deriveExpectedHighlightWeeks() {
+  const catalogue = JSON.parse(readFileSync(join(REPO_ROOT, 'episodes.json'), 'utf8'));
+  const supplement = JSON.parse(readFileSync(join(REPO_ROOT, 'data', 'public-episode-supplements.json'), 'utf8'));
+  const excludedWeeks = excludedWeeksFromSupplement(supplement);
+  const weeks = (Array.isArray(catalogue.episodes) ? catalogue.episodes : [])
+    .filter((episode) => Number.isInteger(episode.week) && !excludedWeeks.has(episode.week) && isPublishedPublicEpisode(episode))
+    .map((episode) => episode.week)
+    .sort((a, b) => b - a);
+  return {
+    weeks: weeks.map((week) => `W${week}`),
+    excludedWeeks: [...excludedWeeks].map((week) => `W${week}`),
+  };
+}
 
 // Mirror of HeraldLab/herald-labs-site/scripts/sync-child-sites.mjs parseManifest contract
 function parseHeraldManifestContract(rawText, site) {
@@ -33,7 +100,7 @@ function parseHeraldManifestContract(rawText, site) {
   assert.equal(hasManifestKeys, true);
 
   const highlights = parsed.latestHighlights || parsed.highlights;
-  assert.ok(Array.isArray(highlights) && highlights.length > 0 && highlights.length <= 6);
+  assert.ok(Array.isArray(highlights) && highlights.length > 0 && highlights.length <= MAX_HIGHLIGHTS);
   for (const item of highlights) {
     assert.equal(typeof item.title, 'string');
     assert.ok(item.title.trim().length > 0);
@@ -102,92 +169,35 @@ test('manifest satisfies Herald Labs schemaVersion 1.0 and parseManifest contrac
   assert.equal(parsed.feeds.llms, 'https://weeklyclaw.ai/llms.txt');
   assert.equal(parsed.feeds.sitemap, 'https://weeklyclaw.ai/sitemap.xml');
 
+  // Highlights must follow episodes.json + public-episode-supplements.json, never a hardcoded week.
+  const expected = deriveExpectedHighlightWeeks();
+  assert.ok(expected.weeks.length > 0, 'episodes.json must contain at least one published public episode');
+  assert.deepEqual(parsed.highlights.map((item) => item.week), expected.weeks.slice(0, MAX_HIGHLIGHTS));
+  assert.equal(parsed.counts.archivedEpisodes, expected.weeks.length);
+  for (const excludedWeek of expected.excludedWeeks) {
+    assert.equal(
+      parsed.highlights.some((item) => item.week === excludedWeek),
+      false,
+      `${excludedWeek} is withheld by excludedWeeks and must not be highlighted`
+    );
+  }
+
   assert.equal(parsed.counts.latestWeek, parsed.highlights[0].week);
   assert.equal(parsed.updatedAt, `${parsed.highlights[0].date}T00:00:00.000Z`);
   assert.ok(parsed.counts.archivedEpisodes >= parsed.highlights.length);
-  assert.equal(parsed.highlights.some((item) => item.week === 'W41'), false);
 });
 
 test('excludes upcoming, draft, private, and unreleased episodes and reacts to visual asset edits', () => {
-  const tempRoot = mkdtempSync(join(tmpdir(), 'weeklyclaw-herald-manifest-'));
+  const tempRoot = createFixtureRoot({
+    episodes: [
+      youtubeEpisode(42, { title: 'Upcoming Secret Show | Weekly Claw 42', status: 'upcoming' }),
+      youtubeEpisode(41, { title: 'Draft Episode 41 | Weekly Claw 41', status: 'draft', visibility: 'private' }),
+      youtubeEpisode(40, { title: 'Open Weights Are Back | Weekly Claw 40', videoId: 'lA-oKOI-odc', url: 'https://www.youtube.com/watch?v=lA-oKOI-odc', date: '2026-12-04' }),
+      youtubeEpisode(39, { title: 'Private Recording | Weekly Claw 39', date: '2026-11-20', visibility: 'private' }),
+      youtubeEpisode(38, { title: 'Legacy Public Episode', date: '2026-11-13', status: undefined, visibility: undefined }),
+    ],
+  });
   try {
-    for (const rel of [
-      'favicon.svg',
-      'feed.xml',
-      'llms.txt',
-      'sitemap.xml',
-      'assets/og-image.jpg',
-      'assets/weeklyclaw-hosts-source.png',
-      'assets/andy-cutout-20261101.png',
-      'assets/henry-cutout-20261101.png',
-      'assets/host-avatars/andy.png',
-      'assets/host-avatars/henry.png',
-      'assets/agents/ada-avatar.jpg',
-      'assets/agents/max-avatar.png',
-      'assets/sponsors/herald.jpg',
-      'assets/sponsors/heritage-logo.png',
-      'assets/sponsors/openclaw.svg',
-      'assets/episode-art-v2',
-    ]) {
-      const dest = join(tempRoot, rel);
-      mkdirSync(dirname(dest), { recursive: true });
-      cpSync(join(REPO_ROOT, rel), dest, { recursive: true });
-    }
-
-    const fixtureEpisodes = {
-      podcast: {
-        name: 'The Weekly Claw',
-        site: 'https://weeklyclaw.ai',
-        description: 'Fixture public show description.',
-      },
-      episodes: [
-        {
-          week: 42,
-          title: 'Upcoming Secret Show | Weekly Claw 42',
-          date: '2026-12-18',
-          url: 'https://www.youtube.com/watch?v=AAAAAAAAAAA',
-          videoId: 'AAAAAAAAAAA',
-          status: 'upcoming',
-          visibility: 'public',
-        },
-        {
-          week: 41,
-          title: 'Draft Episode 41 | Weekly Claw 41',
-          date: '2026-12-11',
-          url: 'https://www.youtube.com/watch?v=BBBBBBBBBBB',
-          videoId: 'BBBBBBBBBBB',
-          status: 'draft',
-          visibility: 'private',
-        },
-        {
-          week: 40,
-          title: 'Open Weights Are Back | Weekly Claw 40',
-          date: '2026-12-04',
-          url: 'https://www.youtube.com/watch?v=lA-oKOI-odc',
-          videoId: 'lA-oKOI-odc',
-          status: 'published',
-          visibility: 'public',
-        },
-        {
-          week: 39,
-          title: 'Private Recording | Weekly Claw 39',
-          date: '2026-11-20',
-          url: 'https://www.youtube.com/watch?v=CCCCCCCCCCC',
-          videoId: 'CCCCCCCCCCC',
-          status: 'published',
-          visibility: 'private',
-        },
-        {
-          week: 38,
-          title: 'Legacy Public Episode',
-          date: '2026-11-13',
-          url: 'https://www.youtube.com/watch?v=DDDDDDDDDDD',
-          videoId: 'DDDDDDDDDDD',
-        },
-      ],
-    };
-    writeFileSync(join(tempRoot, 'episodes.json'), JSON.stringify(fixtureEpisodes, null, 2));
-
     const first = writeHeraldSiteManifest(tempRoot);
     assert.equal(first.manifest.counts.archivedEpisodes, 2);
     assert.equal(first.manifest.counts.latestWeek, 'W40');
@@ -212,6 +222,54 @@ test('excludes upcoming, draft, private, and unreleased episodes and reacts to v
 
     // Verify canonicalJson key sorting invariance
     assert.equal(canonicalJson({ b: 1, a: { d: 2, c: 3 } }), '{"a":{"c":3,"d":2},"b":1}');
+  } finally {
+    rmSync(tempRoot, { recursive: true, force: true });
+  }
+});
+
+test('honors excludedWeeks from public-episode-supplements.json and excludes unpublished or non-public records', () => {
+  const supplement = {
+    schemaVersion: 1,
+    asOf: '2026-12-18',
+    sourceSnapshot: { revision: 'fixture' },
+    transcripts: {},
+    limitations: [],
+    archiveEpisodes: [],
+    excludedWeeks: { 40: { reason: 'withheld from every public surface' } },
+  };
+  const episodes = [
+    youtubeEpisode(45, { status: 'draft' }),
+    youtubeEpisode(44, { visibility: 'not_public' }),
+    youtubeEpisode(43, { publicationStatus: 'unpublished' }),
+    youtubeEpisode(42, { publicationStatus: 'not_public' }),
+    youtubeEpisode(41, { isPublic: 'false' }),
+    youtubeEpisode(40),
+    youtubeEpisode(39),
+    youtubeEpisode(38, { upcoming: true }),
+    youtubeEpisode(37, { public: 0 }),
+    youtubeEpisode(36, { status: 'archived' }),
+    youtubeEpisode(35, { status: undefined, visibility: undefined }),
+  ];
+  const tempRoot = createFixtureRoot({ episodes, supplement });
+  try {
+    const first = writeHeraldSiteManifest(tempRoot);
+    assert.deepEqual(
+      first.manifest.highlights.map((h) => h.week),
+      ['W39', 'W36', 'W35'],
+      'only published public weeks outside excludedWeeks may be highlighted'
+    );
+    assert.equal(first.manifest.counts.archivedEpisodes, 3);
+    assert.equal(first.manifest.counts.latestWeek, 'W39');
+
+    // Positive control: the supplements file is what withholds W40, nothing else.
+    writeFileSync(join(tempRoot, 'data', 'public-episode-supplements.json'), JSON.stringify({ ...supplement, excludedWeeks: {} }));
+    const second = writeHeraldSiteManifest(tempRoot);
+    assert.deepEqual(
+      second.manifest.highlights.map((h) => h.week),
+      ['W40', 'W39', 'W36', 'W35']
+    );
+    assert.equal(second.manifest.counts.latestWeek, 'W40');
+    assert.notEqual(second.manifest.contentHash, first.manifest.contentHash);
   } finally {
     rmSync(tempRoot, { recursive: true, force: true });
   }

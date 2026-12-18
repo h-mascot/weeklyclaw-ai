@@ -86,6 +86,7 @@ try {
     mkdirSync(join(spacedRoot, "episodes"), { recursive: true });
     mkdirSync(join(spacedRoot, "scripts"), { recursive: true });
     copyFileSync(fileURLToPath(new URL("../scripts/render-public-library.mjs", import.meta.url)), join(spacedRoot, "scripts", "render-public-library.mjs"));
+    copyFileSync(fileURLToPath(new URL("../scripts/public-episode-policy.mjs", import.meta.url)), join(spacedRoot, "scripts", "public-episode-policy.mjs"));
     writeFileSync(join(spacedRoot, "public-episodes.json"), JSON.stringify({ schemaVersion: 1, episodes: [{ week: 8, title: "Eight", summary: ["Space-safe root"] }] }));
     const { PUBLIC_LIBRARY_ROOT: ignoredRoot, ...cleanEnv } = process.env;
     execFileSync(process.execPath, ["scripts/render-public-library.mjs"], { cwd: spacedRoot, env: cleanEnv, stdio: "pipe" });

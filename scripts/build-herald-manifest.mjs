@@ -3,27 +3,14 @@ import { existsSync, mkdirSync, readdirSync, readFileSync, writeFileSync } from 
 import { dirname, join, resolve } from 'node:path';
 import { fileURLToPath } from 'node:url';
 
+import { isPublicEpisodeRecord, readExcludedWeeks } from './public-episode-policy.mjs';
+
 export const CANONICAL_URL = 'https://weeklyclaw.ai';
 export const DEFAULT_TAGLINE =
   'A weekly live show about AI, agents, builders, and what is actually shipping.';
 export const YOUTUBE_CHANNEL_FEED_URL =
   'https://www.youtube.com/feeds/videos.xml?channel_id=UCa0Mxn9vyx6NnU-aBgRcRvg';
 export const MAX_HIGHLIGHTS = 6;
-
-const PUBLIC_EPISODE_STATUSES = new Set(['published', 'archived']);
-const PUBLIC_PUBLICATION_STATUSES = new Set(['published', 'archived', 'public_verified', 'unknown']);
-const PRIVATE_OR_UNRELEASED_STATES = new Set([
-  'private',
-  'draft',
-  'planned',
-  'unpublished',
-  'unreleased',
-  'upcoming',
-  'scheduled',
-  'preview',
-  'local_review_only',
-  'ready',
-]);
 
 const BRAND_VISUAL_ASSETS = [
   'favicon.svg',
@@ -73,6 +60,11 @@ export function sha256Hex(input) {
   return createHash('sha256').update(input).digest('hex');
 }
 
+/** Plain codepoint comparator: identical on every host and locale, unlike `localeCompare`. */
+function compareCodepoints(a, b) {
+  return a < b ? -1 : a > b ? 1 : 0;
+}
+
 function cleanPublicText(value) {
   return String(value ?? '')
     .replace(/\s+/g, ' ')
@@ -107,31 +99,9 @@ function videoIdFromUrl(value) {
   return null;
 }
 
+/** Shared public-record policy plus the fields a Herald highlight must carry. */
 export function isPublishedPublicEpisode(episode) {
-  if (!episode || typeof episode !== 'object') return false;
-  if (episode.public === false || episode.isPublic === false) return false;
-  if (episode.sourcePublic === false || episode.publiclyAvailable === false) return false;
-  if (episode.upcoming === true || episode.draft === true) return false;
-
-  if (episode.status !== undefined && episode.status !== null) {
-    const status = String(episode.status).trim().toLowerCase();
-    if (!PUBLIC_EPISODE_STATUSES.has(status) || PRIVATE_OR_UNRELEASED_STATES.has(status)) {
-      return false;
-    }
-  }
-
-  if (episode.publicationStatus !== undefined && episode.publicationStatus !== null) {
-    const pubStatus = String(episode.publicationStatus).trim().toLowerCase();
-    if (!PUBLIC_PUBLICATION_STATUSES.has(pubStatus) || PRIVATE_OR_UNRELEASED_STATES.has(pubStatus)) {
-      return false;
-    }
-  }
-
-  for (const vis of [episode.visibility, episode.sourceVisibility, episode.source_visibility]) {
-    if (vis !== undefined && vis !== null && String(vis).trim().toLowerCase() !== 'public') {
-      return false;
-    }
-  }
+  if (!isPublicEpisodeRecord(episode)) return false;
 
   if (!Number.isInteger(episode.week) || episode.week < 1) return false;
   if (typeof episode.title !== 'string' || !cleanEpisodeTitle(episode.title)) return false;
@@ -172,7 +142,7 @@ export function computeVisualRevision(rootDir, publishedEpisodes = []) {
     const entries = readdirSync(dirFullPath, { withFileTypes: true })
       .filter((entry) => entry.isFile() && !entry.name.startsWith('.'))
       .map((entry) => `${dirRelPath}/${entry.name}`)
-      .sort((a, b) => a.localeCompare(b));
+      .sort(compareCodepoints);
     for (const relPath of entries) {
       assetPaths.add(relPath);
     }
@@ -188,7 +158,7 @@ export function computeVisualRevision(rootDir, publishedEpisodes = []) {
     }
   }
 
-  const sortedAssets = [...assetPaths].sort((a, b) => a.localeCompare(b));
+  const sortedAssets = [...assetPaths].sort(compareCodepoints);
   const fingerprints = sortedAssets.map((relPath) => ({
     path: relPath,
     sha256: sha256Hex(readFileSync(join(rootDir, relPath))),
@@ -213,12 +183,13 @@ export function buildHeraldSiteManifest(rootDir) {
   }
   const episodesData = JSON.parse(readFileSync(episodesPath, 'utf8'));
 
+  const excludedWeeks = readExcludedWeeks(rootDir);
   const publishedEpisodes = (Array.isArray(episodesData.episodes) ? episodesData.episodes : [])
-    .filter(isPublishedPublicEpisode)
+    .filter((episode) => !excludedWeeks.has(episode?.week) && isPublishedPublicEpisode(episode))
     .sort((a, b) => {
       if (b.week !== a.week) return b.week - a.week;
-      if (b.date !== a.date) return b.date.localeCompare(a.date);
-      return a.videoId.localeCompare(b.videoId);
+      if (b.date !== a.date) return compareCodepoints(b.date, a.date);
+      return compareCodepoints(a.videoId, b.videoId);
     });
 
   if (!publishedEpisodes.length) {
@@ -288,7 +259,7 @@ export function buildHeraldSiteManifest(rootDir) {
   const contentHash = sha256Hex(canonicalJson(semanticPayload));
   const maxDate = publishedEpisodes
     .map((episode) => episode.date.trim().slice(0, 10))
-    .sort((a, b) => b.localeCompare(a))[0];
+    .sort(compareCodepoints).at(-1);
   const updatedAt = `${maxDate}T00:00:00.000Z`;
 
   const manifest = {

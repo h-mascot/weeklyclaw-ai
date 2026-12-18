@@ -1,6 +1,7 @@
 import { existsSync, mkdirSync, readFileSync, readdirSync, unlinkSync, writeFileSync } from "node:fs";
 import { join, resolve } from "node:path";
 import { fileURLToPath } from "node:url";
+import { isPublicEpisodeRecord } from "./public-episode-policy.mjs";
 
 const root = resolve(process.env.PUBLIC_LIBRARY_ROOT || fileURLToPath(new URL("..", import.meta.url)));
 const publicDataPath = join(root, "public-episodes.json");
@@ -28,22 +29,6 @@ function safeUrl(value, { internal = false } = {}) {
   } catch {
     return "";
   }
-}
-
-const PUBLIC_RECORD_STATUSES = new Set(["published", "archived"]);
-const PUBLIC_PUBLICATION_STATUSES = new Set(["published", "archived", "public_verified", "unknown"]);
-const PRIVATE_STATES = new Set(["private", "draft", "planned", "ready", "scheduled", "unpublished", "local_review_only", "not_public"]);
-
-function isPublicRecord(record) {
-  if (!record) return false;
-  const explicitFalse = (value) => value === false || value === 0 || String(value).trim().toLowerCase() === "false";
-  if ([record.public, record.isPublic, record.sourcePublic, record.publiclyAvailable].some(explicitFalse)) return false;
-  if (record.status !== undefined && !PUBLIC_RECORD_STATUSES.has(String(record.status).trim().toLowerCase())) return false;
-  for (const value of [record.visibility, record.sourceVisibility, record.source_visibility]) {
-    if (value !== undefined && value !== null && String(value).trim().toLowerCase() !== "public") return false;
-  }
-  if (record.publicationStatus !== undefined && record.publicationStatus !== null && !PUBLIC_PUBLICATION_STATUSES.has(String(record.publicationStatus).trim().toLowerCase())) return false;
-  return true;
 }
 
 function videoIdFromUrl(url) {
@@ -114,7 +99,7 @@ function normalizeSegment(segment, index) {
 }
 
 function normalizeEpisode(episode) {
-  if (!isPublicRecord(episode)) return null;
+  if (!isPublicEpisodeRecord(episode)) return null;
   const week = Number(episode?.week ?? episode?.number);
   if (!Number.isInteger(week) || week < 1) return null;
   const title = String(episode?.title || `Weekly Claw episode ${week}`).trim();
@@ -123,7 +108,7 @@ function normalizeEpisode(episode) {
   const transcript = episode?.transcript || {};
   const segments = Array.isArray(transcript.segments) ? transcript.segments.map(normalizeSegment).filter((segment) => segment.text) : [];
   const transcriptPublished = transcript.status === "published" && segments.length > 0;
-  const clips = Array.isArray(episode?.clips) ? episode.clips.filter((clip) => isPublicRecord(clip) && (clip?.public === true || clip?.isPublic === true || clip?.published === true || String(clip?.status || "").toLowerCase() === "published")).map((clip, index) => ({
+  const clips = Array.isArray(episode?.clips) ? episode.clips.filter((clip) => isPublicEpisodeRecord(clip) && (clip?.public === true || clip?.isPublic === true || clip?.published === true || String(clip?.status || "").toLowerCase() === "published")).map((clip, index) => ({
     id: String(clip?.id || `clip-${index + 1}`),
     title: String(clip?.title || `Clip ${index + 1}`),
     url: safeUrl(clip?.url),
