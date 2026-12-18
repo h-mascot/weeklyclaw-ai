@@ -1,0 +1,4 @@
+interface:
+  display_name: "Weekly Claw Show Prep"
+  short_description: "Prepare a reviewable Weekly Claw episode draft"
+  default_prompt: "Use $weeklyclaw-show-prep to prepare the current Weekly Claw episode as a reviewable, validated draft package."
