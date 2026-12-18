@@ -18,19 +18,21 @@ If you change content, run the matching checklist below, then
 
 Everything below is **generated** — do not hand-edit:
 `public-episodes.json`, `/episodes/N/index.html`, `/episodes/index.html`,
-`/timeline/index.html`, `weeklyclaw-archive.html`, `sitemap.xml`, analytics tags
-(re-added by `scripts/add-analytics.mjs`), and the needles inside
+`/timeline/index.html`, `weeklyclaw-archive.html`, `sitemap.xml`, `.well-known/herald-site.json`,
+analytics tags (re-added by `scripts/add-analytics.mjs`), and the needles inside
 `scripts/validate.mjs` (the sync script rewrites them).
 
 ## Build pipeline (order matters)
 
 ```bash
-npm run build     # = build:public-library → render:public-library → add-analytics → validate
+npm run build     # = build:public-library → render:public-library → build:herald-manifest → add-analytics → validate
 npm test          # node --test scripts/*.test.mjs + public-library tests
 ```
 
 - `scripts/build-public-library.mjs` — merges `episodes.json` + `data/public-episode-supplements.json` + `data/public-transcripts/eN.txt` into `public-episodes.json`. **Hash-gated:** every published transcript must match its manifest record (video ID, source URL, SHA-256) exactly or the build fails.
 - `scripts/render-public-library.mjs` — renders all generated pages above from `public-episodes.json`.
+- `scripts/build-herald-manifest.mjs` — builds `.well-known/herald-site.json` (Herald Labs site manifest) from `episodes.json` + `public-episodes.json`. Must run **after** `build:public-library` so its counts reflect the public catalogue.
+- `scripts/public-episode-policy.mjs` — the one public-record predicate + `excludedWeeks` reader shared by the three scripts above; never re-implement the policy inline.
 - `scripts/add-analytics.mjs` — injects analytics into every public page. Sync rewrites pages without it, so **build must run after sync**.
 - `scripts/validate.mjs` — asserts required assets + markup needles + changelog routes. `python3 scripts/sync-weeklyclaw-archive.py` updates its needles automatically.
 - Deploy: push to `main` → Vercel builds. A failed deploy leaves the OLD site live — check the deployment, not the push.
@@ -44,6 +46,7 @@ npm test          # node --test scripts/*.test.mjs + public-library tests
   (`assets/host-avatars/{henry,andy}.png` via `HOST_AVATARS` in the renderer);
   guests get initial badges. Timeline search covers all published transcripts.
 - A catalogue row without a transcript must say `transcript.status: "missing"` — missing coverage is explicit, never silently omitted.
+- `excludedWeeks` in `data/public-episode-supplements.json` (object keyed by week, e.g. `{ "41": { "reason": "unreleased" } }`) withholds a week from **every** generated public surface — `public-episodes.json`, the episode/archive/timeline pages, and the `.well-known/herald-site.json` highlights/counts — while `/episodes.json` remains the raw source catalogue (the row stays). Any key/entry that is not a positive integer week fails the build. Prefer it over deleting a row.
 
 ## Checklists by change type
 

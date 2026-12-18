@@ -12,6 +12,13 @@ The show is the OpenClaw community's weekly program: each episode breaks down th
 - Feedback: https://weeklyclaw.ai/feedback
 - Podcast feed: Apple Podcasts and Spotify (links on the site)
 
+## Machine-readable feeds
+- Herald Labs site manifest (JSON): https://weeklyclaw.ai/.well-known/herald-site.json
+- Episodes archive JSON: https://weeklyclaw.ai/episodes.json
+- Episode summaries RSS feed: https://weeklyclaw.ai/feed.xml
+- YouTube channel Atom feed: https://www.youtube.com/feeds/videos.xml?channel_id=UCa0Mxn9vyx6NnU-aBgRcRvg
+- Sitemap: https://weeklyclaw.ai/sitemap.xml
+
 ## Facts
 - Show name: Weekly Claw (episode numbering: "Weekly Claw #N")
 - Hosts: Andy and Henry

@@ -1,0 +1,75 @@
+{
+  "schemaVersion": "1.0",
+  "slug": "weeklyclaw",
+  "name": "Weekly Claw",
+  "canonicalUrl": "https://weeklyclaw.ai",
+  "status": "live",
+  "tagline": "A weekly live show about AI, agents, builders, and what is actually shipping. Born in the OpenClaw Discord. Hosted by Henry Mascot and Andy M.",
+  "visualRevision": "b68d04f1c36a",
+  "counts": {
+    "archivedEpisodes": 20,
+    "latestArchivedVideoId": "lA-oKOI-odc",
+    "latestWeek": "W40",
+    "publicCatalogueEpisodes": 30,
+    "publishedTranscripts": 8
+  },
+  "feeds": {
+    "json": "https://weeklyclaw.ai/episodes.json",
+    "atom": "https://www.youtube.com/feeds/videos.xml?channel_id=UCa0Mxn9vyx6NnU-aBgRcRvg",
+    "rss": "https://weeklyclaw.ai/feed.xml",
+    "llms": "https://weeklyclaw.ai/llms.txt",
+    "sitemap": "https://weeklyclaw.ai/sitemap.xml"
+  },
+  "highlights": [
+    {
+      "title": "Open Weights Are Back",
+      "url": "https://www.youtube.com/watch?v=lA-oKOI-odc",
+      "episodeUrl": "https://weeklyclaw.ai/episodes/40/",
+      "date": "2026-12-04",
+      "type": "Episode",
+      "week": "W40"
+    },
+    {
+      "title": "Anthropic IPO, Gemini 4 Neon, Chip Controls, AI Research, Agent Costs & Security",
+      "url": "https://www.youtube.com/watch?v=K7m7JUVfmyY",
+      "episodeUrl": "https://weeklyclaw.ai/episodes/39/",
+      "date": "2026-11-20",
+      "type": "Episode",
+      "week": "W39"
+    },
+    {
+      "title": "OpenAI’s Agent Git Stack, Kimi K3.1 Pro Weights, 948 Root Exploits & Anthropic’s B Commitments",
+      "url": "https://www.youtube.com/watch?v=0vhC_W9AOLY",
+      "episodeUrl": "https://weeklyclaw.ai/episodes/37/",
+      "date": "2026-11-06",
+      "type": "Episode",
+      "week": "W37"
+    },
+    {
+      "title": "AI Spending Boom, Genie 4, Qwenputer & Managed Agents",
+      "url": "https://www.youtube.com/watch?v=VbzlQMhemAE",
+      "episodeUrl": "https://weeklyclaw.ai/episodes/36/",
+      "date": "2026-10-31",
+      "type": "Episode",
+      "week": "W36"
+    },
+    {
+      "title": "DeepSeek’s Big Leap, Kimi K3.1, PHP Security Crisis, Claude Duet",
+      "url": "https://www.youtube.com/watch?v=hVBT8guDVf0",
+      "episodeUrl": "https://weeklyclaw.ai/episodes/35/",
+      "date": "2026-10-23",
+      "type": "Episode",
+      "week": "W35"
+    },
+    {
+      "title": "Local AI, Voice Models & Building Reliable Agents",
+      "url": "https://www.youtube.com/watch?v=lCKEKFkVqQc",
+      "episodeUrl": "https://weeklyclaw.ai/episodes/34/",
+      "date": "2026-10-16",
+      "type": "Episode",
+      "week": "W34"
+    }
+  ],
+  "contentHash": "0cac7e9ac5abfc3b177f087c9a3d6f4a3f025ac8969f71e1f760a2390790ddf3",
+  "updatedAt": "2026-12-04T00:00:00.000Z"
+}

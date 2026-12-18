@@ -503,6 +503,25 @@ Welcome back to Weekly Claw. Six stories share one thread: control of context, p
             self.assertNotIn("episodes/22/daily-topic-list.md", paths)
             self.assertNotIn("episodes/22/henry-talking-points.md", paths)
 
+    def test_staged_sync_paths_include_regenerated_herald_manifest(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            repo = Path(tmp)
+            episode = repo / "episodes" / "22"
+            episode.mkdir(parents=True)
+            (episode / "deck.html").write_text("fixture")
+
+            staged = SYNC.staged_sync_paths(repo, 22)
+
+            # `npm run build` regenerates .well-known/herald-site.json, so the sync
+            # must stage it with the thumbnails and episode pages or it commits a
+            # stale manifest that fails validation on the next standalone run.
+            self.assertIn(".well-known/herald-site.json", staged)
+            self.assertIn("index.html", staged)
+            self.assertIn("episodes/index.html", staged)
+            self.assertIn("assets/youtube-thumbnails", staged)
+            self.assertIn("episodes/22/deck.html", staged)
+            self.assertEqual(len(staged), len(set(staged)), "git add paths must be unique")
+
 
 if __name__ == "__main__":
     unittest.main()

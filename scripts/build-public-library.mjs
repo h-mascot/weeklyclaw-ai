@@ -2,15 +2,13 @@ import { existsSync, readFileSync, writeFileSync } from "node:fs";
 import { createHash } from "node:crypto";
 import { dirname, join, resolve } from "node:path";
 import { fileURLToPath } from "node:url";
+import { excludedWeeksFromSupplement, isPublicEpisodeRecord } from "./public-episode-policy.mjs";
 
 const root = resolve(process.env.PUBLIC_LIBRARY_ROOT || resolve(dirname(fileURLToPath(import.meta.url)), ".."));
 const sourcePath = join(root, "episodes.json");
 const supplementPath = join(root, "data", "public-episode-supplements.json");
 const outputPath = join(root, "public-episodes.json");
 const SOURCE_REVISION = "4966c04a46dc3df8bfee0cd4a03ac011ea55898b";
-const PUBLIC_EPISODE_STATUSES = new Set(["published", "archived"]);
-const PUBLIC_PUBLICATION_STATUSES = new Set(["published", "archived", "public_verified", "unknown"]);
-const PRIVATE_STATES = new Set(["private", "draft", "planned", "unpublished", "local_review_only", "ready"]);
 
 const readJson = (path) => JSON.parse(readFileSync(path, "utf8"));
 
@@ -187,20 +185,6 @@ function localDeckUrl(week, source = null) {
   return existsSync(join(root, "episodes", String(week), "deck.html")) ? `/episodes/${week}/deck` : null;
 }
 
-function isPublicCatalogueRecord(record) {
-  if (!record || record.public === false || record.isPublic === false) return false;
-  if (record.sourcePublic === false || record.publiclyAvailable === false) return false;
-  if (record.status !== undefined && record.status !== null && !PUBLIC_EPISODE_STATUSES.has(String(record.status).trim().toLowerCase())) return false;
-  if (record.publicationStatus !== undefined && record.publicationStatus !== null && !PUBLIC_PUBLICATION_STATUSES.has(String(record.publicationStatus).trim().toLowerCase())) return false;
-  const states = [record.publicationStatus]
-    .filter(Boolean)
-    .map((value) => String(value).trim().toLowerCase());
-  const visibilities = [record.visibility, record.sourceVisibility, record.source_visibility]
-    .filter((value) => value !== undefined && value !== null)
-    .map((value) => String(value).trim().toLowerCase());
-  return !states.some((value) => PRIVATE_STATES.has(value)) && !visibilities.some((value) => value !== "public");
-}
-
 function normalizeCurrentEpisode(source, supplement, week) {
   if (!Number.isInteger(source.week) || source.week !== week) throw new Error(`Invalid episode week ${week}`);
   if (typeof source.title !== "string" || !source.title.trim()) throw new Error(`E${week} has no title`);
@@ -296,10 +280,10 @@ function assertPublicOutput(output) {
 const source = readJson(sourcePath);
 const supplement = readJson(supplementPath);
 if (supplement.sourceSnapshot.revision !== SOURCE_REVISION) throw new Error("Supplement source revision is not the verified catalogue snapshot");
-const excludedWeeks = new Set(Object.keys(supplement.excludedWeeks || {}).map(Number));
-const sourceEpisodes = (Array.isArray(source.episodes) ? source.episodes : []).filter((episode) => Number.isInteger(episode.week) && !excludedWeeks.has(episode.week) && isPublicCatalogueRecord(episode));
+const excludedWeeks = excludedWeeksFromSupplement(supplement);
+const sourceEpisodes = (Array.isArray(source.episodes) ? source.episodes : []).filter((episode) => Number.isInteger(episode.week) && !excludedWeeks.has(episode.week) && isPublicEpisodeRecord(episode));
 const currentWeeks = new Set(sourceEpisodes.map((episode) => episode.week));
-const archiveEpisodes = (Array.isArray(supplement.archiveEpisodes) ? supplement.archiveEpisodes : []).filter((episode) => !excludedWeeks.has(Number(episode.week)) && !currentWeeks.has(Number(episode.week)) && isPublicCatalogueRecord(episode));
+const archiveEpisodes = (Array.isArray(supplement.archiveEpisodes) ? supplement.archiveEpisodes : []).filter((episode) => !excludedWeeks.has(Number(episode.week)) && !currentWeeks.has(Number(episode.week)) && isPublicEpisodeRecord(episode));
 const episodes = [...sourceEpisodes.map((episode) => normalizeCurrentEpisode(episode, supplement, episode.week)), ...archiveEpisodes.map(normalizeArchiveEpisode)].sort((a, b) => a.week - b.week);
 if (!episodes.length) throw new Error("No public catalogue episodes found");
 const publishedEpisodes = episodes.filter((episode) => episode.transcript.status === "published").map((episode) => episode.week);
