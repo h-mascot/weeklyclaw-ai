@@ -1,5 +1,8 @@
 import { existsSync, readdirSync, readFileSync } from 'node:fs';
 import { join } from 'node:path';
+import { fileURLToPath } from 'node:url';
+
+import { buildHeraldSiteManifest } from './build-herald-manifest.mjs';
 
 const root = new URL('..', import.meta.url);
 const required = [
@@ -608,7 +611,9 @@ if (!heraldHeaderRule || !(heraldHeaderRule.headers || []).some((h) => h.key ===
   process.exit(1);
 }
 
-const heraldManifest = JSON.parse(readFileSync(new URL('../.well-known/herald-site.json', import.meta.url), 'utf8'));
+const heraldManifestPath = new URL('../.well-known/herald-site.json', import.meta.url);
+const heraldManifestRaw = readFileSync(heraldManifestPath, 'utf8');
+const heraldManifest = JSON.parse(heraldManifestRaw);
 if (
   heraldManifest.schemaVersion !== '1.0' ||
   heraldManifest.slug !== 'weeklyclaw' ||
@@ -622,6 +627,21 @@ if (
   heraldManifest.highlights.length === 0
 ) {
   console.error('.well-known/herald-site.json failed manifest contract validation');
+  process.exit(1);
+}
+// The committed manifest must be byte-identical to a fresh build. Changing
+// episodes.json, the public-episode supplements, public-episodes.json, or any
+// hashed visual asset without `npm run build:herald-manifest` leaves a stale
+// manifest that would publish outdated highlights, counts, and contentHash.
+const freshHeraldManifest = buildHeraldSiteManifest(fileURLToPath(root));
+const freshHeraldSerialized = `${JSON.stringify(freshHeraldManifest, null, 2)}\n`;
+if (heraldManifestRaw !== freshHeraldSerialized) {
+  console.error(
+    '.well-known/herald-site.json is stale: ' +
+      `committed contentHash=${String(heraldManifest.contentHash).slice(0, 12)} updatedAt=${heraldManifest.updatedAt}, ` +
+      `fresh contentHash=${freshHeraldManifest.contentHash.slice(0, 12)} updatedAt=${freshHeraldManifest.updatedAt}. ` +
+      'Run `npm run build:herald-manifest` and commit the regenerated file.'
+  );
   process.exit(1);
 }
 

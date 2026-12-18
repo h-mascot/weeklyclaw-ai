@@ -658,6 +658,21 @@ def public_episode_paths(repo: Path, latest: int) -> list[Path]:
     return [path for path in candidates if path.exists()]
 
 
+def staged_sync_paths(repo: Path, latest: int) -> list[str]:
+    """Repo-relative paths an automated sync must stage after `npm run build`."""
+    public_paths = [str(path.relative_to(repo)) for path in public_episode_paths(repo, latest)]
+    return [
+        "index.html",
+        "episodes/index.html",
+        ".well-known/herald-site.json",
+        "assets/youtube-thumbnails",
+        *public_paths,
+        "scripts/validate.mjs",
+        "scripts/sync-weeklyclaw-archive.py",
+        "README.md",
+    ]
+
+
 def main() -> int:
     ap = argparse.ArgumentParser()
     ap.add_argument("--archive", default="/home/henrymascot/weeklyclaw")
@@ -695,8 +710,7 @@ def main() -> int:
     print(f"SYNC_OK latest={latest} headline={meta['headline']!r}")
     if args.commit or args.push:
         subprocess.run(["npm", "run", "build"], cwd=repo, check=True)
-        public_paths = [str(path.relative_to(repo)) for path in public_episode_paths(repo, latest)]
-        subprocess.run(["git", "add", "index.html", "episodes/index.html", "assets/youtube-thumbnails", *public_paths, "scripts/validate.mjs", "scripts/sync-weeklyclaw-archive.py", "README.md"], cwd=repo, check=True)
+        subprocess.run(["git", "add", *staged_sync_paths(repo, latest)], cwd=repo, check=True)
         diff = subprocess.run(["git", "diff", "--cached", "--quiet"], cwd=repo)
         if diff.returncode == 0:
             print("GIT_NO_CHANGES")
