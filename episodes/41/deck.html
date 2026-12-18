@@ -255,6 +255,12 @@ body:has(.sponsor-video.active) .nav-dots{bottom:112px}
   .nav-dots{gap:4px;max-width:75%}
 }
 
+/* Keep the late releases in the existing model and voice segments. */
+.release-note{padding:.8rem .65rem .15rem;font-size:1.23rem;line-height:1.27;color:#49423b;text-wrap:pretty}
+.release-note a,.discussion a{color:#225e6a;text-decoration:underline;text-decoration-thickness:1px;text-underline-offset:.14em}
+.release-note a{font-weight:700}
+#s-seg-efficiency figure img{max-height:26vh;object-fit:cover}
+@media(max-width:740px){#s-seg-efficiency figure img{max-height:16vh}}
 </style>
 <script defer src="https://analytics.henrymascot.com/script.js" data-website-id="d3a6d170-e9f1-4301-a801-50ce6aadcaf1" data-tag="WeeklyClaw"></script></head>
 
@@ -356,17 +362,18 @@ body:has(.sponsor-video.active) .nav-dots{bottom:112px}
   <div class="slide-brand"><svg><use href="#weeklyclaw-logo"/></svg> Weekly Claw #41</div>
   <div class="slide-tag">WHAT HAPPENED · 2 / 5</div>
   <div class="content">
-    <div class="part-label">Muse Ember and DeepSeek</div>
+    <div class="part-label">New models · Cost and capability</div>
     <h2 class="text-center">What does a successful fix cost?</h2>
     <div class="gradient-line"></div>
     <div class="two-col illustrated">
       <figure class="card">
         <img src="assets/images/muse-ember-11-hero.webp" alt="Meta’s blue geometric artwork for Muse Ember 1.1">
-        <figcaption><a href="https://artificialanalysis.ai/articles/muse-ember-1-1" target="_blank" rel="noopener">Muse release analysis</a> &nbsp; / &nbsp; <a href="https://huggingface.co/deepseek-ai/DeepSeek-V4.1-Flash-1214" target="_blank" rel="noopener">DeepSeek model card</a></figcaption>
+        <p class="release-note"><a href="https://artificialanalysis.ai/articles/muse-ember-1-1" target="_blank" rel="noopener">Muse Ember 1.1</a> cost about <strong>$0.08 per task</strong> and scored <strong>41</strong> on the Dec 8 Intelligence Index (before v5.1). Artificial Analysis found more hallucinations on its knowledge test.</p>
+        <p class="release-note"><a href="https://huggingface.co/deepseek-ai/DeepSeek-V4.1-Flash-1214" target="_blank" rel="noopener">DeepSeek V4.1 Flash 1214</a> scored <strong>61.1</strong> on Terminal-Bench 4.1, up from <strong>39.2</strong> in October, according to DeepSeek.</p>
       </figure>
       <div class="card discussion">
-        <div><h3>Muse Ember 1.1</h3><p>On Dec 8, Artificial Analysis reported about <strong>$0.08 per task</strong> and an Intelligence Index score of <strong>41</strong> (before v5.1). Costs fell, but hallucinations rose on its knowledge test.</p></div>
-        <div><h3>DeepSeek V4.1 Flash 1214</h3><p>DeepSeek reports a Terminal-Bench 4.1 score of <strong>61.1</strong>, up from <strong>39.2</strong> for the October release. The weights carry the MIT license.</p></div>
+        <div><h3>Google · <a href="https://blog.google/innovation-and-ai/models-and-research/gemini-models/introducing-gemini-helium/" target="_blank" rel="noopener">Gemini Helium</a></h3><p>Google launched Helium on Dec 18 for high-volume work and parallel agents. It lists <strong>$1.50 per million input tokens</strong> and <strong>$7.50 per million output tokens</strong>.</p></div>
+        <div><h3>Perplexity · <a href="https://huggingface.co/perplexity-ai/hydra-1-flash" target="_blank" rel="noopener">Hydra 1 Flash</a></h3><p>This open-weight research model can split work across agents. Could it check the vendor’s API docs and release notes in parallel before proposing a fix?</p></div>
       </div>
     </div>
     <p class="builder-question">After retries, review and repairs, which model costs less per working patch?</p>
@@ -406,20 +413,20 @@ body:has(.sponsor-video.active) .nav-dots{bottom:112px}
   <div class="slide-brand"><svg><use href="#weeklyclaw-logo"/></svg> Weekly Claw #41</div>
   <div class="slide-tag">WHAT HAPPENED · 4 / 5</div>
   <div class="content">
-    <div class="part-label">Speech recognition</div>
+    <div class="part-label">Transcription and full-duplex voice</div>
     <h2 class="text-center">Did the caller say “restart” or “don’t restart”?</h2>
     <div class="gradient-line"></div>
     <div class="two-col illustrated">
       <figure class="card">
         <img src="assets/images/transcribe2-blog-header.png" alt="Cohere Transcribe 2 launch artwork with multicolored sound waves">
-        <figcaption><a href="https://cohere.com/blog/transcribe-2" target="_blank" rel="noopener">Cohere release notes</a> · Dec 7</figcaption>
+        <p class="release-note"><a href="https://cohere.com/blog/transcribe-2" target="_blank" rel="noopener">Cohere Transcribe 2</a> and <strong>450M-parameter Nano</strong> offer word timestamps and clean or verbatim transcripts under Apache 2.0. Keep the original audio so you can replay a disputed instruction.</p>
       </figure>
       <div class="card discussion">
-        <div><h3>Cohere Transcribe 2</h3><p>Cohere released Transcribe 2 and the <strong>450M-parameter Nano</strong> model under Apache 2.0. Both detect languages and provide word timestamps in clean or verbatim transcripts.</p></div>
-        <div><h3>Keep the audio behind the ticket</h3><p>Link the hostname and instruction to their timestamps. Replay the phrase and confirm what the caller meant before acting.</p></div>
+        <div><h3>OpenAI · <a href="https://developers.openai.com/api/docs/models/gpt-live-1.2" target="_blank" rel="noopener">GPT-Live-1.2</a></h3><p>Full-duplex voice means the model can <strong>listen while it speaks</strong>. It can also see live video, so a caller can point the camera at an error message.</p></div>
+        <div><h3>Thinking Machines · <a href="https://thinkingmachines.ai/news/inkling-interaction/" target="_blank" rel="noopener">Inkling Interaction</a></h3><p>Inkling can keep a two-way voice conversation going while agents work in the background. What happens if the caller changes the instruction mid-task?</p></div>
       </div>
     </div>
-    <p class="builder-question">If the transcript drops one word, what stops the agent from restarting the server?</p>
+    <p class="builder-question">If the caller interrupts with “wait,” can your system stop the restart in time?</p>
   </div>
 </div>
 

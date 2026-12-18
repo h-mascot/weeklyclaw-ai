@@ -59,8 +59,8 @@
         1080
       ],
       "id": "s-seg-efficiency",
-      "top": 154.921875,
-      "bottom": 919.0625,
+      "top": 131.953125,
+      "bottom": 942.03125,
       "width": 1641.59375,
       "viewport": 1080,
       "overflow": false,
@@ -85,8 +85,8 @@
         1080
       ],
       "id": "s-seg-transcribe",
-      "top": 154.796875,
-      "bottom": 919.1875,
+      "top": 110.90625,
+      "bottom": 963.09375,
       "width": 1641.59375,
       "viewport": 1080,
       "overflow": false,
@@ -228,8 +228,8 @@
         720
       ],
       "id": "s-seg-efficiency",
-      "top": 101.328125,
-      "bottom": 612.65625,
+      "top": 85.6875,
+      "bottom": 628.296875,
       "width": 1094.390625,
       "viewport": 720,
       "overflow": false,
@@ -254,8 +254,8 @@
         720
       ],
       "id": "s-seg-transcribe",
-      "top": 101.25,
-      "bottom": 612.75,
+      "top": 72.015625,
+      "bottom": 641.984375,
       "width": 1094.390625,
       "viewport": 720,
       "overflow": false,
