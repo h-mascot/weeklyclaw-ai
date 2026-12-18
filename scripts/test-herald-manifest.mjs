@@ -1,6 +1,6 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import { cpSync, mkdirSync, mkdtempSync, readFileSync, rmSync, writeFileSync } from 'node:fs';
+import { cpSync, existsSync, mkdirSync, mkdtempSync, readFileSync, rmSync, writeFileSync } from 'node:fs';
 import { tmpdir } from 'node:os';
 import { dirname, join, resolve } from 'node:path';
 import { fileURLToPath } from 'node:url';
@@ -160,6 +160,9 @@ test('manifest satisfies Herald Labs schemaVersion 1.0 and parseManifest contrac
   assert.equal(parsed.canonicalUrl, CANONICAL_URL);
   assert.equal(parsed.status, 'live');
   assert.match(parsed.contentHash, /^[a-f0-9]{64}$/);
+  // contentHash must cover every manifest field except itself and the derived timestamp.
+  const { contentHash, updatedAt, ...hashedFields } = parsed;
+  assert.equal(sha256Hex(canonicalJson(hashedFields)), contentHash);
   assert.match(parsed.updatedAt, /^\d{4}-\d{2}-\d{2}T00:00:00\.000Z$/);
   assert.match(parsed.visualRevision, /^[a-f0-9]{12}$/);
 
@@ -270,6 +273,51 @@ test('honors excludedWeeks from public-episode-supplements.json and excludes unp
     );
     assert.equal(second.manifest.counts.latestWeek, 'W40');
     assert.notEqual(second.manifest.contentHash, first.manifest.contentHash);
+  } finally {
+    rmSync(tempRoot, { recursive: true, force: true });
+  }
+});
+
+test('excludedWeeksFromSupplement fails closed on a malformed excludedWeeks', () => {
+  // Well-formed shapes: absent, null, empty, object-keyed, or an array of numbers / digit strings.
+  assert.deepEqual(excludedWeeksFromSupplement({}), new Set());
+  assert.deepEqual(excludedWeeksFromSupplement({ excludedWeeks: null }), new Set());
+  assert.deepEqual(excludedWeeksFromSupplement({ excludedWeeks: {} }), new Set());
+  assert.deepEqual(excludedWeeksFromSupplement({ excludedWeeks: [] }), new Set());
+  assert.deepEqual(excludedWeeksFromSupplement({ excludedWeeks: { 41: { reason: 'unreleased' } } }), new Set([41]));
+  assert.deepEqual(excludedWeeksFromSupplement({ excludedWeeks: { '41': null } }), new Set([41]));
+  assert.deepEqual(excludedWeeksFromSupplement({ excludedWeeks: [41, '42', 41] }), new Set([41, 42]));
+
+  // Wrong container: a bare `41` used to withhold nothing (fail open) and `"41"` used to withhold weeks 0 and 1.
+  for (const excludedWeeks of [41, '41', true]) {
+    assert.throws(
+      () => excludedWeeksFromSupplement({ excludedWeeks }),
+      /excludedWeeks must be an object keyed by week number or an array of week numbers/,
+      `expected a bare ${JSON.stringify(excludedWeeks)} to throw`
+    );
+  }
+
+  // Keys / entries that are not positive integer weeks must throw rather than coerce.
+  const malformed = [
+    { NaN: {} }, { abc: {} }, { '4.5': {} }, { '': {} }, { ' 41': {} }, { 0: {} }, { '-1': {} },
+    [NaN], [0], [-1], [4.5], [Infinity], ['NaN'], ['0x29'], ['1e2'], [''], [true], [null], [undefined], [[41]], [{ week: 42 }],
+  ];
+  for (const excludedWeeks of malformed) {
+    assert.throws(
+      () => excludedWeeksFromSupplement({ excludedWeeks }),
+      /must be a positive integer week number/,
+      `expected malformed excludedWeeks ${JSON.stringify(excludedWeeks)} to throw`
+    );
+  }
+
+  // End to end: a fail-open shape aborts the build before any manifest is written.
+  const tempRoot = createFixtureRoot({
+    episodes: [youtubeEpisode(40), youtubeEpisode(41)],
+    supplement: { schemaVersion: 1, transcripts: {}, archiveEpisodes: [], excludedWeeks: 41 },
+  });
+  try {
+    assert.throws(() => writeHeraldSiteManifest(tempRoot), /excludedWeeks must be an object/);
+    assert.equal(existsSync(join(tempRoot, '.well-known', 'herald-site.json')), false);
   } finally {
     rmSync(tempRoot, { recursive: true, force: true });
   }

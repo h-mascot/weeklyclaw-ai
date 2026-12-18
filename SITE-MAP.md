@@ -46,7 +46,7 @@ npm test          # node --test scripts/*.test.mjs + public-library tests
   (`assets/host-avatars/{henry,andy}.png` via `HOST_AVATARS` in the renderer);
   guests get initial badges. Timeline search covers all published transcripts.
 - A catalogue row without a transcript must say `transcript.status: "missing"` — missing coverage is explicit, never silently omitted.
-- `excludedWeeks` in the manifest (object keyed by week, e.g. `{ "41": { "reason": "unreleased" } }`) withholds a week from **every** public surface — library, pages, timeline, and the Herald manifest. Prefer it over deleting a row.
+- `excludedWeeks` in `data/public-episode-supplements.json` (object keyed by week, e.g. `{ "41": { "reason": "unreleased" } }`) withholds a week from **every** generated public surface — `public-episodes.json`, the episode/archive/timeline pages, and the `.well-known/herald-site.json` highlights/counts — while `/episodes.json` remains the raw source catalogue (the row stays). Any key/entry that is not a positive integer week fails the build. Prefer it over deleting a row.
 
 ## Checklists by change type
 

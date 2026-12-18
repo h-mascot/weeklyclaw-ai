@@ -262,20 +262,10 @@ export function buildHeraldSiteManifest(rootDir) {
     .sort(compareCodepoints).at(-1);
   const updatedAt = `${maxDate}T00:00:00.000Z`;
 
-  const manifest = {
-    schemaVersion: '1.0',
-    slug: 'weeklyclaw',
-    name: 'Weekly Claw',
-    canonicalUrl: CANONICAL_URL,
-    status: 'live',
-    tagline,
-    contentHash,
-    updatedAt,
-    visualRevision,
-    counts,
-    feeds,
-    highlights,
-  };
+  // Every hashed field is spread from semanticPayload, so a field can only reach
+  // the manifest by entering contentHash first; only the hash itself and the
+  // derived timestamp sit beside it.
+  const manifest = { ...semanticPayload, contentHash, updatedAt };
 
   assertPublicManifest(manifest);
   return manifest;

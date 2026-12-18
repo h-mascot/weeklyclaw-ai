@@ -5,8 +5,6 @@
   "canonicalUrl": "https://weeklyclaw.ai",
   "status": "live",
   "tagline": "A weekly live show about AI, agents, builders, and what is actually shipping. Born in the OpenClaw Discord. Hosted by Henry Mascot and Andy M.",
-  "contentHash": "0cac7e9ac5abfc3b177f087c9a3d6f4a3f025ac8969f71e1f760a2390790ddf3",
-  "updatedAt": "2026-12-04T00:00:00.000Z",
   "visualRevision": "b68d04f1c36a",
   "counts": {
     "archivedEpisodes": 20,
@@ -71,5 +69,7 @@
       "type": "Episode",
       "week": "W34"
     }
-  ]
+  ],
+  "contentHash": "0cac7e9ac5abfc3b177f087c9a3d6f4a3f025ac8969f71e1f760a2390790ddf3",
+  "updatedAt": "2026-12-04T00:00:00.000Z"
 }
