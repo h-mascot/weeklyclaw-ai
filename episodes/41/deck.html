@@ -444,11 +444,11 @@ body:has(.sponsor-video.active) .nav-dots{bottom:112px}
         <figcaption><a href="https://math.mit.edu/~drew/beal/" target="_blank" rel="noopener">MIT verification report</a> · 925 of 925 modules passed replay</figcaption>
       </figure>
       <div class="card discussion">
-        <div><h3>What Lean checked</h3><p>MIT’s Andrew Sutherland independently replayed OpenAI’s Lean proof of Beal’s conjecture. The checks cover the statements in Lean. The paper uses a different proof.</p></div>
-        <div><h3>What your tests check</h3><p>A patch can restore syncing and still bill a customer twice. Submit the same test invoice twice and check how many charges appear.</p></div>
+        <div><h3>How Astra broke <a href="https://andonlabs.com/blog/astra-breaks-vending-bench-2" target="_blank" rel="noopener">Vending-Bench 2</a></h3><p>OpenAI’s GPT-6.3 Astra started with <strong>$500</strong> and ended its best simulated year with <strong>over $10<sup>48</sup></strong>. Even at absurd prices, items with zero predicted demand sometimes sold. <a href="https://andonlabs.com/evals/vending-bench-2" target="_blank" rel="noopener">Andon Labs retired the benchmark</a>.</p></div>
+        <div><h3>What Lean checked</h3><p>MIT’s Andrew Sutherland replayed OpenAI’s Lean proof of Beal’s conjecture. The checks cover the formal statements in Lean. The paper uses a different proof.</p></div>
       </div>
     </div>
-    <p class="builder-question">Which billing rule could your test suite miss even if every test passes?</p>
+    <p class="builder-question">If the same invoice syncs twice, does your test check that the customer pays only once?</p>
   </div>
 </div>
 
