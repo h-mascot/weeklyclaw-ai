@@ -20,7 +20,7 @@ New 41 is the December18 show, not a rescheduled playback of December11 or draft
 
 ## Continuity and production
 - Original41 source files preserved under production/skipped-original; their links are historical, not runnable alternate entry points. Git at a87c532 preserves the full original asset context.
-- Original42 tree unchanged. Do not publish it as the next episode without a new editorial pass.
+- Orphaned original42 collateral removed from main in 67bf65d after its useful material was incorporated into new41. Git history at a87c532 retains the complete draft; no episode42 is scheduled by these files.
 - Heritage first / Herald last follows actual episode41, not elapsed calendar weeks. Original sponsor videos and posters preserved.
 - External videos discussed only. No source clip cue or “play” control. Sponsor videos separate.
 - Agenda and host HTML regenerated from Markdown. Single Andy-led closing recap. No Dec25 promise.
