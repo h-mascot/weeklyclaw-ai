@@ -85,8 +85,8 @@
         1080
       ],
       "id": "s-seg-transcribe",
-      "top": 110.90625,
-      "bottom": 963.09375,
+      "top": 131.953125,
+      "bottom": 942.03125,
       "width": 1641.59375,
       "viewport": 1080,
       "overflow": false,
@@ -254,8 +254,8 @@
         720
       ],
       "id": "s-seg-transcribe",
-      "top": 72.015625,
-      "bottom": 641.984375,
+      "top": 85.6875,
+      "bottom": 628.296875,
       "width": 1094.390625,
       "viewport": 720,
       "overflow": false,
